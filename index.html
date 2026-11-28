@@ -125,6 +125,9 @@
     color:#3a2403; border:1.5px solid #fff3c4; border-radius:6px;
     font-size:clamp(12.5px,3.6vw,15px); font-weight:700; letter-spacing:.04em; line-height:1.45;
     box-shadow:0 4px 16px rgba(0,0,0,.5), 0 0 18px rgba(255,217,77,.45);
+    /* the banner text carries an explicit line break right after
+       the "!" so the bonus line always starts on its own line */
+    white-space:pre-line;
   }
   .special-banner.show{ display:block; }
   .special-banner::before, .special-banner::after{
@@ -1048,23 +1051,25 @@
   }
 
   /* ---------- title screen: short-viewport compaction ----------
-     Preview-only squeeze. When the viewport is too short to hold
-     the whole title screen — e.g. the Muse app preview, where the
-     app header eats into the display area and the floating toolbar
-     covers the bottom of the page — the title screen alone packs
-     tighter: the logo area (padding-top), the card fan, the gaps
-     and every control shrink a step so START and the buttons below
-     it fit inside the visible area and stay tappable. (On short
-     screens the title artwork is height-limited by `contain`, so
-     the baked-in logo's bottom edge sits at ~28% of the viewport
-     height; 30dvh of top padding still clears it.) At any taller
-     viewport none of these rules apply and the title screen looks
-     exactly as designed. No other screen is touched. */
-  @media (max-height:640px){
+     When the viewport is too short to hold the whole title screen
+     — e.g. an iPhone SE2 (667pt tall), where the bottom button row
+     (プレイ履歴／遊び方) and the version line used to clip below
+     the fold — the title screen alone packs tighter in three
+     steps: at 720px and under the logo's top padding, the card
+     fan, the gaps and every control shrink a step; the 640px and
+     540px steps below squeeze further still, so START, the buttons
+     below it and the version line all fit inside the visible area
+     and stay tappable. (On short screens the title artwork is
+     height-limited by `contain`, so the baked-in logo's bottom
+     edge sits at ~28% of the viewport height; 30dvh of top
+     padding still clears it.) At any taller viewport none of
+     these rules apply and the title screen looks exactly as
+     designed. No other screen is touched. */
+  @media (max-height:720px){
     #titleScreen{
       padding-top:calc(30dvh + env(safe-area-inset-top));
-      padding-bottom:calc(2px + env(safe-area-inset-bottom));
-      gap:3px;
+      padding-bottom:calc(4px + env(safe-area-inset-bottom));
+      gap:4px;
     }
     /* shrink the fan visually and reclaim the dead layout space
        the scale leaves below it (10% of its height, ~9px) */
@@ -1072,31 +1077,57 @@
       transform:scale(.9); transform-origin:50% 0;
       margin-bottom:-9px;
     }
-    #titleScreen .special-banner{ padding:5px 14px; font-size:12.5px; line-height:1.4; }
+    #titleScreen .special-banner{ padding:6px 16px; font-size:13px; line-height:1.42; }
     #titleScreen .lang-toggle button,
     #titleScreen .mode-toggle button{
-      min-height:30px; padding:4px 10px; font-size:13px;
+      min-height:31px; padding:5px 10px; font-size:13px;
+    }
+    #titleScreen .mode-desc{ font-size:11px; letter-spacing:.1em; }
+    #titleScreen .name-box{ gap:6px; }
+    #titleScreen .name-box label{ padding:2px 9px; font-size:12.5px; }
+    #titleScreen .name-box input{ min-height:44px; padding:9px 12px; }
+    #titleScreen .start-btn{ padding:10px 12px; font-size:18.5px; }
+    #titleScreen .sub-btn{ padding:9px 6px; font-size:14px; }
+    #titleScreen .changelog-btn{ min-height:27px; padding:3px 12px; }
+    #titleScreen .version{ font-size:11px; }
+  }
+  @media (max-height:640px){
+    #titleScreen{
+      padding-top:calc(30dvh + env(safe-area-inset-top));
+      padding-bottom:calc(2px + env(safe-area-inset-bottom));
+      gap:2px;
+    }
+    /* shrink the fan visually and reclaim the dead layout space
+       the scale leaves below it (13% of its height, ~12px) */
+    #titleScreen .title-cards{
+      transform:scale(.87); transform-origin:50% 0;
+      margin-bottom:-12px;
+    }
+    #titleScreen .special-banner{ padding:4px 14px; font-size:12.5px; line-height:1.4; }
+    #titleScreen .lang-toggle button,
+    #titleScreen .mode-toggle button{
+      min-height:29px; padding:4px 10px; font-size:13px;
     }
     #titleScreen .mode-desc{ font-size:11px; letter-spacing:.1em; }
     #titleScreen .name-box{ gap:5px; }
     #titleScreen .name-box label{ padding:2px 9px; font-size:12.5px; }
-    #titleScreen .name-box input{ min-height:42px; padding:8px 12px; }
-    #titleScreen .start-btn{ padding:9px 12px; font-size:18px; }
-    #titleScreen .sub-btn{ padding:8px 6px; font-size:14px; }
+    #titleScreen .name-box input{ min-height:40px; padding:8px 12px; }
+    #titleScreen .start-btn{ padding:8px 12px; font-size:18px; }
+    #titleScreen .sub-btn{ padding:7px 6px; font-size:14px; }
     #titleScreen .changelog-btn{ min-height:26px; padding:3px 12px; }
   }
   /* very short panes (split view, landscape phones): one step more */
   @media (max-height:540px){
-    #titleScreen{ gap:2px; }
-    #titleScreen .special-banner{ padding:4px 12px; font-size:12px; }
-    #titleScreen .title-cards{ transform:scale(.84); margin-bottom:-14px; }
+    #titleScreen{ gap:1px; }
+    #titleScreen .special-banner{ padding:3px 12px; font-size:11.5px; }
+    #titleScreen .title-cards{ transform:scale(.8); margin-bottom:-18px; }
     #titleScreen .lang-toggle button,
     #titleScreen .mode-toggle button{
-      min-height:28px; padding:3px 10px; font-size:12.5px;
+      min-height:27px; padding:3px 10px; font-size:12.5px;
     }
-    #titleScreen .name-box input{ min-height:40px; padding:7px 12px; }
-    #titleScreen .start-btn{ padding:8px 12px; font-size:17.5px; }
-    #titleScreen .sub-btn{ padding:7px 6px; }
+    #titleScreen .name-box input{ min-height:38px; padding:7px 12px; }
+    #titleScreen .start-btn{ padding:7px 12px; font-size:17px; }
+    #titleScreen .sub-btn{ padding:6px 6px; }
   }
 </style>
 </head>
@@ -1529,7 +1560,7 @@
       feedbackRescue: function(pts){ return "推し救済！ どちらでも正解 ＋" + pts + "pt"; },
       specialBanner: function(name, kind){
         var what = kind === "both" ? "誕生日＆デビュー記念日" : (kind === "debut" ? "デビュー記念日" : "誕生日");
-        return "今日は " + name + " さんの" + what + "！推しボーナスアップ中";
+        return "今日は " + name + " さんの" + what + "！\n推しボーナスアップ中";
       },
       playerSuffix: " さん",
       bestText: "自己ベスト",
@@ -1676,7 +1707,7 @@
       feedbackRescue: function(pts){ return "Fave rescue! Correct either way +" + pts + "pt"; },
       specialBanner: function(name, kind){
         var what = kind === "both" ? "birthday & debut anniversary" : (kind === "debut" ? "debut anniversary" : "birthday");
-        return "Today is " + name + "'s " + what + "! Fave bonuses boosted";
+        return "Today is " + name + "'s " + what + "!\nFave bonuses boosted";
       },
       playerSuffix: "",
       bestText: "Best",
@@ -1823,7 +1854,7 @@
       feedbackRescue: function(pts){ return "최애 구제! 어느 쪽이든 정답 +" + pts + "pt"; },
       specialBanner: function(name, kind){
         var what = kind === "both" ? "생일＆데뷔 기념일" : (kind === "debut" ? "데뷔 기념일" : "생일");
-        return "오늘은 " + name + " 님의 " + what + "! 최애 보너스 업 중";
+        return "오늘은 " + name + " 님의 " + what + "!\n최애 보너스 업 중";
       },
       playerSuffix: " 님",
       bestText: "개인 최고 기록",
