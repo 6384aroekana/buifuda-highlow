@@ -502,6 +502,17 @@
   .oshi-title .accent{ color:#ff8a84; }
   .oshi-sub{ margin:0; color:#e2dbc6; font-size:clamp(12px,3.4vw,13.5px); letter-spacing:.06em; line-height:1.7; text-shadow:0 1px 4px rgba(10,8,30,.95), 0 0 10px rgba(10,8,30,.65); }
   .oshi-sub b{ color:#f0b429; white-space:nowrap; }
+  /* the first line of the new-rules description is ONE unbroken
+     line by request: it never wraps, and it runs a step smaller
+     than the lines below it so the whole sentence fits on one
+     line even at iPhone SE2 width (375px, where the short-
+     viewport rule also reserves 56px on the right for the sound
+     button — at ~2.82vw the Japanese sentence measures ~255px,
+     inside the ~287px that leaves) */
+  .oshi-sub .oshi-first{
+    display:inline-block; white-space:nowrap;
+    font-size:clamp(9.5px,2.82vw,11.5px); letter-spacing:0;
+  }
   .oshi-grid{
     display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
     width:min(94vw, 44dvh);
@@ -1211,7 +1222,7 @@
 <!-- ================= OSHI SELECT ================= -->
 <section class="screen" id="oshiScreen">
   <h2 class="oshi-title" id="oshiTitle">推しの<span class="accent">V</span>さんを選んでね</h2>
-  <p class="oshi-sub" id="oshiSub">推しの札はゲーム中の<b>推しサポート</b>になり、<br>いざという時に出せるよ<br>推しが関係する予想を当てると<br><b>月ごとの推しボーナス</b></p>
+  <p class="oshi-sub" id="oshiSub"><span class="oshi-first"><b>推しサポート</b>(いざという時に出せる絵札)になるよ！</span><br>推しが関係する予想を当てると<br><b>月ごとの推しボーナス</b></p>
   <div class="oshi-grid" id="oshiGrid"></div>
   <p class="oshi-count" id="oshiCount"></p>
   <button class="start-btn oshi-start" id="oshiStartBtn" disabled>選んだ推しでスタート</button>
@@ -1555,7 +1566,7 @@
         { v:"ver 1.0", text:"初版" }
       ],
       oshiTitle: '推しの<span class="accent">V</span>さんを選んでね',
-      oshiSub: '推しの札はゲーム中の<b>推しサポート</b>になり、<br>いざという時に出せるよ<br>推しが関係する予想を当てると<br><b>月ごとの推しボーナス</b>',
+      oshiSub: '<span class="oshi-first"><b>推しサポート</b>(いざという時に出せる絵札)になるよ！</span><br>推しが関係する予想を当てると<br><b>月ごとの推しボーナス</b>',
       oshiStart: "選んだ推しでスタート",
       oshiCount: function(n){
         if (n >= 3) return "3人選んだよ！ このままスタートできるよ（3／3）";
@@ -1703,7 +1714,7 @@
         { v:"ver 1.0", text:"First release" }
       ],
       oshiTitle: 'Choose your fave <span class="accent">V</span>',
-      oshiSub: 'They wait in your <b>Fave Support</b>,<br>ready to play when you need a rescue<br>Guess right on a turn with a fave card<br>for a <b>monthly fave bonus</b>',
+      oshiSub: '<span class="oshi-first">It\'s <b>Fave Support</b> (a picture card for a pinch)!</span><br>Guess right on a turn with a fave card<br>for a <b>monthly fave bonus</b>',
       oshiStart: "Start with Your Picks",
       oshiCount: function(n){
         if (n >= 3) return "3 picked — that's the max! You can start now (3/3)";
@@ -1851,7 +1862,7 @@
         { v:"ver 1.0", text:"첫 버전" }
       ],
       oshiTitle: '최애 <span class="accent">V</span>를 골라 주세요',
-      oshiSub: '최애 패는 게임 중 <b>최애 서포트</b>에 보관되어,<br>필요할 때 꺼내 쓸 수 있어요<br>최애 패가 관련된 예상을 맞히면<br><b>월별 최애 보너스</b>',
+      oshiSub: '<span class="oshi-first"><b>최애 서포트</b>(필요할 때 쓰는 그림 패)가 돼요!</span><br>최애 패가 관련된 예상을 맞히면<br><b>월별 최애 보너스</b>',
       oshiStart: "고른 최애로 시작",
       oshiCount: function(n){
         if (n >= 3) return "3명 골랐어요! 이대로 시작할 수 있어요 (3/3)";
