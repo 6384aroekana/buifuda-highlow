@@ -41,12 +41,12 @@
   /* ---------- sound toggle ---------- */
   .sound-btn{
     position:fixed; top:calc(10px + env(safe-area-inset-top)); right:12px; z-index:50;
-    width:48px; height:48px; min-height:48px;
+    width:36px; height:36px; min-height:36px;
     display:flex; align-items:center; justify-content:center;
     background:rgba(20,24,44,.85); border:1px solid var(--gold-soft); border-radius:50%;
     color:var(--gold);
   }
-  .sound-btn svg{ width:24px; height:24px; }
+  .sound-btn svg{ width:18px; height:18px; }
   .sound-btn .icon-off{ display:none; }
   .sound-btn.muted .icon-on{ display:none; }
   .sound-btn.muted .icon-off{ display:block; }
@@ -500,18 +500,26 @@
     text-shadow:0 1px 5px rgba(10,8,30,.95), 0 0 14px rgba(10,8,30,.6);
   }
   .oshi-title .accent{ color:#ff8a84; }
-  .oshi-sub{ margin:0; color:#e2dbc6; font-size:clamp(12px,3.4vw,13.5px); letter-spacing:.06em; line-height:1.7; text-shadow:0 1px 4px rgba(10,8,30,.95), 0 0 10px rgba(10,8,30,.65); }
+  /* width:100% + text-align:center: the description is centred
+     on the SCREEN's true centre. As a shrink-to-fit flex item
+     (let alone with a right padding reserving room for the sound
+     button) its box — and so its centre — sat left of the
+     screen's centre. The screen's own side padding is symmetric
+     (16px each side), so a full-width centred line lands exactly
+     mid-screen. The lines sit below the title row the sound
+     button overlaps, and the button is now 36px, so the text
+     never runs under it. */
+  .oshi-sub{ margin:0; width:100%; text-align:center; color:#e2dbc6; font-size:clamp(12px,3.4vw,13.5px); letter-spacing:.06em; line-height:1.7; text-shadow:0 1px 4px rgba(10,8,30,.95), 0 0 10px rgba(10,8,30,.65); }
   .oshi-sub b{ color:#f0b429; white-space:nowrap; }
-  /* the first line of the new-rules description is ONE unbroken
-     line by request: it never wraps, and it runs a step smaller
-     than the lines below it so the whole sentence fits on one
-     line even at iPhone SE2 width (375px, where the short-
-     viewport rule also reserves 56px on the right for the sound
-     button — at ~2.82vw the Japanese sentence measures ~255px,
-     inside the ~287px that leaves) */
+  /* both lines of the new-rules description are ONE unbroken
+     line each by request: they never wrap, and they run a step
+     smaller than the classic-rules text so each whole sentence
+     fits on one line even at iPhone SE2 width (375px — at
+     ~2.6vw the longest Japanese line, 27 full-width glyphs,
+     measures ~263px, centred with ~56px clear on each side) */
   .oshi-sub .oshi-first{
     display:inline-block; white-space:nowrap;
-    font-size:clamp(9.5px,2.82vw,11.5px); letter-spacing:0;
+    font-size:clamp(9px,2.6vw,11px); letter-spacing:0;
   }
   .oshi-grid{
     display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
@@ -1018,13 +1026,14 @@
        ~89vw wide, one card ≈ 21% of the screen width, capped by
        dvh so the column still fits); the height is taken back
        from the heading, the description, the gaps, the count
-       line and the start button instead. The description also
-       gets right padding so its first line clears the sound
-       button in the top-right corner */
+       line and the start button instead. The description gets
+       NO right padding: it is centred on the screen's true
+       centre (see the base .oshi-sub rule), and its lines sit
+       below the now-smaller 36px sound button, so nothing
+       needs to be reserved for it */
     #oshiScreen{ gap:4px; }
     .oshi-title{ font-size:clamp(19px,5.6vw,23px); }
     .oshi-sub{
-      padding-right:56px;
       font-size:clamp(11.5px,3.2vw,12px); line-height:1.44;
     }
     .oshi-grid{ width:min(89vw, 50.5dvh); gap:5px; }
@@ -1212,7 +1221,7 @@
     <label for="nameInput" id="nameLabel">名前</label>
     <input id="nameInput" type="text" maxlength="12" placeholder="名前を入力してね" autocomplete="off" />
   </div>
-  <button class="start-btn" id="startBtn">スタート</button>
+  <button class="start-btn" id="startBtn">はじめる</button>
   <div class="title-btns">
     <button class="sub-btn" id="historyBtn">プレイ履歴</button>
     <button class="sub-btn" id="howtoBtn">遊び方</button>
@@ -1222,10 +1231,10 @@
 <!-- ================= OSHI SELECT ================= -->
 <section class="screen" id="oshiScreen">
   <h2 class="oshi-title" id="oshiTitle">推しの<span class="accent">V</span>さんを選んでね</h2>
-  <p class="oshi-sub" id="oshiSub"><span class="oshi-first"><b>推しサポート</b>(いざという時に出せる絵札)になるよ！</span><br>推しが関係する予想を当てると<br><b>月ごとの推しボーナス</b></p>
+  <p class="oshi-sub" id="oshiSub"><span class="oshi-first">推しのVさんで予想を当てると推しボーナスが付くよ！</span><br><span class="oshi-first">更に推しサポート（いざという時に出せる絵札）になるよ！</span></p>
   <div class="oshi-grid" id="oshiGrid"></div>
   <p class="oshi-count" id="oshiCount"></p>
-  <button class="start-btn oshi-start" id="oshiStartBtn" disabled>選んだ推しでスタート</button>
+  <button class="start-btn oshi-start" id="oshiStartBtn" disabled>はじめる</button>
 </section>
 
 <!-- ================= GAME ================= -->
@@ -1547,7 +1556,7 @@
       sound: "音のオン・オフ",
       nameLabel: "名前",
       namePh: "名前を入力してね",
-      start: "スタート",
+      start: "はじめる",
       historyBtn: "プレイ履歴",
       howtoBtn: "遊び方",
       changelogBtn: "変更履歴",
@@ -1566,15 +1575,15 @@
         { v:"ver 1.0", text:"初版" }
       ],
       oshiTitle: '推しの<span class="accent">V</span>さんを選んでね',
-      oshiSub: '<span class="oshi-first"><b>推しサポート</b>(いざという時に出せる絵札)になるよ！</span><br>推しが関係する予想を当てると<br><b>月ごとの推しボーナス</b>',
-      oshiStart: "選んだ推しでスタート",
+      oshiSub: '<span class="oshi-first">推しのVさんで予想を当てると推しボーナスが付くよ！</span><br><span class="oshi-first">更に推しサポート（いざという時に出せる絵札）になるよ！</span>',
+      oshiStart: "はじめる",
       oshiCount: function(n){
         if (n >= 3) return "3人選んだよ！ このままスタートできるよ（3／3）";
         if (n >= 1) return "スタートできるよ！ あと" + (3 - n) + "人まで選べるよ（" + n + "／3）";
         return "推しを1人以上選んでね（0／3）";
       },
       oshiSub1: '推しを<b>1人</b>選んでね<br>推しが関係する予想を当てると<br><b>月ごとの推しボーナス</b>',
-      oshiStart1: "この推しでスタート",
+      oshiStart1: "はじめる",
       oshiCount1: function(n){
         return n >= 1 ? "この推しでスタートできるよ" : "推しを1人選んでね（0／1）";
       },
@@ -1695,7 +1704,7 @@
       sound: "Toggle sound",
       nameLabel: "Name",
       namePh: "Enter your name",
-      start: "START",
+      start: "Start",
       historyBtn: "History",
       howtoBtn: "How to Play",
       changelogBtn: "Changelog",
@@ -1714,15 +1723,15 @@
         { v:"ver 1.0", text:"First release" }
       ],
       oshiTitle: 'Choose your fave <span class="accent">V</span>',
-      oshiSub: '<span class="oshi-first">It\'s <b>Fave Support</b> (a picture card for a pinch)!</span><br>Guess right on a turn with a fave card<br>for a <b>monthly fave bonus</b>',
-      oshiStart: "Start with Your Picks",
+      oshiSub: '<span class="oshi-first">Guess right with your fave V to earn a fave bonus!</span><br><span class="oshi-first">Plus, Fave Support (a picture card for a pinch)!</span>',
+      oshiStart: "Start",
       oshiCount: function(n){
         if (n >= 3) return "3 picked — that's the max! You can start now (3/3)";
         if (n >= 1) return "You can start! Pick up to " + (3 - n) + " more if you like (" + n + "/3)";
         return "Pick at least 1 fave (0/3)";
       },
       oshiSub1: 'Pick <b>1</b> fave card<br>Guess right on a turn with a fave card<br>for a <b>monthly fave bonus</b>',
-      oshiStart1: "Start with This Fave",
+      oshiStart1: "Start",
       oshiCount1: function(n){
         return n >= 1 ? "Ready! You can start with this fave" : "Pick 1 fave (0/1)";
       },
@@ -1843,7 +1852,7 @@
       sound: "소리 켜기/끄기",
       nameLabel: "이름",
       namePh: "이름을 입력해 주세요",
-      start: "시작",
+      start: "시작하기",
       historyBtn: "플레이 기록",
       howtoBtn: "게임 방법",
       changelogBtn: "변경 이력",
@@ -1862,15 +1871,15 @@
         { v:"ver 1.0", text:"첫 버전" }
       ],
       oshiTitle: '최애 <span class="accent">V</span>를 골라 주세요',
-      oshiSub: '<span class="oshi-first"><b>최애 서포트</b>(필요할 때 쓰는 그림 패)가 돼요!</span><br>최애 패가 관련된 예상을 맞히면<br><b>월별 최애 보너스</b>',
-      oshiStart: "고른 최애로 시작",
+      oshiSub: '<span class="oshi-first">최애 V로 예상을 맞히면 최애 보너스가 붙어요!</span><br><span class="oshi-first">게다가 최애 서포트(필요할 때 쓰는 그림 패)가 돼요!</span>',
+      oshiStart: "시작하기",
       oshiCount: function(n){
         if (n >= 3) return "3명 골랐어요! 이대로 시작할 수 있어요 (3/3)";
         if (n >= 1) return "시작할 수 있어요! " + (3 - n) + "명 더 고를 수 있어요 (" + n + "/3)";
         return "최애를 1명 이상 골라 주세요 (0/3)";
       },
       oshiSub1: '최애를 <b>1명</b> 골라 주세요<br>최애 패가 관련된 예상을 맞히면<br><b>월별 최애 보너스</b>',
-      oshiStart1: "이 최애로 시작",
+      oshiStart1: "시작하기",
       oshiCount1: function(n){
         return n >= 1 ? "이 최애로 시작할 수 있어요" : "최애를 1명 골라 주세요 (0/1)";
       },
