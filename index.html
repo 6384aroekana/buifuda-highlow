@@ -486,7 +486,7 @@
   }
   .oshi-title .accent{ color:#ff8a84; }
   .oshi-sub{ margin:0; color:#e2dbc6; font-size:clamp(12px,3.4vw,13.5px); letter-spacing:.06em; line-height:1.7; text-shadow:0 1px 4px rgba(10,8,30,.95), 0 0 10px rgba(10,8,30,.65); }
-  .oshi-sub b{ color:#f0b429; }
+  .oshi-sub b{ color:#f0b429; white-space:nowrap; }
   .oshi-grid{
     display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
     width:min(94vw, 44dvh);
@@ -1052,58 +1052,48 @@
 
   /* ---------- title screen: short-viewport compaction ----------
      When the viewport is too short to hold the whole title screen
-     — e.g. an iPhone SE2 (667pt tall), where the bottom button row
-     (プレイ履歴／遊び方) and the version line used to clip below
-     the fold — the title screen alone packs tighter in three
-     steps: at 720px and under the logo's top padding, the card
-     fan, the gaps and every control shrink a step; the 640px and
-     540px steps below squeeze further still, so START, the buttons
-     below it and the version line all fit inside the visible area
-     and stay tappable. (On short screens the title artwork is
-     height-limited by `contain`, so the baked-in logo's bottom
-     edge sits at ~28% of the viewport height; 30dvh of top
-     padding still clears it.) At any taller viewport none of
-     these rules apply and the title screen looks exactly as
-     designed. No other screen is touched. */
+     — e.g. an iPhone SE2 in an in-app browser, where only ~600px
+     of the 667pt layout shows and the bottom button row
+     (プレイ履歴／遊び方), the version line and the changelog
+     button used to sink below the visible area — the title screen
+     alone packs tighter in three steps. The old 30dvh of top
+     padding was the single biggest block, so each step cuts it
+     hard; but the padding exists to clear the logo baked into
+     the title artwork, whose bottom edge sits at ~27.6% of the
+     artwork's height (on phones the artwork is height-limited by
+     `contain`, i.e. ~27.6dvh, so a padding under that would slide
+     the card fan up over the logo). Each step therefore also
+     scales BOTH artwork layers down by the same factor at the
+     same position — the two layers are the same scene with and
+     without the logo, so they stay registered — which raises the
+     logo's bottom edge in proportion (74% → ~20.4dvh, 68% →
+     ~18.8dvh, 62% → ~17.1dvh), and the reduced padding
+     (21 / 19.5 / 18dvh) still clears it, card tops included.
+     Together with the smaller fan and tighter rows, the whole
+     column — special-day banner shown — totals ~555px at a
+     667px layout height, inside the ~600px visible area, so
+     START, the buttons below it, the version line and the
+     changelog button all stay on screen and tappable. At any
+     taller viewport none of these rules apply and the title
+     screen looks exactly as designed. No other screen is
+     touched. */
   @media (max-height:720px){
     #titleScreen{
-      padding-top:calc(30dvh + env(safe-area-inset-top));
-      padding-bottom:calc(4px + env(safe-area-inset-bottom));
-      gap:4px;
+      padding-top:calc(21dvh + env(safe-area-inset-top));
+      padding-bottom:calc(3px + env(safe-area-inset-bottom));
+      gap:3px;
+    }
+    #titleScreen::before{
+      background-size:auto, auto 74%, auto 74%;
+      background-position:center top, center top, center top;
     }
     /* shrink the fan visually and reclaim the dead layout space
-       the scale leaves below it (10% of its height, ~9px) */
+       the scale leaves below it (20% of its height, ~24px) */
     #titleScreen .title-cards{
-      transform:scale(.9); transform-origin:50% 0;
-      margin-bottom:-9px;
+      transform:scale(.8); transform-origin:50% 0;
+      margin-bottom:-24px;
     }
-    #titleScreen .special-banner{ padding:6px 16px; font-size:13px; line-height:1.42; }
-    #titleScreen .lang-toggle button,
-    #titleScreen .mode-toggle button{
-      min-height:31px; padding:5px 10px; font-size:13px;
-    }
-    #titleScreen .mode-desc{ font-size:11px; letter-spacing:.1em; }
-    #titleScreen .name-box{ gap:6px; }
-    #titleScreen .name-box label{ padding:2px 9px; font-size:12.5px; }
-    #titleScreen .name-box input{ min-height:44px; padding:9px 12px; }
-    #titleScreen .start-btn{ padding:10px 12px; font-size:18.5px; }
-    #titleScreen .sub-btn{ padding:9px 6px; font-size:14px; }
-    #titleScreen .changelog-btn{ min-height:27px; padding:3px 12px; }
-    #titleScreen .version{ font-size:11px; }
-  }
-  @media (max-height:640px){
-    #titleScreen{
-      padding-top:calc(30dvh + env(safe-area-inset-top));
-      padding-bottom:calc(2px + env(safe-area-inset-bottom));
-      gap:2px;
-    }
-    /* shrink the fan visually and reclaim the dead layout space
-       the scale leaves below it (13% of its height, ~12px) */
-    #titleScreen .title-cards{
-      transform:scale(.87); transform-origin:50% 0;
-      margin-bottom:-12px;
-    }
-    #titleScreen .special-banner{ padding:4px 14px; font-size:12.5px; line-height:1.4; }
+    #titleScreen .special-banner{ padding:5px 14px; font-size:12.5px; line-height:1.35; }
     #titleScreen .lang-toggle button,
     #titleScreen .mode-toggle button{
       min-height:29px; padding:4px 10px; font-size:13px;
@@ -1111,23 +1101,61 @@
     #titleScreen .mode-desc{ font-size:11px; letter-spacing:.1em; }
     #titleScreen .name-box{ gap:5px; }
     #titleScreen .name-box label{ padding:2px 9px; font-size:12.5px; }
-    #titleScreen .name-box input{ min-height:40px; padding:8px 12px; }
-    #titleScreen .start-btn{ padding:8px 12px; font-size:18px; }
+    #titleScreen .name-box input{ min-height:40px; padding:9px 12px; }
+    #titleScreen .start-btn{ padding:9px 12px; font-size:18px; }
+    #titleScreen .sub-btn{ padding:8px 6px; font-size:14px; }
+    #titleScreen .changelog-btn{ min-height:25px; padding:3px 12px; }
+    #titleScreen .version{ font-size:11px; }
+  }
+  @media (max-height:640px){
+    #titleScreen{
+      padding-top:calc(19.5dvh + env(safe-area-inset-top));
+      padding-bottom:calc(2px + env(safe-area-inset-bottom));
+      gap:2px;
+    }
+    #titleScreen::before{
+      background-size:auto, auto 68%, auto 68%;
+      background-position:center top, center top, center top;
+    }
+    /* shrink the fan visually and reclaim the dead layout space
+       the scale leaves below it (22% of its height, ~22px) */
+    #titleScreen .title-cards{
+      transform:scale(.78); transform-origin:50% 0;
+      margin-bottom:-22px;
+    }
+    #titleScreen .special-banner{ padding:4px 13px; font-size:12.5px; line-height:1.35; }
+    #titleScreen .lang-toggle button,
+    #titleScreen .mode-toggle button{
+      min-height:28px; padding:4px 10px; font-size:13px;
+    }
+    #titleScreen .mode-desc{ font-size:11px; letter-spacing:.1em; }
+    #titleScreen .name-box{ gap:5px; }
+    #titleScreen .name-box label{ padding:2px 9px; font-size:12.5px; }
+    #titleScreen .name-box input{ min-height:38px; padding:8px 12px; }
+    #titleScreen .start-btn{ padding:8px 12px; font-size:17.5px; }
     #titleScreen .sub-btn{ padding:7px 6px; font-size:14px; }
-    #titleScreen .changelog-btn{ min-height:26px; padding:3px 12px; }
+    #titleScreen .changelog-btn{ min-height:24px; padding:3px 12px; }
   }
   /* very short panes (split view, landscape phones): one step more */
   @media (max-height:540px){
-    #titleScreen{ gap:1px; }
-    #titleScreen .special-banner{ padding:3px 12px; font-size:11.5px; }
-    #titleScreen .title-cards{ transform:scale(.8); margin-bottom:-18px; }
+    #titleScreen{
+      padding-top:calc(18dvh + env(safe-area-inset-top));
+      gap:1px;
+    }
+    #titleScreen::before{
+      background-size:auto, auto 62%, auto 62%;
+      background-position:center top, center top, center top;
+    }
+    #titleScreen .special-banner{ padding:3px 12px; font-size:11.5px; line-height:1.35; }
+    #titleScreen .title-cards{ transform:scale(.72); margin-bottom:-26px; }
     #titleScreen .lang-toggle button,
     #titleScreen .mode-toggle button{
-      min-height:27px; padding:3px 10px; font-size:12.5px;
+      min-height:26px; padding:3px 10px; font-size:12.5px;
     }
-    #titleScreen .name-box input{ min-height:38px; padding:7px 12px; }
+    #titleScreen .name-box input{ min-height:36px; padding:7px 12px; }
     #titleScreen .start-btn{ padding:7px 12px; font-size:17px; }
     #titleScreen .sub-btn{ padding:6px 6px; }
+    #titleScreen .changelog-btn{ min-height:23px; }
   }
 </style>
 </head>
@@ -1193,7 +1221,7 @@
 <!-- ================= OSHI SELECT ================= -->
 <section class="screen" id="oshiScreen">
   <h2 class="oshi-title" id="oshiTitle">推しの<span class="accent">V</span>さんを選んでね</h2>
-  <p class="oshi-sub" id="oshiSub">推しを<b>1〜3人</b>選んでね。推しの札はゲーム中の<b>推しサポート</b>になり、いざという時に出せるよ<br>推しが関係する予想を当てると<b>月ごとの推しボーナス</b></p>
+  <p class="oshi-sub" id="oshiSub">推しを<b>1〜3人</b>選んでね。<br>推しの札はゲーム中の<b>推しサポート</b>になり、<br>いざという時に出せるよ<br>推しが関係する予想を当てると<br><b>月ごとの推しボーナス</b></p>
   <div class="oshi-grid" id="oshiGrid"></div>
   <p class="oshi-count" id="oshiCount"></p>
   <button class="start-btn oshi-start" id="oshiStartBtn" disabled>選んだ推しでスタート</button>
@@ -1536,14 +1564,14 @@
         { v:"ver 1.0", text:"初版" }
       ],
       oshiTitle: '推しの<span class="accent">V</span>さんを選んでね',
-      oshiSub: '推しを<b>1〜3人</b>選んでね。推しの札はゲーム中の<b>推しサポート</b>になり、いざという時に出せるよ<br>推しが関係する予想を当てると<b>月ごとの推しボーナス</b>',
+      oshiSub: '推しを<b>1〜3人</b>選んでね。<br>推しの札はゲーム中の<b>推しサポート</b>になり、<br>いざという時に出せるよ<br>推しが関係する予想を当てると<br><b>月ごとの推しボーナス</b>',
       oshiStart: "選んだ推しでスタート",
       oshiCount: function(n){
         if (n >= 3) return "3人選んだよ！ このままスタートできるよ（3／3）";
         if (n >= 1) return "スタートできるよ！ あと" + (3 - n) + "人まで選べるよ（" + n + "／3）";
         return "推しを1人以上選んでね（0／3）";
       },
-      oshiSub1: '推しを<b>1人</b>選んでね<br>推しが関係する予想を当てると<b>月ごとの推しボーナス</b>',
+      oshiSub1: '推しを<b>1人</b>選んでね<br>推しが関係する予想を当てると<br><b>月ごとの推しボーナス</b>',
       oshiStart1: "この推しでスタート",
       oshiCount1: function(n){
         return n >= 1 ? "この推しでスタートできるよ" : "推しを1人選んでね（0／1）";
@@ -1683,14 +1711,14 @@
         { v:"ver 1.0", text:"First release" }
       ],
       oshiTitle: 'Choose your fave <span class="accent">V</span>',
-      oshiSub: 'Pick <b>1–3</b> fave cards. They wait in your <b>Fave Support</b> during the game, ready to play when you need a rescue<br>Guess right on a turn with a fave card for a <b>monthly fave bonus</b>',
+      oshiSub: 'Pick <b>1–3</b> fave cards.<br>They wait in your <b>Fave Support</b>,<br>ready to play when you need a rescue<br>Guess right on a turn with a fave card<br>for a <b>monthly fave bonus</b>',
       oshiStart: "Start with Your Picks",
       oshiCount: function(n){
         if (n >= 3) return "3 picked — that's the max! You can start now (3/3)";
         if (n >= 1) return "You can start! Pick up to " + (3 - n) + " more if you like (" + n + "/3)";
         return "Pick at least 1 fave (0/3)";
       },
-      oshiSub1: 'Pick <b>1</b> fave card<br>Guess right on a turn with a fave card for a <b>monthly fave bonus</b>',
+      oshiSub1: 'Pick <b>1</b> fave card<br>Guess right on a turn with a fave card<br>for a <b>monthly fave bonus</b>',
       oshiStart1: "Start with This Fave",
       oshiCount1: function(n){
         return n >= 1 ? "Ready! You can start with this fave" : "Pick 1 fave (0/1)";
@@ -1830,14 +1858,14 @@
         { v:"ver 1.0", text:"첫 버전" }
       ],
       oshiTitle: '최애 <span class="accent">V</span>를 골라 주세요',
-      oshiSub: '최애를 <b>1~3명</b> 골라 주세요. 최애 패는 게임 중 <b>최애 서포트</b>에 보관되어, 필요할 때 꺼내 쓸 수 있어요<br>최애 패가 관련된 예상을 맞히면 <b>월별 최애 보너스</b>',
+      oshiSub: '최애를 <b>1~3명</b> 골라 주세요.<br>최애 패는 게임 중 <b>최애 서포트</b>에 보관되어,<br>필요할 때 꺼내 쓸 수 있어요<br>최애 패가 관련된 예상을 맞히면<br><b>월별 최애 보너스</b>',
       oshiStart: "고른 최애로 시작",
       oshiCount: function(n){
         if (n >= 3) return "3명 골랐어요! 이대로 시작할 수 있어요 (3/3)";
         if (n >= 1) return "시작할 수 있어요! " + (3 - n) + "명 더 고를 수 있어요 (" + n + "/3)";
         return "최애를 1명 이상 골라 주세요 (0/3)";
       },
-      oshiSub1: '최애를 <b>1명</b> 골라 주세요<br>최애 패가 관련된 예상을 맞히면 <b>월별 최애 보너스</b>',
+      oshiSub1: '최애를 <b>1명</b> 골라 주세요<br>최애 패가 관련된 예상을 맞히면<br><b>월별 최애 보너스</b>',
       oshiStart1: "이 최애로 시작",
       oshiCount1: function(n){
         return n >= 1 ? "이 최애로 시작할 수 있어요" : "최애를 1명 골라 주세요 (0/1)";
