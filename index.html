@@ -944,9 +944,17 @@
      (It used to float absolutely at the bottom-right and landed on
      top of the card name and the result line.) */
   .detail-result{
-    --d-oshi-w:min(11vw,42px);
+    /* the mini fave cards use the SAME width as the game-over
+       screen's (.over-info, min(8vw,30px)): at the old 11vw/42px
+       the two side columns ate ~146px each on a 375px phone,
+       leaving the centre column only ~51px — the result text
+       wrapped one character per line into a tall vertical strip
+       and pushed the back button off the bottom of the screen.
+       The +10px is the row's two 5px gaps (no side margin here,
+       unlike .over-info's +20px). */
+    --d-oshi-w:min(8vw,30px);
     display:grid; width:100%;
-    grid-template-columns:calc(var(--d-oshi-w) * 3 + 22px) minmax(0,1fr) calc(var(--d-oshi-w) * 3 + 22px);
+    grid-template-columns:calc(var(--d-oshi-w) * 3 + 10px) minmax(0,1fr) calc(var(--d-oshi-w) * 3 + 10px);
     align-items:start; justify-items:center;
   }
   .detail-result-main{ grid-column:2; min-width:0; text-align:center; }
