@@ -120,6 +120,7 @@
      ribbon ends. Hidden the rest of the year. */
   .special-banner{
     display:none; position:relative;
+    white-space:pre-line;
     width:min(350px,92vw); padding:7px 20px;
     background:linear-gradient(180deg,#ffe98a,#d9a94a);
     color:#3a2403; border:1.5px solid #fff3c4; border-radius:6px;
@@ -1084,26 +1085,55 @@
   }
 
   /* ---------- title screen: short-viewport compaction ----------
-     Preview-only squeeze. When the viewport is too short to hold
-     the whole title screen — e.g. the Muse app preview, where the
-     app header eats into the display area and the floating toolbar
-     covers the bottom of the page — the title screen alone packs
-     tighter: the logo area (padding-top), the card fan, the gaps
-     and every control shrink a step so START and the buttons below
-     it fit inside the visible area and stay tappable. (On short
-     screens the title artwork is height-limited by `contain`, so
-     the baked-in logo's bottom edge sits at ~28% of the viewport
-     height; 30dvh of top padding still clears it.) At any taller
-     viewport none of these rules apply and the title screen looks
-     exactly as designed. No other screen is touched. */
+     When the viewport is too short to hold the whole title screen,
+     the title screen alone packs tighter, in steps (720px, then
+     640px, then 540px): the logo area (padding-top), the card fan,
+     the special-day ribbon, the language / mode toggle rows, the
+     name field, START and the buttons under it all shrink a step
+     and the gaps tighten, so the bottom button row (history /
+     ranking / how to play) and the version line stay inside the
+     screen and tappable. This is the iPhone SE2 case (667pt tall):
+     the ranking button added in ver 2.1 stretched the column past
+     the bottom edge there, and the same squeeze also covers the
+     Muse app preview, whose header and floating toolbar eat into
+     the display area. (On short screens the title artwork is
+     height-limited by `contain`, so the baked-in logo's bottom
+     edge sits at ~28–29% of the viewport height; 29dvh of top
+     padding plus the fan's own built-in top margin still clears
+     it.) At any taller viewport none of these rules apply and the
+     title screen looks exactly as designed. No other screen is
+     touched. */
+  @media (max-height:720px){
+    #titleScreen{
+      padding-top:calc(29dvh + env(safe-area-inset-top));
+      padding-bottom:calc(4px + env(safe-area-inset-bottom));
+      gap:4px;
+    }
+    /* shrink the fan visually and reclaim the dead layout space
+       the scale leaves below it (10% of its height, ~12px) */
+    #titleScreen .title-cards{
+      transform:scale(.9); transform-origin:50% 0;
+      margin-bottom:-12px;
+    }
+    #titleScreen .special-banner{ padding:5px 16px; font-size:12.5px; line-height:1.4; }
+    #titleScreen .lang-toggle button,
+    #titleScreen .mode-toggle button{
+      min-height:31px; padding:5px 10px; font-size:13px;
+    }
+    #titleScreen .mode-desc{ font-size:11px; letter-spacing:.1em; }
+    #titleScreen .name-box{ gap:6px; }
+    #titleScreen .name-box label{ padding:2px 9px; font-size:12.5px; }
+    #titleScreen .name-box input{ min-height:42px; padding:9px 12px; }
+    #titleScreen .start-btn{ padding:10px 12px; font-size:18px; }
+    #titleScreen .sub-btn{ min-height:40px; padding:8px 6px; font-size:14px; }
+    #titleScreen .changelog-btn{ min-height:27px; padding:3px 12px; }
+  }
   @media (max-height:640px){
     #titleScreen{
-      padding-top:calc(30dvh + env(safe-area-inset-top));
+      padding-top:calc(28.5dvh + env(safe-area-inset-top));
       padding-bottom:calc(2px + env(safe-area-inset-bottom));
       gap:3px;
     }
-    /* shrink the fan visually and reclaim the dead layout space
-       the scale leaves below it (10% of its height, ~9px) */
     #titleScreen .title-cards{
       transform:scale(.9); transform-origin:50% 0;
       margin-bottom:-9px;
@@ -1118,7 +1148,7 @@
     #titleScreen .name-box label{ padding:2px 9px; font-size:12.5px; }
     #titleScreen .name-box input{ min-height:42px; padding:8px 12px; }
     #titleScreen .start-btn{ padding:9px 12px; font-size:18px; }
-    #titleScreen .sub-btn{ padding:8px 6px; font-size:14px; }
+    #titleScreen .sub-btn{ min-height:38px; padding:8px 6px; font-size:14px; }
     #titleScreen .changelog-btn{ min-height:26px; padding:3px 12px; }
   }
   /* very short panes (split view, landscape phones): one step more */
@@ -1132,7 +1162,7 @@
     }
     #titleScreen .name-box input{ min-height:40px; padding:7px 12px; }
     #titleScreen .start-btn{ padding:8px 12px; font-size:17.5px; }
-    #titleScreen .sub-btn{ padding:7px 6px; }
+    #titleScreen .sub-btn{ min-height:36px; padding:7px 6px; }
   }
 </style>
 </head>
@@ -1586,7 +1616,7 @@
       feedbackRescue: function(pts){ return "推し救済！ どちらでも正解 ＋" + pts + "pt"; },
       specialBanner: function(name, kind){
         var what = kind === "both" ? "誕生日＆デビュー記念日" : (kind === "debut" ? "デビュー記念日" : "誕生日");
-        return "今日は " + name + " さんの" + what + "！推しボーナスアップ中";
+        return "今日は " + name + " さんの" + what + "！\n推しボーナスアップ中";
       },
       playerSuffix: " さん",
       bestText: "自己ベスト",
@@ -1739,7 +1769,7 @@
       feedbackRescue: function(pts){ return "Fave rescue! Correct either way +" + pts + "pt"; },
       specialBanner: function(name, kind){
         var what = kind === "both" ? "birthday & debut anniversary" : (kind === "debut" ? "debut anniversary" : "birthday");
-        return "Today is " + name + "'s " + what + "! Fave bonuses boosted";
+        return "Today is " + name + "'s " + what + "!\nFave bonuses boosted";
       },
       playerSuffix: "",
       bestText: "Best",
@@ -1892,7 +1922,7 @@
       feedbackRescue: function(pts){ return "최애 구제! 어느 쪽이든 정답 +" + pts + "pt"; },
       specialBanner: function(name, kind){
         var what = kind === "both" ? "생일＆데뷔 기념일" : (kind === "debut" ? "데뷔 기념일" : "생일");
-        return "오늘은 " + name + " 님의 " + what + "! 최애 보너스 업 중";
+        return "오늘은 " + name + " 님의 " + what + "!\n최애 보너스 업 중";
       },
       playerSuffix: " 님",
       bestText: "개인 최고 기록",
@@ -3374,7 +3404,11 @@
       right.className = "rank-right";
       var st = document.createElement("div");
       st.className = "rank-streak";
-      st.innerHTML = r.streak + '<span class="unit">' + t().rankStreakUnit + '</span>';
+      st.textContent = String(r.streak);
+      var unit = document.createElement("span");
+      unit.className = "unit";
+      unit.textContent = t().rankStreakUnit;
+      st.appendChild(unit);
       var dt = document.createElement("div");
       dt.className = "rank-date";
       dt.textContent = fmtRankDate(r.date);
