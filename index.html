@@ -931,6 +931,50 @@
   #historyScreen .clear-confirm{ width:min(430px,96vw); flex:0 0 auto; }
   #historyScreen .version{ flex:0 0 auto; }
 
+  /* ---------- ranking screen ----------
+     Same column shape as the history screen: the list flexes and
+     scrolls, the back button is pinned below it, so the button
+     stays on screen even on iPhone SE2-height viewports. Each row:
+     rank (1st-3rd in gold / silver / bronze), player name, streak,
+     lap, fave card names and a short date. The row matching this
+     device's player name is highlighted with a gold frame. */
+  #rankingScreen{ gap:10px; }
+  .rank-list{
+    width:min(430px,96vw); flex:1 1 auto; min-height:0; overflow-y:auto;
+    display:flex; flex-direction:column; gap:6px; padding:2px;
+  }
+  .rank-item{
+    display:flex; align-items:center; gap:10px; text-align:left;
+    flex:0 0 auto; padding:8px 12px; border-radius:10px; color:var(--ink);
+    background:rgba(15,20,40,.6); border:1px solid var(--line);
+  }
+  .rank-item.me{
+    border-color:#ffd94d; background:rgba(84,64,8,.38);
+    box-shadow:0 0 12px rgba(255,217,77,.28);
+  }
+  .rank-no{
+    flex:0 0 auto; width:30px; text-align:center;
+    font-size:17px; font-weight:700; color:var(--ink-dim);
+    font-variant-numeric:tabular-nums;
+  }
+  .rank-no.r1{ color:#ffd94d; font-size:21px; }
+  .rank-no.r2{ color:#eef2f8; font-size:20px; }
+  .rank-no.r3{ color:#eda76f; font-size:20px; }
+  .rank-main{ flex:1 1 auto; min-width:0; }
+  .rank-name{
+    font-size:15.5px; font-weight:700; letter-spacing:.04em;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .rank-meta{
+    font-size:11.5px; color:var(--ink-dim); letter-spacing:.03em; margin-top:1px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .rank-right{ flex:0 0 auto; text-align:right; }
+  .rank-streak{ font-size:16.5px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .rank-streak .unit{ font-size:11px; color:var(--ink-dim); font-weight:400; }
+  .rank-date{ font-size:11px; color:var(--ink-dim); white-space:nowrap; margin-top:1px; }
+  #rankingScreen .back-btn{ flex:0 0 auto; }
+
   /* history detail (replay of the final screen) */
   #detailScreen{ gap:1.2dvh; position:relative; }
   .detail-cards{ display:flex; align-items:flex-start; justify-content:center; gap:4.5vw; width:100%; }
@@ -1143,10 +1187,11 @@
   <button class="start-btn" id="startBtn">スタート</button>
   <div class="title-btns">
     <button class="sub-btn" id="historyBtn">プレイ履歴</button>
+    <button class="sub-btn" id="rankBtn">ランキング</button>
     <button class="sub-btn" id="howtoBtn">遊び方</button>
   </div>
   <div class="title-meta">
-    <p class="version">ver 2.0</p>
+    <p class="version">ver 2.1</p>
     <button class="changelog-btn" id="changelogBtn">変更履歴</button>
   </div>
 </section>
@@ -1282,7 +1327,14 @@
     </div>
   </div>
   <button class="back-btn" id="histBackBtn">タイトルに戻る</button>
-  <p class="version">ver 2.0</p>
+  <p class="version">ver 2.1</p>
+</section>
+
+<!-- ================= RANKING ================= -->
+<section class="screen sub-screen" id="rankingScreen">
+  <h2 class="sub-title" id="rankTitle">みんなの<span class="accent">ランキング</span></h2>
+  <div class="rank-list" id="rankList"></div>
+  <button class="back-btn" id="rankBackBtn">タイトルに戻る</button>
 </section>
 
 <!-- ================= HOWTO ================= -->
@@ -1306,7 +1358,7 @@
   <h2 class="sub-title" id="changelogTitle">変更<span class="accent">履歴</span></h2>
   <div class="howto-body changelog-body" id="changelogBody"></div>
   <button class="back-btn" id="changelogBackBtn">タイトルに戻る</button>
-  <p class="version">ver 2.0</p>
+  <p class="version">ver 2.1</p>
 </section>
 
 <!-- ================= HISTORY DETAIL ================= -->
@@ -1360,6 +1412,13 @@
 <script>
 (function(){
   "use strict";
+
+  /* ---------- みんなのランキング: 記録置き場APIの設定 ----------
+     RANK_API_URL は後で差し替える前提の空文字プレースホルダ。
+     空の間はランキング画面が「準備中」表示になり、fetch は行わず、
+     ゲーム終了時の記録の自動送信も行わない。 */
+  const RANK_API_URL = 'https://script.google.com/macros/s/AKfycbxYU-505db7YVei01teR8KXvIMHjjRGLW49ljUnNpawRzOi1cokxLg4prec6ba5bDEX/exec';
+  const RANK_TOKEN = 'buifuda-2026';
 
   var MONTHS = [
     null,
@@ -1479,10 +1538,18 @@
       namePh: "名前を入力してね",
       start: "スタート",
       historyBtn: "プレイ履歴",
+      rankBtn: "ランキング",
+      rankTitle: 'みんなの<span class="accent">ランキング</span>',
+      rankLoading: "読み込み中…",
+      rankEmpty: "まだ記録がありません",
+      rankError: "読み込めませんでした",
+      rankSoon: "準備中です",
+      rankStreakUnit: "回",
       howtoBtn: "遊び方",
       changelogBtn: "変更履歴",
       changelogTitle: '変更<span class="accent">履歴</span>',
       changelogItems: [
+        { v:"ver 2.1", text:"みんなのランキングを追加／ゲーム終了時に記録が自動送信されるようになりました" },
         { v:"ver 2.0", text:"新ルール追加：推しを1〜3人選べる推しサポート機能（タイトル画面で従来ルールと切替可能）／場の推しと同カードのサポート使用で無条件正解＋7pt／推しの称号を500回まで追加／Vさんの誕生日・デビュー記念日はボーナスアップ" },
         { v:"ver 1.8", text:"結果をXに投稿できるボタンを追加／ゲーム画面で桜が舞い、2周目で銀色・3周目で金色に変化／同じ推しを使い続けると称号がもらえる／札の組み合わせで役名を表示／役目のアイディアをXで送れるボタンを追加／役目一覧は出すまで？？？表示に" },
         { v:"ver 1.7", text:"履歴画面のボタンを小さくして一覧を広げた" },
@@ -1624,10 +1691,18 @@
       namePh: "Enter your name",
       start: "START",
       historyBtn: "History",
+      rankBtn: "Ranking",
+      rankTitle: 'Rank<span class="accent">ing</span>',
+      rankLoading: "Loading…",
+      rankEmpty: "No records yet",
+      rankError: "Couldn't load the ranking",
+      rankSoon: "Coming soon",
+      rankStreakUnit: " in a row",
       howtoBtn: "How to Play",
       changelogBtn: "Changelog",
       changelogTitle: 'Change<span class="accent">log</span>',
       changelogItems: [
+        { v:"ver 2.1", text:"Added the shared ranking / Your record is now sent automatically when a game ends" },
         { v:"ver 2.0", text:"New mode: Fave Support — choose 1–3 faves (switchable with the classic rules on the title screen) / Using a support card that matches your fave on the field is an automatic win, +7pt / Oshi titles extended to 500 plays / Bonus up on each VTuber's birthday and debut anniversary" },
         { v:"ver 1.8", text:"Added a button to post results to X / Cherry blossoms drift on the game screen, turning silver on lap 2 and gold on lap 3 / Earn titles by sticking with the same fave card / Certain card pairs now show a combo name / Added a button to send combo ideas via X / Combo names in the list stay hidden as ??? until you get them" },
         { v:"ver 1.7", text:"Smaller buttons on the History screen, with more room for the list" },
@@ -1769,10 +1844,18 @@
       namePh: "이름을 입력해 주세요",
       start: "시작",
       historyBtn: "플레이 기록",
+      rankBtn: "랭킹",
+      rankTitle: '랭<span class="accent">킹</span>',
+      rankLoading: "불러오는 중…",
+      rankEmpty: "아직 기록이 없습니다",
+      rankError: "불러오지 못했습니다",
+      rankSoon: "준비 중입니다",
+      rankStreakUnit: "회",
       howtoBtn: "게임 방법",
       changelogBtn: "변경 이력",
       changelogTitle: '변경<span class="accent"> 이력</span>',
       changelogItems: [
+        { v:"ver 2.1", text:"모두의 랭킹을 추가 / 게임 종료 시 기록이 자동 전송되도록 했습니다" },
         { v:"ver 2.0", text:"새 규칙 추가: 최애를 1~3명 고를 수 있는 최애 서포트 기능 (타이틀 화면에서 기존 규칙과 전환 가능) / 장의 최애와 같은 카드의 서포트를 사용하면 무조건 정답 +7pt / 최애 칭호를 500회까지 추가 / V의 생일·데뷔 기념일에는 보너스 업" },
         { v:"ver 1.8", text:"결과를 X에 게시할 수 있는 버튼을 추가 / 게임 화면에 벚꽃이 흩날리고, 2바퀴째에 은색·3바퀴째에 금색으로 변화 / 같은 최애를 계속 사용하면 칭호를 받을 수 있다 / 패의 조합으로 역 이름 표시 / 역 아이디어를 X로 보낼 수 있는 버튼을 추가 / 역 목록은 직접 낼 때까지 ??? 표시" },
         { v:"ver 1.7", text:"기록 화면의 버튼을 작게 하고 목록 표시 영역을 넓혔다" },
@@ -1926,6 +2009,7 @@
   var titleScreen = $("titleScreen"), oshiScreen = $("oshiScreen"), gameScreen = $("gameScreen");
   var historyScreen = $("historyScreen"), howtoScreen = $("howtoScreen"), detailScreen = $("detailScreen");
   var changelogScreen = $("changelogScreen");
+  var rankingScreen = $("rankingScreen");
   var nameInput = $("nameInput");
   var currentImg = $("currentImg"), currentBadge = $("currentBadge"), currentName = $("currentName");
   var currentOshiBadge = $("currentOshiBadge"), nextOshiBadge = $("nextOshiBadge");
@@ -2924,6 +3008,7 @@
           };
           history.unshift(lastResult);
           saveHistory();
+          submitRanking();
           renderOshiTitles();
           /* the title lines under the final record: one line per
              fave, each prefixed with that fave's month — a "title
@@ -3128,7 +3213,7 @@
     return (d.getMonth() + 1) + "/" + d.getDate() + " " + p(d.getHours()) + ":" + p(d.getMinutes());
   }
   function showScreen(el){
-    var screens = [titleScreen, oshiScreen, gameScreen, historyScreen, howtoScreen, detailScreen, changelogScreen];
+    var screens = [titleScreen, oshiScreen, gameScreen, historyScreen, howtoScreen, detailScreen, changelogScreen, rankingScreen];
     for (var s = 0; s < screens.length; s++) screens[s].classList.remove("active");
     el.classList.add("active");
   }
@@ -3217,6 +3302,139 @@
     dd.textContent = showTime ? fmtTime(rec.time) + t().detailPlayedSuffix : "";
     dd.style.display = showTime ? "" : "none";
     showScreen(detailScreen);
+  }
+
+  /* ================= みんなのランキング =================
+     開いたら記録置き場APIから上位50件を取得して一覧表示する。
+     RANK_API_URL が空の間は「準備中です」と表示して fetch しない。
+     応答JSONの形は配列そのもの、または ranking / records / data の
+     いずれかに配列が入った形を受け付け、各行の項目名もよくある
+     別名（lap / oshi / time など）を吸収する。 */
+  var rankList = $("rankList");
+  function rankStatus(msg){
+    rankList.innerHTML = "";
+    var d = document.createElement("div");
+    d.className = "hist-empty";
+    d.textContent = msg;
+    rankList.appendChild(d);
+  }
+  function fmtRankDate(d){
+    if (!d || isNaN(d.getTime())) return "";
+    return (d.getMonth() + 1) + "/" + d.getDate();
+  }
+  function normalizeRankRow(rec){
+    if (!rec || typeof rec !== "object") return null;
+    var streak = +rec.streak;
+    if (isNaN(streak)) streak = 0;
+    var laps = +(rec.laps != null ? rec.laps : rec.lap);
+    if (isNaN(laps) || laps < 1) laps = 1;
+    var rawO = rec.oshis != null ? rec.oshis : rec.oshi;
+    var oshis = [];
+    if (typeof rawO === "string"){
+      rawO.split(",").forEach(function(s){
+        var m = parseInt(s, 10);
+        if (m >= 1 && m <= 12 && oshis.indexOf(m) < 0) oshis.push(m);
+      });
+    } else if (rawO && typeof rawO.length === "number"){
+      for (var i = 0; i < rawO.length; i++){
+        var m2 = +rawO[i];
+        if (m2 >= 1 && m2 <= 12 && oshis.indexOf(m2) < 0) oshis.push(m2);
+      }
+    }
+    var dv = rec.date != null ? rec.date : (rec.time != null ? rec.time : (rec.timestamp != null ? rec.timestamp : rec.ts));
+    var date = null;
+    if (dv != null && dv !== ""){
+      var dd = new Date(dv);
+      if (!isNaN(dd.getTime())) date = dd;
+    }
+    return { name: rec.name != null ? String(rec.name) : "", streak: streak, laps: laps, oshis: oshis, date: date };
+  }
+  function renderRankingRows(rows){
+    rankList.innerHTML = "";
+    var me = currentPlayerName();
+    rows.forEach(function(r, idx){
+      var item = document.createElement("div");
+      item.className = "rank-item" + (r.name && r.name === me ? " me" : "");
+      var no = document.createElement("div");
+      no.className = "rank-no" + (idx < 3 ? " r" + (idx + 1) : "");
+      no.textContent = String(idx + 1);
+      var main = document.createElement("div");
+      main.className = "rank-main";
+      var nm = document.createElement("div");
+      nm.className = "rank-name";
+      nm.textContent = r.name || t().guest;
+      var meta = document.createElement("div");
+      meta.className = "rank-meta";
+      var metaParts = [t().lap(r.laps)];
+      if (r.oshis.length) metaParts.push(oshiNamesJoined(r.oshis));
+      meta.textContent = metaParts.join(LANG === "en" ? " / " : "／");
+      main.appendChild(nm);
+      main.appendChild(meta);
+      var right = document.createElement("div");
+      right.className = "rank-right";
+      var st = document.createElement("div");
+      st.className = "rank-streak";
+      st.innerHTML = r.streak + '<span class="unit">' + t().rankStreakUnit + '</span>';
+      var dt = document.createElement("div");
+      dt.className = "rank-date";
+      dt.textContent = fmtRankDate(r.date);
+      right.appendChild(st);
+      right.appendChild(dt);
+      item.appendChild(no);
+      item.appendChild(main);
+      item.appendChild(right);
+      rankList.appendChild(item);
+    });
+  }
+  function openRanking(){
+    showScreen(rankingScreen);
+    if (!RANK_API_URL){ rankStatus(t().rankSoon); return; }
+    rankStatus(t().rankLoading);
+    var p;
+    try { p = fetch(RANK_API_URL + "?action=ranking&limit=50"); }
+    catch(e){ rankStatus(t().rankError); return; }
+    p.then(function(res){
+      if (!res.ok) throw new Error("ranking fetch failed");
+      return res.json();
+    }).then(function(data){
+      var arr = null;
+      if (data && typeof data.length === "number") arr = data;
+      else if (data && data.ranking) arr = data.ranking;
+      else if (data && data.records) arr = data.records;
+      else if (data && data.data) arr = data.data;
+      var rows = [];
+      if (arr){
+        for (var i = 0; i < arr.length && rows.length < 50; i++){
+          var nr = normalizeRankRow(arr[i]);
+          if (nr) rows.push(nr);
+        }
+      }
+      if (!rows.length){ rankStatus(t().rankEmpty); return; }
+      renderRankingRows(rows);
+    }).catch(function(){ rankStatus(t().rankError); });
+  }
+  /* ゲームオーバー時に1回だけ、この記録を記録置き場へ静かに送信
+     する（呼び出し側の histRecorded ガードで1ゲーム1回を保証）。
+     連続記録が1以上のときだけ送り、RANK_API_URL が空なら何も
+     しない。失敗してもゲームの表示や操作には一切影響しない。 */
+  function submitRanking(){
+    if (!RANK_API_URL) return;
+    if (streak < 1) return;
+    try {
+      var body = JSON.stringify({
+        token: RANK_TOKEN,
+        name: currentPlayerName(),
+        streak: streak,
+        laps: lap,
+        oshis: oshiList.join(","),
+        mode: MODE === "stock" ? "support" : "classic"
+      });
+      fetch(RANK_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: body
+      }).catch(function(){});
+    } catch(e){}
   }
 
   /* ================= SCREEN CAPTURE =================
@@ -3858,7 +4076,7 @@
       ctx.textAlign = "center";
       ctx.fillStyle = "#c9c2ab";
       ctx.font = "26px " + SERIF;
-      ctx.fillText("ぶいふだ🎴High & Low　ver 2.0", W / 2, H - 58);
+      ctx.fillText("ぶいふだ🎴High & Low　ver 2.1", W / 2, H - 58);
       showCapture(cv, "buifuda-history.png");
     }).catch(function(){});
   }
@@ -3969,6 +4187,9 @@
     nameInput.placeholder = S.namePh;
     $("startBtn").textContent = S.start;
     $("historyBtn").textContent = S.historyBtn;
+    $("rankBtn").textContent = S.rankBtn;
+    $("rankTitle").innerHTML = S.rankTitle;
+    $("rankBackBtn").textContent = S.backTitle;
     $("howtoBtn").textContent = S.howtoBtn;
     $("oshiTitle").innerHTML = S.oshiTitle;
     $("stockTitle").textContent = S.stockTitle;
@@ -4146,6 +4367,18 @@
     if (v){ enteredName = v; playerNameEl.textContent = currentPlayerName(); }
     renderHistory();
     showScreen(historyScreen);
+  });
+  $("rankBtn").addEventListener("click", function(){
+    initAudio();
+    sfxClick();
+    var v = nameInput.value.trim();
+    if (v){ enteredName = v; playerNameEl.textContent = currentPlayerName(); }
+    openRanking();
+  });
+  $("rankBackBtn").addEventListener("click", function(){
+    sfxClick();
+    showScreen(titleScreen);
+    layoutFan();
   });
   $("howtoBtn").addEventListener("click", function(){
     initAudio();
