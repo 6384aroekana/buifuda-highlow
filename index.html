@@ -369,8 +369,6 @@
     .score-num.pop{ animation:none; }
     .flip-inner{ transition:none; }
   }
-  .final-record{ display:none; font-size:clamp(14px,4vw,17px); color:#ff9d97; letter-spacing:.1em; margin-top:2px; text-shadow:0 1px 5px rgba(10,8,30,.95), 0 0 12px rgba(10,8,30,.65); }
-  .final-record.show{ display:block; }
   .oshi-title-note{
     display:none; margin-top:5px;
     font-size:clamp(12.5px,3.6vw,14.5px); color:#e2dbc6; letter-spacing:.08em;
@@ -513,7 +511,7 @@
   @keyframes hintPulse{ 0%,100%{ opacity:.55; } 50%{ opacity:1; } }
   @media (prefers-reduced-motion: reduce){ .tap-hint{ animation:none; } }
   #gameScreen.over{ cursor:pointer; }
-  /* game over: the result block (final record, title note,
+  /* game over: the result block (title note,
      oshi card, tap hint, capture / share buttons) makes the column
      taller than the fixed 100dvh screen, and overflow:hidden clipped
      everything past the fold — the capture and share buttons were
@@ -532,15 +530,12 @@
   #gameScreen.over #gameCaptureBtn,
   #gameScreen.over #gameShareBtn{ margin-top:8px; padding:9px 15px; }
   /* with three faves the result block grows: up to three title
-     lines join the final record in the centre column. In the over
-     state only, that text runs a step smaller and tighter (and the
-     final record stays on one line) so the block — capture and
+     lines sit in the centre column. In the over
+     state only, that text runs a step smaller and tighter so the
+     block — capture and
      share buttons included — still fits the phone viewport. The
      narrower mini-card columns above also hand the centre column
      more width, so each title entry wraps less. */
-  #gameScreen.over .final-record{
-    font-size:clamp(12.5px,3.6vw,14.5px); letter-spacing:.05em;
-  }
   #gameScreen.over .oshi-title-note{
     font-size:clamp(10px,2.9vw,11.5px); letter-spacing:.02em;
     line-height:1.3; margin-top:3px;
@@ -703,7 +698,7 @@
   }
   .x-link:active{ color:#ffd94d; }
   /* the run's oshi card on the game-over screen: small, at the right of
-     the final-record / title lines, mirroring the history detail
+     the title lines, mirroring the history detail
      screen's .detail-oshi presentation (gold frame + label).
      The block is a two-column grid so the card gets its own reserved
      column: the centred result text can never run underneath it, and
@@ -725,10 +720,9 @@
     grid-template-columns:calc(var(--over-mini-w) * 3 + 20px) minmax(0,1fr) calc(var(--over-mini-w) * 3 + 20px);
     align-items:center; justify-items:center;
   }
-  .over-info > #finalRecord,
   .over-info > #oshiTitleNote{ grid-column:2; min-width:0; }
   .over-oshi{
-    grid-column:3; grid-row:1 / span 2; margin-left:10px; align-self:start;
+    grid-column:3; grid-row:1; margin-left:10px; align-self:start;
     display:none; flex-direction:column; align-items:center; gap:4px;
   }
   .over-oshi.show{ display:flex; }
@@ -749,7 +743,7 @@
      Tapping it runs the same result capture as the 画面キャプチャ
      button below (which stays in place). */
   .over-cam{
-    grid-column:1; grid-row:1 / span 2; margin-right:10px; align-self:start;
+    grid-column:1; grid-row:1; margin-right:10px; align-self:start;
     display:none; align-items:center; justify-content:center;
     width:var(--over-mini-w); aspect-ratio:218/355; min-height:0; padding:0;
     color:var(--gold);
@@ -1380,7 +1374,6 @@
       <button class="over-cam" id="overCamBtn" aria-label="画面キャプチャ">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
       </button>
-      <div class="final-record" id="finalRecord"></div>
       <div class="oshi-title-note" id="oshiTitleNote"></div>
       <div class="over-oshi" id="overOshi">
         <div class="over-oshi-row" id="overOshiRow"></div>
@@ -1754,7 +1747,6 @@
       close: "閉じる",
       captureLabel: "キャプチャ画像",
       captureAlt: "キャプチャした画像",
-      finalRecord: function(n){ return "最終記録 " + n + " 回連続正解"; },
       feedbackCorrect: function(l){ return "正解！ " + l + " でした"; },
       feedbackWrong: function(l){ return "はずれ… " + l + " でした"; },
       feedbackOshi: function(l, pts){ return "推しボーナス！ 正解 ＋" + pts + "pt（" + l + "）"; },
@@ -1907,7 +1899,6 @@
       close: "Close",
       captureLabel: "Captured image",
       captureAlt: "Captured image",
-      finalRecord: function(n){ return "Final streak: " + n + " in a row"; },
       feedbackCorrect: function(l){ return "Correct! It was " + l; },
       feedbackWrong: function(l){ return "Miss... It was " + l; },
       feedbackOshi: function(l, pts){ return "Fave bonus! Correct +" + pts + "pt (" + l + ")"; },
@@ -2060,7 +2051,6 @@
       close: "닫기",
       captureLabel: "캡처 이미지",
       captureAlt: "캡처한 이미지",
-      finalRecord: function(n){ return "최종 기록 " + n + "회 연속 정답"; },
       feedbackCorrect: function(l){ return "정답! " + l + "이었습니다"; },
       feedbackWrong: function(l){ return "아쉽네요… " + l + "이었습니다"; },
       feedbackOshi: function(l, pts){ return "최애 보너스! 정답 +" + pts + "pt (" + l + ")"; },
@@ -2114,7 +2104,7 @@
   var currentImg = $("currentImg"), currentBadge = $("currentBadge"), currentName = $("currentName");
   var currentOshiBadge = $("currentOshiBadge"), nextOshiBadge = $("nextOshiBadge");
   var nextFlip = $("nextFlip"), nextImg = $("nextImg"), nextBadge = $("nextBadge"), nextName = $("nextName");
-  var feedback = $("feedback"), scoreNum = $("scoreNum"), streakSubNum = $("streakSubNum"), finalRecord = $("finalRecord"), tapHint = $("tapHint");
+  var feedback = $("feedback"), scoreNum = $("scoreNum"), streakSubNum = $("streakSubNum"), tapHint = $("tapHint");
   var highBtn = $("highBtn"), lowBtn = $("lowBtn");
   var playerNameEl = $("playerName"), bestNumEl = $("bestNum");
   var currentFrame = $("currentFrame"), currentSparkles = $("currentSparkles"), nextSparkles = $("nextSparkles");
@@ -3161,8 +3151,6 @@
     renderStrip();
     renderLap();
     setNextHidden(deck.pop());
-    finalRecord.classList.remove("show");
-    finalRecord.textContent = "";
     renderStreak(false);
     setFeedback(t().feedbackIdle, "idle");
     setGuessEnabled(true);
@@ -3303,8 +3291,6 @@
         if (!fromStock) usedSet[revealed] = true;
         renderStrip();
         setFeedback(t().feedbackWrong(monthLabel(revealed)), "bad");
-        finalRecord.textContent = t().finalRecord(streak);
-        finalRecord.classList.add("show");
         tapHint.classList.add("show");
         gameScreen.classList.add("over");
         if (!histRecorded){
@@ -3332,7 +3318,7 @@
           history.unshift(lastResult);
           saveHistory();
           renderOshiTitles();
-          /* the title lines under the final record: one line per
+          /* the title lines under the score: one line per
              fave, each prefixed with that fave's month — a "title
              got" announcement if any fave crossed a tier this game,
              otherwise the current title of each fave that has one */
@@ -3758,7 +3744,7 @@
      name, lap badge, personal best), the two big cards with their
      names, the twelve-card strip (used cards grayed, the field card
      glowing gold), the "はずれ…" line, the big streak number, the
-     final record, the oshi title lines (one per fave, each prefixed
+     oshi title lines (one per fave, each prefixed
      with its month), the three oshi cards in a
      row at the right
      and a "#ぶいふだ" tag along the bottom — always in a fixed
@@ -3809,25 +3795,25 @@
       /* fixed 1080×1350 (4:5) canvas, whatever the title count:
          extra title lines are fitted inside this height, never by
          growing the canvas. With 2–3 lines the whole result block
-         shifts up and tightens (smaller streak number, final
-         record and title fonts) so the final-record line, every
+         shifts up and tightens (smaller streak number and title
+         fonts) so every
          title line and the bottom tag keep clear gaps between
          them — 0–1 lines keep the original metrics */
       var titleCount = capTitleLines.length;
       var titleBaseSize = titleCount <= 1 ? 38 : titleCount === 2 ? 31 : 26;
       var titleLineH = titleCount <= 1 ? 48 : titleCount === 2 ? 40 : 34;
-      var titleStartY = titleCount <= 1 ? 1268 : titleCount === 2 ? 1254 : 1232;
+      var titleStartY = titleCount <= 1 ? 1220 : titleCount === 2 ? 1204 : 1190;
       var capTagY = titleCount <= 1 ? 1316 : titleCount === 2 ? 1334 : 1330;
       var capTagSize = titleCount <= 1 ? 40 : titleCount === 2 ? 32 : 30;
       /* vertical metrics of the result block above the titles */
       var resLay = { feedbackY: 986, streakLabelY: 1029, numSize: 150, numY: 1123,
-                     unitSize: 72, unitY: 1155, finalSize: 44, finalY: 1220 };
+                     unitSize: 72, unitY: 1155 };
       if (titleCount === 2){
         resLay = { feedbackY: 986, streakLabelY: 1029, numSize: 150, numY: 1106,
-                   unitSize: 72, unitY: 1138, finalSize: 42, finalY: 1204 };
+                   unitSize: 72, unitY: 1138 };
       } else if (titleCount >= 3){
         resLay = { feedbackY: 978, streakLabelY: 1020, numSize: 132, numY: 1096,
-                   unitSize: 64, unitY: 1126, finalSize: 40, finalY: 1190 };
+                   unitSize: 64, unitY: 1126 };
       }
       var W = 1080, H = 1350;
       var cv = document.createElement("canvas");
@@ -4087,7 +4073,7 @@
         ctx.fillText(ul, mx + 8, gy + miniH - 16);
       }
 
-      /* ---- result: wrong line, streak, final record, title ---- */
+      /* ---- result: wrong line, streak, title ---- */
       ctx.textAlign = "center";
       ctx.shadowColor = "rgba(10,8,30,.9)";
       ctx.shadowBlur = 10;
@@ -4120,12 +4106,6 @@
       }
       ctx.shadowBlur = 0;
       ctx.textAlign = "center";
-      ctx.shadowColor = "rgba(10,8,30,.9)";
-      ctx.shadowBlur = 10;
-      ctx.fillStyle = "#ff9d97";
-      ctx.font = resLay.finalSize + "px " + SERIF;
-      ctx.fillText(S.finalRecord(rec.streak), W / 2, resLay.finalY);
-      ctx.shadowBlur = 0;
       /* the title lines, one per fave, each on its own line,
          month-prefixed as on screen; with more than one line the
          font and line spacing shrink (titleBaseSize / titleLineH /
@@ -4307,7 +4287,7 @@
     sfxClick();
     captureGameOver();
   });
-  /* the camera button beside the final record does the same capture */
+  /* the camera button beside the result text does the same capture */
   overCamBtn.addEventListener("click", function(e){
     e.stopPropagation();
     initAudio();
