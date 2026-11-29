@@ -4101,9 +4101,11 @@
 
   /* game-over result image: a faithful recreation of the game-over
      screen itself — the purple wafu background, the top bar (player
-     name, lap badge, personal best), the two big cards with their
+     name, lap badge, the two personal-best lines — streak count
+     and pt), the two big cards with their
      names, the twelve-card strip (used cards grayed, the field card
-     glowing gold), the "はずれ…" line, the big streak number, the
+     glowing gold), the two-line "はずれ…" message, the big pt score
+     with the smaller streak count beneath it, the
      oshi title lines (one per fave, each prefixed
      with its month), the three oshi cards in a
      row at the right
@@ -4161,19 +4163,25 @@
          them — 0–1 lines keep the original metrics */
       var titleCount = capTitleLines.length;
       var titleBaseSize = titleCount <= 1 ? 38 : titleCount === 2 ? 31 : 26;
-      var titleLineH = titleCount <= 1 ? 48 : titleCount === 2 ? 40 : 34;
-      var titleStartY = titleCount <= 1 ? 1220 : titleCount === 2 ? 1204 : 1190;
-      var capTagY = titleCount <= 1 ? 1316 : titleCount === 2 ? 1334 : 1330;
-      var capTagSize = titleCount <= 1 ? 40 : titleCount === 2 ? 32 : 30;
-      /* vertical metrics of the result block above the titles */
-      var resLay = { feedbackY: 986, streakLabelY: 1029, numSize: 150, numY: 1123,
-                     unitSize: 72, unitY: 1155 };
+      var titleLineH = titleCount <= 1 ? 48 : titleCount === 2 ? 40 : 36;
+      var titleStartY = titleCount <= 1 ? 1276 : titleCount === 2 ? 1248 : 1224;
+      var capTagY = titleCount <= 1 ? 1326 : titleCount === 2 ? 1330 : 1332;
+      var capTagSize = titleCount <= 1 ? 38 : titleCount === 2 ? 32 : 30;
+      /* vertical metrics of the result block above the titles: the
+         two-line "はずれ…" message, the score label, the big pt
+         number and the smaller streak-count line beneath it — the
+         same split the game-over screen itself shows */
+      var resLay = { feedbackY: 948, feedbackGap: 58, feedbackSize: 54, scoreLabelY: 1060,
+                     numSize: 140, numY: 1140, unitSize: 66, unitY: 1170,
+                     subY: 1224, subSize: 38, subNumSize: 46, oshiY: 1094 };
       if (titleCount === 2){
-        resLay = { feedbackY: 986, streakLabelY: 1029, numSize: 150, numY: 1106,
-                   unitSize: 72, unitY: 1138 };
+        resLay = { feedbackY: 944, feedbackGap: 56, feedbackSize: 52, scoreLabelY: 1050,
+                   numSize: 128, numY: 1124, unitSize: 60, unitY: 1152,
+                   subY: 1202, subSize: 36, subNumSize: 44, oshiY: 1078 };
       } else if (titleCount >= 3){
-        resLay = { feedbackY: 978, streakLabelY: 1020, numSize: 132, numY: 1096,
-                   unitSize: 64, unitY: 1126 };
+        resLay = { feedbackY: 938, feedbackGap: 54, feedbackSize: 50, scoreLabelY: 1040,
+                   numSize: 118, numY: 1110, unitSize: 56, unitY: 1136,
+                   subY: 1182, subSize: 34, subNumSize: 42, oshiY: 1064 };
       }
       var W = 1080, H = 1350;
       var cv = document.createElement("canvas");
@@ -4252,39 +4260,53 @@
       ctx.font = "40px " + SERIF;
       ctx.fillStyle = "#f5efe0";
       ctx.fillText(S.playerSuffix, barX + 34 + pnw, midY + 2);
-      /* right-hand group, measured first and laid out from the edge */
-      var bestVal = Math.max(parseInt(bestNumEl.textContent, 10) || 0, rec.streak);
-      ctx.font = "34px " + SERIF;
-      var unitW = ctx.measureText(S.bestUnit).width;
-      var bestW = ctx.measureText(S.bestText).width;
-      ctx.font = "700 40px " + SERIF;
-      var numW = ctx.measureText(String(bestVal)).width;
+      /* right-hand group, measured first and laid out from the
+         edge: two best lines, like the screen's header — the lap
+         pill and the streak-count best on the first line, the pt
+         best on the second, its label aligned under the first */
+      var bestPtVal = Math.max(parseInt(bestNumEl.textContent, 10) || 0, rec.streak);
+      var bestCountVal = Math.max(parseInt(bestCountNumEl.textContent, 10) || 0,
+                                  typeof rec.count === "number" ? rec.count : 0);
       var lapTxt = S.lap(rec.lap);
-      ctx.font = "700 34px " + SERIF;
+      ctx.font = "700 30px " + SERIF;
       var lapW = ctx.measureText(lapTxt).width;
-      var pillW = lapW + 52, pillH = 52;
-      var rx = barX + barW - 30 - (pillW + 16 + bestW + 8 + numW + unitW);
-      var pg = ctx.createLinearGradient(0, midY - pillH / 2, 0, midY + pillH / 2);
+      var pillW = lapW + 44, pillH = 44;
+      ctx.font = "30px " + SERIF;
+      var bestLabelW = ctx.measureText(S.bestLabel).width;
+      var cntUnitW = ctx.measureText(S.bestCountUnit).width;
+      var ptUnitW = ctx.measureText(S.bestPtUnit).width;
+      ctx.font = "700 34px " + SERIF;
+      var cntNumW = ctx.measureText(String(bestCountVal)).width;
+      var ptNumW = ctx.measureText(String(bestPtVal)).width;
+      var bestLine1W = pillW + 14 + bestLabelW + 2 + cntNumW + cntUnitW;
+      var bestLine2W = pillW + 14 + bestLabelW + 2 + ptNumW + ptUnitW;
+      var rx = barX + barW - 26 - Math.max(bestLine1W, bestLine2W);
+      var bestLine1Y = midY - 19, bestLine2Y = midY + 19;
+      var pg = ctx.createLinearGradient(0, bestLine1Y - pillH / 2, 0, bestLine1Y + pillH / 2);
       pg.addColorStop(0, "#e9c877");
       pg.addColorStop(1, "#b98c34");
       ctx.fillStyle = pg;
-      rrPath(ctx, rx, midY - pillH / 2, pillW, pillH, pillH / 2);
+      rrPath(ctx, rx, bestLine1Y - pillH / 2, pillW, pillH, pillH / 2);
       ctx.fill();
       ctx.fillStyle = "#241a05";
-      ctx.font = "700 34px " + SERIF;
-      ctx.fillText(lapTxt, rx + 26, midY + 2);
-      var tx = rx + pillW + 16;
-      ctx.font = "34px " + SERIF;
-      ctx.fillStyle = "#c9c2ab";
-      ctx.fillText(S.bestText, tx, midY + 2);
-      tx += bestW + 8;
-      ctx.font = "700 40px " + SERIF;
-      ctx.fillStyle = "#f5efe0";
-      ctx.fillText(String(bestVal), tx, midY + 2);
-      tx += numW;
-      ctx.font = "34px " + SERIF;
-      ctx.fillStyle = "#c9c2ab";
-      ctx.fillText(S.bestUnit, tx, midY + 2);
+      ctx.font = "700 30px " + SERIF;
+      ctx.fillText(lapTxt, rx + 22, bestLine1Y + 1);
+      function drawBestLine(lineY, val, valW, unit, unitW){
+        var bx = rx + pillW + 14;
+        ctx.font = "30px " + SERIF;
+        ctx.fillStyle = "#c9c2ab";
+        ctx.fillText(S.bestLabel, bx, lineY + 1);
+        bx += bestLabelW + 2;
+        ctx.font = "700 34px " + SERIF;
+        ctx.fillStyle = "#f5efe0";
+        ctx.fillText(String(val), bx, lineY + 1);
+        bx += valW;
+        ctx.font = "30px " + SERIF;
+        ctx.fillStyle = "#c9c2ab";
+        ctx.fillText(unit, bx, lineY + 1);
+      }
+      drawBestLine(bestLine1Y, bestCountVal, cntNumW, S.bestCountUnit, cntUnitW);
+      drawBestLine(bestLine2Y, bestPtVal, ptNumW, S.bestPtUnit, ptUnitW);
 
       /* ---- the two big cards, with month and oshi badges ---- */
       function drawBigCard(im, x, y, w, month){
@@ -4341,15 +4363,15 @@
         }
         return h;
       }
-      var cw = 296, cx1 = 212, cx2 = 572, cy = 186;
+      var cw = 284, cx1 = 224, cx2 = 572, cy = 178;
       ctx.textAlign = "center";
       ctx.fillStyle = "#ddd6c0";
       ctx.font = "33px " + SERIF;
       ctx.shadowColor = "rgba(10,8,30,.9)";
       ctx.shadowBlur = 8;
       spaced("8px");
-      ctx.fillText(S.currentCard, cx1 + cw / 2, 156);
-      ctx.fillText(S.nextCard, cx2 + cw / 2, 156);
+      ctx.fillText(S.currentCard, cx1 + cw / 2, 150);
+      ctx.fillText(S.nextCard, cx2 + cw / 2, 150);
       spaced("0px");
       ctx.shadowBlur = 0;
       var chh = drawBigCard(cardImgs[rec.from], cx1, cy, cw, rec.from);
@@ -4373,7 +4395,7 @@
         if (rec.used) return !!rec.used[m];
         return m === rec.to; /* older records only know the revealed card */
       }
-      var stX = 40, stY = 742, stW = W - 80;
+      var stX = 40, stY = 712, stW = W - 80;
       var miniW = 70, miniH = Math.round(miniW * 355 / 218), miniGap = 10;
       var stH = 14 + 42 + 8 + miniH + 14;
       var sg = ctx.createLinearGradient(0, stY, 0, stY + stH);
@@ -4433,24 +4455,27 @@
         ctx.fillText(ul, mx + 8, gy + miniH - 16);
       }
 
-      /* ---- result: wrong line, streak, title ---- */
+      /* ---- result: wrong line (two lines, as on screen), the
+         score in pt big, the streak count smaller beneath it ---- */
       ctx.textAlign = "center";
       ctx.shadowColor = "rgba(10,8,30,.9)";
       ctx.shadowBlur = 10;
+      var fbLines = S.feedbackWrong(monthLabel(rec.to)).split("\n");
       ctx.fillStyle = "#ff9d97";
-      ctx.font = "700 54px " + SERIF;
+      ctx.font = "700 " + resLay.feedbackSize + "px " + SERIF;
       spaced("4px");
-      ctx.fillText(S.feedbackWrong(monthLabel(rec.to)).replace(/\n/g, " "), W / 2, resLay.feedbackY);
+      ctx.fillText(fbLines[0], W / 2, resLay.feedbackY);
+      if (fbLines[1]) ctx.fillText(fbLines[1], W / 2, resLay.feedbackY + resLay.feedbackGap);
       spaced("0px");
       ctx.fillStyle = "#d9a94a";
-      ctx.font = "36px " + SERIF;
+      ctx.font = "34px " + SERIF;
       spaced("16px");
-      ctx.fillText(S.streakLabel, W / 2, resLay.streakLabelY);
+      ctx.fillText(S.scoreLabel, W / 2, resLay.scoreLabelY);
       spaced("0px");
       var numStr = String(rec.streak);
       ctx.font = "700 " + resLay.numSize + "px " + SERIF;
       var nw = ctx.measureText(numStr).width;
-      var unit = S.streakUnit;
+      var unit = S.scoreUnit;
       ctx.font = "700 " + resLay.unitSize + "px " + SERIF;
       var uw3 = unit ? ctx.measureText(unit).width : 0;
       var sx = (W - nw - (unit ? uw3 + 10 : 0)) / 2;
@@ -4460,9 +4485,33 @@
       ctx.shadowBlur = 14;
       ctx.fillText(numStr, sx, resLay.numY);
       if (unit){
-        ctx.fillStyle = "#ddd6c0";
+        ctx.fillStyle = "#ffd94d";
         ctx.font = "700 " + resLay.unitSize + "px " + SERIF;
         ctx.fillText(unit, sx + nw + 10, resLay.unitY);
+      }
+      ctx.shadowBlur = 10;
+      /* the streak count on its own smaller line under the score;
+         records saved before the pt / count split never stored a
+         count, so their line is skipped, as on the detail screen */
+      if (typeof rec.count === "number"){
+        ctx.font = resLay.subSize + "px " + SERIF;
+        var subLabelW = ctx.measureText(S.streakLabel).width;
+        var subUnitW = S.streakUnit ? ctx.measureText(S.streakUnit).width : 0;
+        ctx.font = "700 " + resLay.subNumSize + "px " + SERIF;
+        var subNumW = ctx.measureText(String(rec.count)).width;
+        var subTotalW = subLabelW + 8 + subNumW + (S.streakUnit ? 4 + subUnitW : 0);
+        var subX = (W - subTotalW) / 2;
+        ctx.fillStyle = "#ddd6c0";
+        ctx.font = resLay.subSize + "px " + SERIF;
+        ctx.fillText(S.streakLabel, subX, resLay.subY);
+        ctx.fillStyle = "#f5efe0";
+        ctx.font = "700 " + resLay.subNumSize + "px " + SERIF;
+        ctx.fillText(String(rec.count), subX + subLabelW + 8, resLay.subY);
+        if (S.streakUnit){
+          ctx.fillStyle = "#ddd6c0";
+          ctx.font = resLay.subSize + "px " + SERIF;
+          ctx.fillText(S.streakUnit, subX + subLabelW + 8 + subNumW + 4, resLay.subY);
+        }
       }
       ctx.shadowBlur = 0;
       ctx.textAlign = "center";
@@ -4491,7 +4540,7 @@
          beside the record lines ---- */
       var ow = 56, oh = Math.round(ow * 355 / 218), ogap = 8;
       var orowW = ow * rec.oshis.length + ogap * (rec.oshis.length - 1);
-      var ox = W - 40 - orowW, oy = 1108;
+      var ox = W - 40 - orowW, oy = resLay.oshiY;
       for (var oi7 = 0; oi7 < rec.oshis.length; oi7++){
         var mx2 = ox + oi7 * (ow + ogap);
         ctx.save();
