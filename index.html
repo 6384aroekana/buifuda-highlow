@@ -4172,15 +4172,15 @@
          number and the smaller streak-count line beneath it — the
          same split the game-over screen itself shows */
       var resLay = { feedbackY: 948, feedbackGap: 58, feedbackSize: 54, scoreLabelY: 1060,
-                     numSize: 140, numY: 1140, unitSize: 66, unitY: 1170,
+                     numSize: 140, numY: 1140, unitSize: 48, unitY: 1170,
                      subY: 1224, subSize: 38, subNumSize: 46, oshiY: 1094 };
       if (titleCount === 2){
         resLay = { feedbackY: 944, feedbackGap: 56, feedbackSize: 52, scoreLabelY: 1050,
-                   numSize: 128, numY: 1124, unitSize: 60, unitY: 1152,
+                   numSize: 128, numY: 1124, unitSize: 44, unitY: 1152,
                    subY: 1202, subSize: 36, subNumSize: 44, oshiY: 1078 };
       } else if (titleCount >= 3){
         resLay = { feedbackY: 938, feedbackGap: 54, feedbackSize: 50, scoreLabelY: 1040,
-                   numSize: 118, numY: 1110, unitSize: 56, unitY: 1136,
+                   numSize: 118, numY: 1110, unitSize: 40, unitY: 1136,
                    subY: 1182, subSize: 34, subNumSize: 42, oshiY: 1064 };
       }
       var W = 1080, H = 1350;
@@ -4376,6 +4376,10 @@
       ctx.shadowBlur = 0;
       var chh = drawBigCard(cardImgs[rec.from], cx1, cy, cw, rec.from);
       drawBigCard(cardImgs[rec.to], cx2, cy, cw, rec.to);
+      /* drawBigCard leaves textAlign on "left" (for its month and
+         oshi badges); restore centring so the arrow and the two
+         card captions below sit on each card's horizontal centre */
+      ctx.textAlign = "center";
       ctx.fillStyle = "#d9a94a";
       ctx.font = "700 62px " + SERIF;
       ctx.shadowColor = "rgba(10,8,30,.9)";
@@ -4478,7 +4482,7 @@
       var unit = S.scoreUnit;
       ctx.font = "700 " + resLay.unitSize + "px " + SERIF;
       var uw3 = unit ? ctx.measureText(unit).width : 0;
-      var sx = (W - nw - (unit ? uw3 + 10 : 0)) / 2;
+      var sx = (W - nw - (unit ? uw3 + 26 : 0)) / 2;
       ctx.textAlign = "left";
       ctx.fillStyle = "#f5efe0";
       ctx.font = "700 " + resLay.numSize + "px " + SERIF;
@@ -4487,7 +4491,7 @@
       if (unit){
         ctx.fillStyle = "#ffd94d";
         ctx.font = "700 " + resLay.unitSize + "px " + SERIF;
-        ctx.fillText(unit, sx + nw + 10, resLay.unitY);
+        ctx.fillText(unit, sx + nw + 26, resLay.unitY);
       }
       ctx.shadowBlur = 10;
       /* the streak count on its own smaller line under the score;
