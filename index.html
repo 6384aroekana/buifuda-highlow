@@ -1707,7 +1707,7 @@
   <p class="capture-note" id="captureNote"><span class="cap-note-main">画像を長押しすると保存できます</span><span class="cap-note-sub">（パソコンでは「ダウンロード」からも保存できます）</span></p>
   <p class="capture-x-hint" id="captureXHint"></p>
   <div class="capture-actions">
-    <button class="cap-xpost" id="captureXBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"></path></svg><span id="captureXLabel">X投稿</span></button>
+    <a class="cap-xpost" id="captureXBtn" href="https://x.com/intent/post" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"></path></svg><span id="captureXLabel">X投稿</span></a>
     <a class="cap-dl" id="captureDl" download="buifuda-capture.png">ダウンロード</a>
     <button class="cap-close" id="captureCloseBtn">閉じる</button>
   </div>
@@ -1912,6 +1912,7 @@
         return head + "\n" +
           "https://6384aroekana.github.io/buifuda-highlow/\n#ぶいふだ #ぶいふだハイロー";
       },
+      shareHistoryText: "ぶいふだ🎴High & Lowのプレイ履歴\nhttps://6384aroekana.github.io/buifuda-highlow/\n#ぶいふだ #ぶいふだハイロー",
       yakuIdeaBtn: "役目のアイディアを送る",
       yakuIdeaText: "役目案：○月×○月＝○○\n#ぶいふだハイロー #ぶいふだ役目案\nhttps://6384aroekana.github.io/buifuda-highlow/",
       yakuListTitle: "現在の役目（全7つ）",
@@ -2086,6 +2087,7 @@
         return head + "\n" +
           "https://6384aroekana.github.io/buifuda-highlow/\n#ぶいふだ #ぶいふだハイロー";
       },
+      shareHistoryText: "My Buifuda 🎴 High & Low play history\nhttps://6384aroekana.github.io/buifuda-highlow/\n#ぶいふだ #ぶいふだハイロー",
       yakuIdeaBtn: "Send a Combo Idea",
       yakuIdeaText: "Combo idea: Month × Month = Name\n#ぶいふだハイロー #ぶいふだ役目案\nhttps://6384aroekana.github.io/buifuda-highlow/",
       yakuListTitle: "Current Combos (7)",
@@ -2260,6 +2262,7 @@
         return head + "\n" +
           "https://6384aroekana.github.io/buifuda-highlow/\n#ぶいふだ #ぶいふだハイロー";
       },
+      shareHistoryText: "부이후다🎴High & Low 플레이 기록\nhttps://6384aroekana.github.io/buifuda-highlow/\n#ぶいふだ #ぶいふだハイロー",
       yakuIdeaBtn: "역 아이디어 보내기",
       yakuIdeaText: "역 아이디어: ○월 × ○월 = ○○\n#ぶいふだハイロー #ぶいふだ役目案\nhttps://6384aroekana.github.io/buifuda-highlow/",
       yakuListTitle: "현재 역 (전 7개)",
@@ -4122,7 +4125,7 @@
   var gameCaptureBtn = $("gameCaptureBtn"), histCaptureBtn = $("histCaptureBtn");
   var captureOverlay = $("captureOverlay"), captureImg = $("captureImg");
   var captureDl = $("captureDl"), captureXBtn = $("captureXBtn"), captureXHint = $("captureXHint");
-  var lastResult = null, captureBlobUrl = null, captureFile = null, captureShareRec = null;
+  var lastResult = null, captureBlobUrl = null, captureFile = null, captureShareRec = null, captureKind = "result";
   var SERIF = '"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif KR",serif';
 
   function loadImg(src){
@@ -4199,6 +4202,13 @@
       var canShare = !!(captureFile && navigator.share && navigator.canShare &&
         navigator.canShare({ files: [captureFile] }));
       captureXHint.textContent = canShare ? t().captureXHintShare : t().captureXHintFallback;
+      /* set the X投稿 anchor's href NOW, while the overlay is
+         opening, with this capture's post text (history or
+         result, per captureKind): the tap that follows is then
+         a plain link navigation, which iPhone in-app browsers
+         never block — unlike a script-created link clicked
+         from JS, which they treat as not user-initiated */
+      refreshCaptureXLink();
       captureOverlay.classList.add("show");
     }
     if (cv.toBlob){
@@ -4699,6 +4709,7 @@
   }
   function captureGameOver(){
     if (!lastResult) return;
+    captureKind = "result";
     captureShareRec = lastResult;
     buildResultCanvas(lastResult).then(function(cv){
       showCapture(cv, "buifuda-result.png");
@@ -4710,6 +4721,7 @@
      composed from the record the detail screen is showing */
   function captureDetail(){
     if (!detailRec) return;
+    captureKind = "result";
     captureShareRec = detailRec;
     buildResultCanvas(detailRec).then(function(cv){
       showCapture(cv, "buifuda-result.png");
@@ -4719,7 +4731,8 @@
   /* history card: player name + up to 10 most recent runs */
   function captureHistory(){
     if (!history.length) return;
-    captureShareRec = history[0];
+    captureKind = "history";
+    captureShareRec = null;
     var rows = Math.min(history.length, 10);
     var rowH = 128, gap = 14, listTop = 236;
     var extra = history.length > rows ? 56 : 0;
@@ -4849,7 +4862,14 @@
      refreshed with the result's post text whenever a result is
      recorded (game over), whenever the history list renders,
      and on language switches. The post text carries both the
-     correct-guess count and the pt total (see shareText). */
+     correct-guess count and the pt total (see shareText).
+     Exception: on devices that can share files (Web Share API),
+     the game-over Xでシェア button intercepts its own tap —
+     like the capture overlay's X投稿 below — and hands the
+     result capture image plus the same post text to the share
+     sheet instead, so picking the X app posts with the image
+     attached; the anchor navigation remains the fallback
+     everywhere else. */
   var gameShareBtn = $("gameShareBtn");
   function xIntentHref(rec){
     /* rec.streak is the pt total (legacy field name); rec.count
@@ -4861,16 +4881,90 @@
     if (!rec) return t().shareTitle;
     return t().shareText(rec.count, rec.streak, rec.lap, oshiNamesJoined(rec.oshis));
   }
+  function captureShareText(){
+    if (captureKind === "history") return t().shareHistoryText;
+    return shareTextForRec(captureShareRec);
+  }
+  /* the capture overlay's X投稿 control is a real anchor (like
+     the game-over share link): its href carries the CURRENT
+     capture's post text — history text for a history capture,
+     result text for a result capture — and is refreshed when
+     the overlay opens and on language switches, so a plain tap
+     navigates without any script-driven opening */
+  function refreshCaptureXLink(){
+    captureXBtn.href = "https://x.com/intent/post?text=" + encodeURIComponent(captureShareText());
+  }
+  /* the game-over Xでシェア button shares like the capture
+     overlay's X投稿: where the device can share files (Web
+     Share API, e.g. iPhone), a tap hands the result capture
+     image — the same buildResultCanvas image the capture
+     overlay shows — plus the post text to the share sheet, so
+     picking the X app opens a post with the image attached.
+     The file is composed ahead of time, when the result is
+     finalised (refreshShareLinks runs at game over), so the
+     tap can call navigator.share with the ready file, exactly
+     like the capture overlay's pre-built captureFile. Where
+     file sharing is unavailable the tap is left alone and the
+     anchor navigates to the X post intent as before (its href
+     is refreshed with the latest post text just above). */
+  var gameShareFile = null, gameShareFileRec = null, gameShareFileLang = null;
+  function buildGameShareFile(rec){
+    return buildResultCanvas(rec).then(function(cv){
+      return new Promise(function(resolve){
+        if (!cv.toBlob){ resolve(null); return; }
+        cv.toBlob(function(blob){
+          var f = null;
+          if (blob){
+            try { f = new File([blob], "buifuda-result.png", { type: "image/png" }); } catch(e){ f = null; }
+          }
+          resolve(f);
+        }, "image/png");
+      });
+    }).catch(function(){ return null; });
+  }
+  function prepareGameShareFile(){
+    if (!lastResult){ gameShareFile = null; gameShareFileRec = null; return; }
+    if (gameShareFileRec === lastResult && gameShareFileLang === LANG) return;
+    var rec = lastResult, lang = LANG;
+    gameShareFile = null; gameShareFileRec = rec; gameShareFileLang = lang;
+    buildGameShareFile(rec).then(function(f){
+      /* keep the file only while it still belongs to the
+         current result in the current language (the canvas
+         draws its text in the language of the moment) */
+      if (gameShareFileRec === rec && gameShareFileLang === lang) gameShareFile = f;
+    });
+  }
   function refreshShareLinks(){
     if (lastResult) gameShareBtn.href = xIntentHref(lastResult);
+    prepareGameShareFile();
   }
   refreshShareLinks();
   gameShareBtn.addEventListener("click", function(e){
-    /* keep the game-over tap-to-title handler from firing; the
-       link itself navigates (new tab) on its own */
+    /* keep the game-over tap-to-title handler from firing */
     e.stopPropagation();
     initAudio();
     sfxClick();
+    if (!lastResult) return;
+    if (!(navigator.share && navigator.canShare)) return;
+    /* probe with the pre-built file when it is ready, else a
+       throwaway file of the same type: a device that cannot
+       share files at all keeps the plain anchor navigation */
+    var probe = (gameShareFileRec === lastResult && gameShareFile) ? gameShareFile : null;
+    if (!probe){
+      try { probe = new File([""], "buifuda-result.png", { type: "image/png" }); } catch(err){ return; }
+    }
+    if (!navigator.canShare({ files: [probe] })) return;
+    e.preventDefault();
+    var rec = lastResult;
+    var shareWith = function(file){
+      if (file && navigator.canShare({ files: [file] })){
+        navigator.share({ files: [file], text: shareTextForRec(rec) }).catch(function(){});
+      } else {
+        navigator.share({ text: shareTextForRec(rec) }).catch(function(){});
+      }
+    };
+    if (gameShareFileRec === rec && gameShareFile) shareWith(gameShareFile);
+    else buildGameShareFile(rec).then(shareWith);
   });
   $("captureCloseBtn").addEventListener("click", function(){
     sfxClick();
@@ -4879,28 +4973,26 @@
   captureOverlay.addEventListener("click", function(e){
     if (e.target === captureOverlay) captureOverlay.classList.remove("show");
   });
-  /* X投稿: when the device can share files (Web Share API,
-     e.g. iPhone), hand the capture image file + post text to the
-     share sheet so picking the X app opens a post with the image
-     attached. Otherwise fall back to the x.com intent link (text
-     only) via a real anchor tap, which always opens; the overlay
-     hint then tells the player to save the image and attach it. */
-  captureXBtn.addEventListener("click", function(){
+  /* X投稿: the control itself is a real anchor whose href was
+     set when the overlay opened (see refreshCaptureXLink), so
+     in the normal case this handler does NOT preventDefault —
+     the anchor's own navigation opens the X post intent, the
+     same mechanism as the game-over Xでシェア link. Only when
+     the device can share files (Web Share API, e.g. iPhone) do
+     we intercept the tap and hand the capture image file + the
+     same post text to the share sheet instead, so picking the
+     X app opens a post with the image attached. (The previous
+     fallback — creating an <a> in JS and calling .click() on
+     it — is not treated as a user tap by iPhone in-app
+     browsers and was silently blocked.) */
+  captureXBtn.addEventListener("click", function(e){
     sfxClick();
-    var text = shareTextForRec(captureShareRec);
     var canShareFiles = !!(captureFile && navigator.share && navigator.canShare &&
       navigator.canShare({ files: [captureFile] }));
     if (canShareFiles){
-      navigator.share({ files: [captureFile], text: text }).catch(function(){});
-      return;
+      e.preventDefault();
+      navigator.share({ files: [captureFile], text: captureShareText() }).catch(function(){});
     }
-    var a = document.createElement("a");
-    a.href = "https://x.com/intent/post?text=" + encodeURIComponent(text);
-    a.target = "_blank";
-    a.rel = "noopener";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
   });
 
 
@@ -5070,6 +5162,7 @@
     captureImg.alt = S.captureAlt;
     captureOverlay.setAttribute("aria-label", S.captureLabel);
     $("captureXLabel").textContent = S.captureXPost;
+    refreshCaptureXLink();
     captureDl.textContent = S.download;
     $("captureCloseBtn").textContent = S.close;
     for (var m = 1; m <= 12; m++){
