@@ -27,6 +27,7 @@
   body{
     margin:0;
     height:100dvh;
+    height:100svh;
     overflow:hidden;
     font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif KR",serif;
     background:
@@ -54,6 +55,7 @@
 
   .screen{
     height:100dvh;
+    height:100svh;
     display:none;
     flex-direction:column;
     align-items:center;
@@ -66,7 +68,9 @@
   #titleScreen{
     position:relative; overflow:hidden;
     justify-content:flex-start; gap:1.1dvh; text-align:center;
+    justify-content:flex-start; gap:1.1svh; text-align:center;
     padding-top:calc(28dvh + env(safe-area-inset-top));
+    padding-top:calc(28svh + env(safe-area-inset-top));
     background:#2a2156;
   }
   /* The composite title artwork (logo baked in near the top) is shown
@@ -85,6 +89,7 @@
   }
   @media (min-aspect-ratio: 11/20){
     #titleScreen{ padding-top:calc(32dvh + env(safe-area-inset-top)); gap:.7dvh; }
+    #titleScreen{ padding-top:calc(32svh + env(safe-area-inset-top)); gap:.7svh; }
   }
   #titleScreen > *:not(#sakuraCanvas){ position:relative; z-index:1; flex:0 0 auto; }
   #sakuraCanvas, #gameSakuraCanvas{
@@ -241,6 +246,7 @@
 
   /* ---------- game screen ---------- */
   #gameScreen{ position:relative; overflow:hidden; gap:.7dvh; }
+  #gameScreen{ position:relative; overflow:hidden; gap:.7svh; }
   #gameScreen > *:not(#gameSakuraCanvas){ position:relative; z-index:1; }
   /* header bar: it is a flex item of the fixed-height game
      screen, and flex items shrink by default — once the two-line
@@ -293,6 +299,7 @@
   .card-frame{
     position:relative;
     width:min(34vw, 16.4dvh, 200px); aspect-ratio:218/355;
+    width:min(34vw, 16.4svh, 200px); aspect-ratio:218/355;
     border-radius:8px;
     /* a container so the oshi badge can size itself in cqw —
        a fixed share of THIS frame's width, however small the
@@ -345,6 +352,7 @@
   .vs-mark{
     align-self:center; font-size:clamp(18px,5vw,24px); color:var(--gold);
     letter-spacing:.05em; padding-bottom:3.5dvh;
+    letter-spacing:.05em; padding-bottom:3.5svh;
     text-shadow:0 1px 5px rgba(10,8,30,.95), 0 0 10px rgba(10,8,30,.6);
   }
 
@@ -556,8 +564,10 @@
      number shrink a step, and the oshi card is a touch smaller, so
      the whole result — buttons included — fits on one screen. */
   #gameScreen.over{ gap:.5dvh; }
+  #gameScreen.over{ gap:.5svh; }
   #gameScreen.over .guess-row{ display:none; }
   #gameScreen.over .card-frame{ width:min(22vw, 11.6dvh, 200px); }
+  #gameScreen.over .card-frame{ width:min(22vw, 11.6svh, 200px); }
   #gameScreen.over .streak-num{ font-size:clamp(31px,9.2vw,40px); }
   #gameScreen.over .score-num{ font-size:clamp(38px,11vw,48px); }
   #gameScreen.over .over-info{ --over-mini-w:min(5.2vw,20px); }
@@ -594,6 +604,7 @@
      everything fits, but when it doesn't, the margins collapse to
      zero and the heading starts right below the top padding. */
   #oshiScreen{ justify-content:flex-start; gap:1.4dvh; text-align:center; }
+  #oshiScreen{ justify-content:flex-start; gap:1.4svh; text-align:center; }
   #oshiScreen .oshi-title{ margin-top:auto; }
   #oshiScreen .oshi-start{ margin-bottom:auto; }
   .oshi-title{
@@ -625,6 +636,7 @@
   .oshi-grid{
     display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
     width:min(94vw, 44dvh);
+    width:min(94vw, 44svh);
   }
   .oshi-card{
     position:relative; padding:0; min-height:0; background:none; border:none; border-radius:6px;
@@ -1035,6 +1047,7 @@
   .capture-overlay.show{ display:flex; }
   .capture-overlay img{
     max-width:min(92vw,420px); max-height:60dvh; object-fit:contain;
+    max-width:min(92vw,420px); max-height:60svh; object-fit:contain;
     border-radius:10px; border:1px solid var(--gold-soft);
     box-shadow:0 10px 30px rgba(0,0,0,.6); background:#0d1120;
   }
@@ -1081,8 +1094,10 @@
 
   /* history detail (replay of the final screen) */
   #detailScreen{ gap:1.2dvh; position:relative; }
+  #detailScreen{ gap:1.2svh; position:relative; }
   .detail-cards{ display:flex; align-items:flex-start; justify-content:center; gap:4.5vw; width:100%; }
   .detail-frame{ position:relative; width:min(37vw, 22.7dvh, 210px); aspect-ratio:218/355; border-radius:8px; }
+  .detail-frame{ position:relative; width:min(37vw, 22.7svh, 210px); aspect-ratio:218/355; border-radius:8px; }
   .detail-frame img.card-img{ width:100%; height:100%; object-fit:cover; display:block; border-radius:8px; border:2px solid #0a0a0a; box-shadow:0 8px 22px rgba(0,0,0,.55); background:#fff; }
   .detail-final{ font-size:clamp(15px,4.4vw,19px); font-weight:700; letter-spacing:.14em; color:#ff9d97; text-align:center; line-height:1.45; min-height:2.6em; padding-bottom:8px; margin-bottom:2px; text-shadow:0 1px 5px rgba(10,8,30,.95), 0 0 12px rgba(10,8,30,.65); }
   /* result block: three-column grid like the game-over .over-info —
@@ -1200,12 +1215,14 @@
       font-size:clamp(11.5px,3.2vw,12px); line-height:1.44;
     }
     .oshi-grid{ width:min(89vw, 50.5dvh); gap:5px; }
+    .oshi-grid{ width:min(89vw, 50.5svh); gap:5px; }
     .oshi-cell .oshi-title-line{ margin-top:1px; min-height:1.5em; font-size:9px; }
     .oshi-count{ font-size:clamp(12px,3.4vw,12.5px); min-height:1.35em; }
     .oshi-start{ padding:9px 12px; font-size:17px; }
     /* game screen: one gentle step between the base layout and
        the 640px squeeze below */
     #gameScreen{ gap:.6dvh; }
+    #gameScreen{ gap:.6svh; }
     /* header bar at this height (iPhone SE2's 667pt lives here):
        a touch tighter than base so the taller two-line bar
        leaves the cards, stock strip and buttons their room */
@@ -1214,8 +1231,10 @@
     .best-label b{ font-size:11.5px; }
     .best-line{ line-height:1.45; }
     .lap-badge{ font-size:11px; margin-right:0; }
-    #gameScreen .card-frame{ width:min(32.5vw, 15.8dvh, 200px); }
+    #gameScreen .card-frame{ width:min(32.5vw, 14.8dvh, 200px); }
+    #gameScreen .card-frame{ width:min(32.5vw, 14.8svh, 200px); }
     #gameScreen.over .card-frame{ width:min(21vw, 11.3dvh, 200px); }
+    #gameScreen.over .card-frame{ width:min(21vw, 11.3svh, 200px); }
     /* game screen: the strips, the feedback line and the guess
        buttons give back a step of height too, so at SE2 height
        the High/Low buttons — sub-labels included — sit fully
@@ -1224,15 +1243,17 @@
        px taller than the screen) */
     #gameScreen .used-strip{ padding:5px 8px 4px; }
     #gameScreen .stock-strip{ padding:4px 10px; }
-    #gameScreen .stock-cell{ width:min(8.8vw, 33px); }
-    #gameScreen .feedback{ min-height:2.15em; }
-    #gameScreen .guess-btn{ padding:9px 6px; }
+    #gameScreen .stock-cell{ width:min(8.4vw, 31px); }
+    #gameScreen .feedback{ min-height:2em; }
+    #gameScreen .guess-btn{ padding:8px 6px; }
     /* history detail: slightly smaller replay cards */
     .detail-frame{ width:min(34vw, 20.5dvh, 210px); }
+    .detail-frame{ width:min(34vw, 20.5svh, 210px); }
     /* history detail with its new info lines: the score and the
        info block step down a notch so every line stays on screen
        at SE2 height */
     #detailScreen{ gap:.9dvh; }
+    #detailScreen{ gap:.9svh; }
     .detail-score-num{ font-size:clamp(36px,11vw,48px); }
     .detail-info{ font-size:11.5px; line-height:1.45; gap:1px; }
     /* the detail footer row (capture + back) steps down a notch
@@ -1244,6 +1265,7 @@
     .sub-title{ font-size:clamp(19px,5.8vw,25px); }
     /* title screen: just the gaps — the logo padding stays as is */
     #titleScreen{ gap:.8dvh; }
+    #titleScreen{ gap:.8svh; }
   }
   /* shorter still (browser chrome visible, split view): the oshi
      grid and type step down once more so the start button keeps
@@ -1253,6 +1275,7 @@
     .oshi-title{ font-size:clamp(18px,5.2vw,22px); }
     .oshi-sub{ line-height:1.45; }
     .oshi-grid{ width:min(89vw, 47dvh); gap:5px; }
+    .oshi-grid{ width:min(89vw, 47svh); gap:5px; }
     .oshi-cell .oshi-title-line{ min-height:1.5em; font-size:9px; margin-top:2px; }
     .oshi-start{ padding:9px 12px; font-size:17px; }
   }
@@ -1278,8 +1301,10 @@
     .best-label b{ font-size:11.5px; }
     .best-line{ line-height:1.45; }
     .lap-badge{ font-size:11px; margin-right:0; }
-    #gameScreen .card-frame{ width:min(31vw, 15.2dvh, 200px); }
+    #gameScreen .card-frame{ width:min(31vw, 14.6dvh, 200px); }
+    #gameScreen .card-frame{ width:min(31vw, 14.6svh, 200px); }
     #gameScreen.over .card-frame{ width:min(20.5vw, 11dvh, 200px); }
+    #gameScreen.over .card-frame{ width:min(20.5vw, 11svh, 200px); }
     /* between the 700px step and the ~595px step below: the
        feedback line, score number and guess buttons step down
        with the cards */
@@ -1291,8 +1316,11 @@
        step down once more so the info lines and the whole
        capture / back button row stay on screen */
     #detailScreen{ gap:.7dvh; }
+    #detailScreen{ gap:.7svh; }
     .detail-frame{ width:min(32vw, 19dvh, 210px); }
+    .detail-frame{ width:min(32vw, 19svh, 210px); }
     #titleScreen{ gap:.7dvh; padding-top:calc(33dvh + env(safe-area-inset-top)); }
+    #titleScreen{ gap:.7svh; padding-top:calc(33svh + env(safe-area-inset-top)); }
     .howto{ font-size:11.5px; line-height:1.6; padding:8px 13px; }
   }
   /* game screen at in-app-browser height (~595px visible): one
@@ -1308,12 +1336,45 @@
      after this one, so the tightest screens keep their even
      smaller cards. */
   @media (max-height:600px){
-    #gameScreen{ gap:.45dvh; }
-    #gameScreen .card-frame{ width:min(29.5vw, 14dvh, 200px); }
-    #gameScreen .feedback{ min-height:1.9em; }
-    #gameScreen .score-num{ font-size:clamp(38px,11.5vw,46px); }
-    #gameScreen .stock-cell{ width:min(8vw, 29px); }
-    #gameScreen .guess-btn{ padding:7px 6px; }
+    #gameScreen{ gap:.15dvh; }
+    #gameScreen{ gap:.15svh; }
+    /* the screen's own top padding gives back a step too,
+       so the whole column is measured against the visible
+       (small-viewport) height with a few px to spare */
+    #gameScreen{ padding-top:calc(6px + env(safe-area-inset-top)); padding-bottom:calc(6px + env(safe-area-inset-bottom)); }
+    /* the bottom padding, though, GROWS to 34px: the guess row's
+       margin-top:auto pins the High/Low buttons to the bottom of
+       the content box, so any height freed by the squeezes in
+       this block only widened the gap ABOVE the buttons and left
+       their bottom edge ~6px above the viewport bottom (measured
+       574px at a 580px-tall viewport), where an in-app browser's
+       bottom bar covers them. Reserving the room as bottom
+       padding instead puts the content box's bottom — and with
+       it the buttons — 34px above the screen bottom (≥28px of
+       clear space at 580px and 595px alike). The over state
+       keeps the 6px padding above: its column was packed to fit
+       in the blocks below and its buttons are not auto-pinned. */
+    #gameScreen:not(.over){ padding-bottom:calc(34px + env(safe-area-inset-bottom)); }
+    #gameScreen .top-row{ padding-top:5px; padding-bottom:5px; }
+    #gameScreen .card-frame{ width:min(27.5vw, 12.6dvh, 200px); }
+    #gameScreen .card-frame{ width:min(27.5vw, 12.6svh, 200px); }
+    #gameScreen .card-slot{ gap:3px; }
+    #gameScreen .slot-label{ font-size:11px; }
+    #gameScreen .card-name{ font-size:11px; }
+    #gameScreen .used-strip{ padding:4px 8px 3px; }
+    #gameScreen .stock-strip{ padding:3px 10px; }
+    #gameScreen .stock-cell{ width:min(7.4vw, 26px); }
+    #gameScreen .feedback{ min-height:1.4em; padding-bottom:2px; margin-bottom:0; }
+    /* one more step on the score block: the score label, the
+       big number and the streak sub-line pack tighter here so
+       the whole column — the taller 34px bottom padding above
+       included — still fits at 580px tall without the cards or
+       strips having to shrink any further */
+    #gameScreen .score-label{ padding-top:0; margin-top:0; line-height:1.15; font-size:clamp(10.5px,3vw,12px); }
+    #gameScreen .score-num{ font-size:clamp(28px,8.6vw,34px); }
+    #gameScreen .streak-sub{ margin-top:0; font-size:clamp(11.5px,3.2vw,13px); line-height:1.25; }
+    #gameScreen .guess-btn{ padding:6px 6px; }
+    #gameScreen .guess-btn small{ font-size:10.5px; margin-top:0; }
   }
   /* game over on short screens (~600px): the result block plus
      the capture / share buttons overflowed and the buttons were
@@ -1322,6 +1383,7 @@
      fully on screen and tappable. */
   @media (max-height:640px){
     #gameScreen.over{ gap:.35dvh; }
+    #gameScreen.over{ gap:.35svh; }
     #gameScreen.over .feedback{ min-height:1.9em; padding-bottom:4px; margin-bottom:0; }
     #gameScreen.over .score-label{ padding-top:2px; margin-top:0; }
     #gameScreen.over .used-strip{ padding:4px 8px 3px; }
@@ -1333,7 +1395,9 @@
   }
   @media (max-height:600px){
     #gameScreen.over{ gap:.25dvh; }
+    #gameScreen.over{ gap:.25svh; }
     #gameScreen.over .card-frame{ width:min(18vw, 9.8dvh, 200px); }
+    #gameScreen.over .card-frame{ width:min(18vw, 9.8svh, 200px); }
     #gameScreen.over .score-num{ font-size:clamp(30px,9vw,36px); }
     #gameScreen.over .feedback{ font-size:13px; min-height:1.85em; }
     #gameScreen.over .oshi-title-note{ font-size:clamp(9.5px,2.7vw,10.5px); margin-top:2px; }
@@ -1345,12 +1409,18 @@
      split view): squeeze the game screen one step further so the
      High/Low buttons stay fully on screen */
   @media (max-height:560px){
-    #gameScreen{ gap:.5dvh; }
+    #gameScreen{ gap:.15dvh; }
+    #gameScreen{ gap:.15svh; }
     #gameScreen .card-frame{ width:min(27vw, 13.6dvh, 200px); }
+    #gameScreen .card-frame{ width:min(27vw, 13.6svh, 200px); }
     #gameScreen .streak-num{ font-size:clamp(32px,10vw,42px); }
-    #gameScreen .score-num{ font-size:clamp(38px,11.5vw,50px); }
+    /* keep the ≤600px score squeeze: this block used to step
+       the number back UP past the 600px value, undoing it at
+       the shortest heights where the room matters most */
+    #gameScreen .score-num{ font-size:clamp(26px,8vw,32px); }
     #gameScreen .stock-cell{ width:24px; }
     #gameScreen.over .card-frame{ width:min(18.5vw, 10.2dvh, 200px); }
+    #gameScreen.over .card-frame{ width:min(18.5vw, 10.2svh, 200px); }
   }
 
   /* ---------- title screen: short-viewport compaction ----------
@@ -1376,6 +1446,7 @@
   @media (max-height:720px){
     #titleScreen{
       padding-top:calc(29.5dvh + env(safe-area-inset-top));
+      padding-top:calc(29.5svh + env(safe-area-inset-top));
       padding-bottom:calc(3px + env(safe-area-inset-bottom));
       gap:3px;
     }
@@ -1401,6 +1472,7 @@
   @media (max-height:640px){
     #titleScreen{
       padding-top:calc(29.5dvh + env(safe-area-inset-top));
+      padding-top:calc(29.5svh + env(safe-area-inset-top));
       padding-bottom:calc(2px + env(safe-area-inset-bottom));
       gap:2px;
     }
@@ -1426,6 +1498,7 @@
   @media (max-height:540px){
     #titleScreen{
       padding-top:calc(29dvh + env(safe-area-inset-top));
+      padding-top:calc(29svh + env(safe-area-inset-top));
       gap:1px;
     }
     #titleScreen .special-banner{ padding:3px 12px; font-size:11.5px; line-height:1.35; }
