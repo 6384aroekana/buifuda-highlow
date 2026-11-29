@@ -1602,6 +1602,7 @@
       changelogBtn: "変更履歴",
       changelogTitle: '変更<span class="accent">履歴</span>',
       changelogItems: [
+        { v:"下書き（未公開）", text:"推しの人数が少ないほどボーナスが増える補正を追加しました（1人：2倍／2人：1.5倍）" },
         { v:"ver 2.2", text:"推しボーナスを月ごとに調整しました（真ん中の月ほど高く、端の月ほど低く）" },
         { v:"ver 2.0", text:"新ルール追加：推しを1〜3人選べる推しサポート機能（タイトル画面で従来ルールと切替可能）／場の推しと同カードのサポート使用で無条件正解＋7pt／推しの称号を500回まで追加／Vさんの誕生日・デビュー記念日はボーナスアップ" },
         { v:"ver 1.8", text:"結果をXに投稿できるボタンを追加／ゲーム画面で桜が舞い、2周目で銀色・3周目で金色に変化／同じ推しを使い続けると称号がもらえる／札の組み合わせで役名を表示／役目のアイディアをXで送れるボタンを追加／役目一覧は出すまで？？？表示に" },
@@ -1695,6 +1696,7 @@
         "<p>タイトル画面で<b>モード</b>を選べます。<b>従来ルール</b>は推し1人・推しサポートなし、<b>新ルール</b>は推し1〜3人で、ピンチの時に出せる<b>推しサポート</b>の救済があります。選んだモードはこの端末に保存されます。</p>",
         "<p>スタートしたら最初に<b>推しの札</b>を選んでね（新ルールは1〜3枚、従来ルールは1枚）。推しの札が関係する予想を当てると<b>推しボーナス（月ごとに＋1〜＋5pt）</b>＆特別な音が鳴ります。推しの札が出てきた時はキラキラ光るよ。</p>",
         "<p><b>推しボーナス表</b>（推しが関係する正解で、1回だけ一番大きい値が入ります）<br>1月・12月：<b>＋1pt</b>／2月・11月：<b>＋2pt</b>／3月・4月・9月・10月：<b>＋3pt</b>／5月・8月：<b>＋4pt</b>／6月・7月：<b>＋5pt</b><br>端の月は当てやすい分ボーナスが低く、真ん中の月は難しい分高くなっています。</p>",
+        "<p>新ルールでは、<b>推しの人数が少ないほどボーナスアップ：1人＝2倍／2人＝1.5倍／3人＝そのまま</b>。記念日の＋2ptを含めた合計に倍率をかけ、四捨五入します（同カード救済の＋7ptは対象外です）。</p>",
         "<p>新ルールでは、選んだ推し（1〜3枚）がゲーム画面の<b>推しサポート</b>に別枠の救済札として取っておけます（推しの札自体は、通常のプレイでも出てきます）。いざという時は、推しサポートの札をタップして選んでから「高い／低い」を押すと、<b>次の札がその札に確定</b>して出ます。ただし予想が外れれば通常通り失敗です。使った推しサポートは、そのゲーム中はもう使えません（周をまたいでも、使っていない推しサポートは残ります）。</p>",
         "<p>新ルールでは、場の札が推しで、推しサポートで<b>その推しと同じ札</b>を出すと、高い・低いの<b>どちらを選んでも正解</b>になって<b>＋7pt</b>！ 無条件で当たるのはこの時だけ。ピンチの切り札として使ってね。</p>",
         "<p>Vさんの<b>誕生日</b>と<b>デビュー記念日</b>はスペシャルデー。その日は、そのVさんが関わるボーナスがアップします（その人の推しボーナスに<b>＋2pt</b>上乗せ、推し救済<b>＋7pt→＋10pt</b>）。タイトル画面に金の帯が出て、推し選択画面ではその人の札の右上に<b>プレゼント印</b>が出て金色に光ります。プレゼント印は当日にだけ、その人の札に出ます。</p>"
@@ -1751,6 +1753,7 @@
       changelogBtn: "Changelog",
       changelogTitle: 'Change<span class="accent">log</span>',
       changelogItems: [
+        { v:"Draft (unreleased)", text:"Added a bonus boost for picking fewer faves (1 fave: ×2 / 2 faves: ×1.5)" },
         { v:"ver 2.2", text:"Adjusted the fave bonus by month (higher for middle months, lower for edge months)" },
         { v:"ver 2.0", text:"New mode: Fave Support — choose 1–3 faves (switchable with the classic rules on the title screen) / Using a support card that matches your fave on the field is an automatic win, +7pt / Oshi titles extended to 500 plays / Bonus up on each VTuber's birthday and debut anniversary" },
         { v:"ver 1.8", text:"Added a button to post results to X / Cherry blossoms drift on the game screen, turning silver on lap 2 and gold on lap 3 / Earn titles by sticking with the same fave card / Certain card pairs now show a combo name / Added a button to send combo ideas via X / Combo names in the list stay hidden as ??? until you get them" },
@@ -1844,6 +1847,7 @@
         "<p>You can pick a <b>mode</b> on the title screen. <b>Classic rules</b>: 1 fave card and no Fave Support. <b>New rules</b>: 1–3 fave cards, plus the <b>Fave Support</b> rescue for tight spots. The mode you pick is remembered on this device.</p>",
         "<p>When you start, first pick your <b>fave card(s)</b> — 1–3 with the new rules, 1 with the classic rules. Guessing right on a turn involving a fave card earns a <b>fave bonus (+1 to +5pt, by month)</b> and a special sound. Fave cards sparkle when they appear.</p>",
         "<p><b>Fave Bonus Table</b> (on a correct guess involving a fave card; when several faves are involved, only the largest value applies, once)<br>Jan & Dec: <b>+1pt</b> / Feb & Nov: <b>+2pt</b> / Mar, Apr, Sep & Oct: <b>+3pt</b> / May & Aug: <b>+4pt</b> / Jun & Jul: <b>+5pt</b><br>Edge months are easier to guess, so their bonus is lower; middle months are harder, so their bonus is higher.</p>",
+        "<p>With the new rules, <b>fewer faves mean a bigger bonus: 1 fave = ×2 / 2 faves = ×1.5 / 3 faves = as-is</b>. The multiplier applies to the total including any anniversary +2pt, rounded to the nearest point (the +7pt same-card rescue is not multiplied).</p>",
         "<p>With the new rules, your fave cards (1–3) also wait in the <b>Fave Support</b> on the game screen as separate rescue copies (the fave cards themselves still come up in normal play too). When you need one, tap a Fave Support card to select it, then press High or Low — <b>the next card is guaranteed to be that card</b>. The guess itself is still judged as usual, so a miss still ends the run. A Fave Support card you use is gone for the rest of that game (unused Fave Support carries over between laps).</p>",
         "<p>With the new rules, if the card on the table is a fave and you play the Fave Support copy of that <b>same fave card</b>, you are <b>correct either way</b> — High or Low — for <b>+7pt</b>! That is the only guaranteed win. Save it as your trump card for a tight spot.</p>",
         "<p>Each VTuber's <b>birthday</b> and <b>debut anniversary</b> is a special day. On that day, bonuses involving her go up (her fave bonus gets <b>+2pt</b> on top, fave rescue <b>+7pt → +10pt</b>). A gold banner appears on the title screen, and on the fave-select screen a <b>gift mark</b> appears at the top-right corner of her card and glows gold. The gift mark shows only on the day itself, and only on her card.</p>"
@@ -1900,6 +1904,7 @@
       changelogBtn: "변경 이력",
       changelogTitle: '변경<span class="accent"> 이력</span>',
       changelogItems: [
+        { v:"초안 (미공개)", text:"최애 수가 적을수록 보너스가 늘어나는 보정을 추가했습니다 (1명: 2배 / 2명: 1.5배)" },
         { v:"ver 2.2", text:"최애 보너스를 월별로 조정했습니다 (가운데 달일수록 높고, 가장자리 달일수록 낮게)" },
         { v:"ver 2.0", text:"새 규칙 추가: 최애를 1~3명 고를 수 있는 최애 서포트 기능 (타이틀 화면에서 기존 규칙과 전환 가능) / 장의 최애와 같은 카드의 서포트를 사용하면 무조건 정답 +7pt / 최애 칭호를 500회까지 추가 / V의 생일·데뷔 기념일에는 보너스 업" },
         { v:"ver 1.8", text:"결과를 X에 게시할 수 있는 버튼을 추가 / 게임 화면에 벚꽃이 흩날리고, 2바퀴째에 은색·3바퀴째에 금색으로 변화 / 같은 최애를 계속 사용하면 칭호를 받을 수 있다 / 패의 조합으로 역 이름 표시 / 역 아이디어를 X로 보낼 수 있는 버튼을 추가 / 역 목록은 직접 낼 때까지 ??? 표시" },
@@ -1993,6 +1998,7 @@
         "<p>타이틀 화면에서 <b>모드</b>를 고를 수 있습니다. <b>기존 룰</b>은 최애 1명·최애 서포트 없음, <b>새 룰</b>은 최애 1~3명에 위기 때 꺼내 쓸 수 있는 <b>최애 서포트</b> 구제가 있습니다. 고른 모드는 이 기기에 저장됩니다.</p>",
         "<p>시작하면 먼저 <b>최애 패</b>를 골라 주세요(새 룰은 1~3장, 기존 룰은 1장). 최애 패가 관련된 예상을 맞히면 <b>월별 최애 보너스(+1~+5pt)</b>와 특별한 소리가 납니다. 최애 패가 나오면 반짝반짝 빛납니다.</p>",
         "<p><b>최애 보너스 표</b> (최애가 관련된 정답에서, 가장 큰 값만 1회 적용됩니다)<br>1월·12월: <b>+1pt</b> / 2월·11월: <b>+2pt</b> / 3월·4월·9월·10월: <b>+3pt</b> / 5월·8월: <b>+4pt</b> / 6월·7월: <b>+5pt</b><br>가장자리 달은 맞히기 쉬운 만큼 보너스가 낮고, 가운데 달은 어려운 만큼 보너스가 높습니다.</p>",
+        "<p>새 룰에서는 <b>최애 수가 적을수록 보너스 업: 1명 = 2배 / 2명 = 1.5배 / 3명 = 그대로</b>입니다. 기념일 +2pt를 포함한 합계에 배율을 적용하고 반올림합니다(같은 패 구제의 +7pt는 대상이 아닙니다).</p>",
         "<p>새 룰에서는 고른 최애(1~3장)가 게임 화면의 <b>최애 서포트</b>에 별도 프레임의 구제 패로 보관됩니다(최애 패 자체는 평소 플레이에서도 나옵니다). 필요할 때는 최애 서포트 패를 탭해서 고른 뒤 '높다/낮다'를 누르면 <b>다음 패가 그 패로 확정</b>되어 나옵니다. 단, 예상이 틀리면 평소대로 실패입니다. 쓴 최애 서포트는 그 게임에서는 다시 쓸 수 없습니다(쓰지 않은 최애 서포트는 바퀴가 바뀌어도 남습니다).</p>",
         "<p>새 룰에서는 바닥의 패가 최애이고, 최애 서포트에서 <b>그 최애와 같은 패</b>를 내면, 높다·낮다 <b>어느 쪽을 골라도 정답</b>이 되어 <b>+7pt</b>! 무조건 맞는 것은 이때뿐입니다. 위기 상황의 비장의 카드로 써 보세요.</p>",
         "<p>각 V의 <b>생일</b>과 <b>데뷔 기념일</b>은 스페셜 데이입니다. 그날은 그 V가 관련된 보너스가 올라갑니다(그 사람의 최애 보너스에 <b>+2pt</b> 추가, 최애 구제 <b>+7pt→+10pt</b>). 타이틀 화면에 금색 띠가 나타나고, 최애 선택 화면에서는 그 사람의 패 오른쪽 위에 <b>선물 표시</b>가 나타나 금색으로 빛납니다. 선물 표시는 당일에만, 그 사람의 패에만 나타납니다.</p>"
@@ -2149,22 +2155,42 @@
     var base = OSHI_BONUS_BY_MONTH[m] || 0;
     return isSpecialDay(m) ? base + 2 : base;
   }
-  function tiltedOshiBonus(a, b){
+  /* raw tilted total before the head-count multiplier: the month
+     tilt plus any special-day +2pt, largest value once. */
+  function rawTiltedOshiBonus(a, b){
     var pts = 0;
     if (isOshi(a)) pts = Math.max(pts, tiltedBonusForMonth(a));
     if (isOshi(b)) pts = Math.max(pts, tiltedBonusForMonth(b));
     return pts;
   }
+  /* head-count multiplier (new rules only): fewer faves picked at
+     the start of the game pay a bigger bonus — 1 fave x2, 2 faves
+     x1.5, 3 faves x1 (unchanged). Classic rules (1 fave fixed, no
+     stock) never apply it. MODE is declared just below; it is read
+     here at call time, after it has been initialised. */
+  function oshiCountMultiplier(){
+    if (typeof MODE === "undefined" || MODE !== "stock") return 1;
+    var n = oshiList.length;
+    if (n === 1) return 2;
+    if (n === 2) return 1.5;
+    return 1;
+  }
+  function tiltedOshiBonus(a, b){
+    var raw = rawTiltedOshiBonus(a, b);
+    if (raw <= 0) return 0;
+    return Math.round(raw * oshiCountMultiplier());
+  }
   /* true only when the special-day +2pt uplift is actually part of
      the awarded bonus: a fave on her special day is involved AND
-     her boosted value is the one that set the total. A plain fave
-     bonus (no uplift in the total) returns false, so the
-     anniversary celebration never fires for it. */
+     her boosted value is the one that set the total. Judged on the
+     raw (pre-multiplier) values, exactly as before, so the
+     anniversary celebration fires under the same conditions. A
+     plain fave bonus (no uplift in the total) returns false. */
   function annivBonusAwarded(a, b){
     var base = 0;
     if (isOshi(a)) base = Math.max(base, OSHI_BONUS_BY_MONTH[a] || 0);
     if (isOshi(b)) base = Math.max(base, OSHI_BONUS_BY_MONTH[b] || 0);
-    return tiltedOshiBonus(a, b) > base;
+    return rawTiltedOshiBonus(a, b) > base;
   }
   /* play mode, chosen on the title screen and remembered on this
      device: "classic" = the original rules (1 fave, no stock);
