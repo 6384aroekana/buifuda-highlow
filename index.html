@@ -349,10 +349,18 @@
   }
 
   .feedback{
-    min-height:1.45em; font-size:clamp(15px,4.4vw,19px); font-weight:700; letter-spacing:.14em;
+    width:100%;
+    min-height:2.6em; line-height:1.3;
+    font-size:clamp(15px,4.4vw,19px); font-weight:700; letter-spacing:.14em;
     text-align:center;
     text-shadow:0 1px 5px rgba(10,8,30,.95), 0 0 12px rgba(10,8,30,.65);
   }
+  /* result messages are built as exactly two lines (verdict on the
+     first, "○月でした" whole on the second): each line is its own
+     block and never wraps mid-phrase; a line too wide for the
+     screen is stepped down in size by JS (fitFeedbackLines /
+     fitDetailResult) instead of breaking */
+  .fb-line{ display:block; white-space:nowrap; }
   .feedback.good{ color:#8fe09a; }
   .feedback.bad{ color:#ff9d97; }
   .feedback.idle{ color:#e2dbc6; font-weight:400; font-size:clamp(13px,3.8vw,15px); }
@@ -568,6 +576,10 @@
   #gameScreen.over .over-oshi{ gap:3px; }
   #gameScreen.over .over-oshi .d-oshi-label{ font-size:10px; }
   #gameScreen.over .used-strip{ padding-top:5px; padding-bottom:4px; }
+  /* game over: the two-line result runs a step smaller so the
+     taller result block still leaves the capture / share buttons
+     on screen */
+  #gameScreen.over .feedback{ font-size:clamp(14px,4.1vw,17.5px); }
 
   /* ---------- oshi select screen ---------- */
   /* The column is NOT centred with justify-content: with a fixed
@@ -1059,7 +1071,7 @@
   .detail-cards{ display:flex; align-items:flex-start; justify-content:center; gap:4.5vw; width:100%; }
   .detail-frame{ position:relative; width:min(37vw, 22.7dvh, 210px); aspect-ratio:218/355; border-radius:8px; }
   .detail-frame img.card-img{ width:100%; height:100%; object-fit:cover; display:block; border-radius:8px; border:2px solid #0a0a0a; box-shadow:0 8px 22px rgba(0,0,0,.55); background:#fff; }
-  .detail-final{ font-size:clamp(15px,4.4vw,19px); font-weight:700; letter-spacing:.14em; color:#ff9d97; text-align:center; min-height:1.6em; text-shadow:0 1px 5px rgba(10,8,30,.95), 0 0 12px rgba(10,8,30,.65); }
+  .detail-final{ font-size:clamp(15px,4.4vw,19px); font-weight:700; letter-spacing:.14em; color:#ff9d97; text-align:center; line-height:1.3; min-height:2.6em; text-shadow:0 1px 5px rgba(10,8,30,.95), 0 0 12px rgba(10,8,30,.65); }
   /* result block: three-column grid like the game-over .over-info —
      an empty spacer on the left the same width as the oshi-card
      column on the right, so the result text sits at the true centre
@@ -1080,7 +1092,7 @@
     grid-template-columns:calc(var(--d-oshi-w) * 3 + 10px) minmax(0,1fr) calc(var(--d-oshi-w) * 3 + 10px);
     align-items:start; justify-items:center;
   }
-  .detail-result-main{ grid-column:2; min-width:0; text-align:center; }
+  .detail-result-main{ grid-column:2; min-width:0; width:100%; text-align:center; }
   .detail-oshi{
     grid-column:3;
     display:flex; flex-direction:column; align-items:center; gap:4px;
@@ -1096,6 +1108,33 @@
   .detail-oshi-cell .oshi-x-badge svg{ width:9px; height:9px; }
   .detail-oshi .d-oshi-label{ font-size:11px; color:#ffd94d; letter-spacing:.14em; font-weight:700; text-shadow:0 1px 4px rgba(10,8,30,.95), 0 0 9px rgba(10,8,30,.7); }
   #detailScreen .back-btn{ margin-top:auto; }
+  /* detail score: the same pt / count split as the game screen,
+     one step smaller — the pt total is the headline number and the
+     consecutive-correct count rides under it. The count sub-line
+     shows only for records that carry a count (older records never
+     stored one, so for them the pt number stands alone). */
+  #detailScreen{ overflow-y:auto; }
+  .detail-score-num{ font-size:clamp(40px,12vw,56px); }
+  .detail-best{
+    display:none; margin-top:5px;
+    font-size:clamp(11.5px,3.3vw,13px); font-weight:700; letter-spacing:.12em; color:#ffd94d;
+    text-shadow:0 1px 4px rgba(10,8,30,.95), 0 0 9px rgba(10,8,30,.7);
+  }
+  .detail-best.show{ display:block; }
+  /* the run's circumstances, recorded from now on: one compact
+     label/value line per fact, and a line exists only when the
+     record actually carries that fact — older records, which lack
+     the new fields, simply show fewer lines */
+  .detail-info{
+    width:min(430px,94vw); display:flex; flex-direction:column; gap:2px;
+    font-size:clamp(11.5px,3.3vw,13px); line-height:1.5; color:var(--ink-dim);
+    text-shadow:0 1px 4px rgba(10,8,30,.95), 0 0 9px rgba(10,8,30,.6);
+  }
+  .detail-info:empty{ display:none; }
+  .di-line{ display:flex; justify-content:center; gap:.7em; flex-wrap:wrap; text-align:center; }
+  .di-label{ color:var(--gold); letter-spacing:.1em; flex:0 0 auto; }
+  .di-value{ color:var(--ink); }
+  .di-line.gold .di-value{ color:#ffd94d; font-weight:700; }
 
   /* ---------- short-viewport compaction: every screen ----------
      iPhone SE2-class viewports (667pt tall) sat in the gap between
@@ -1141,6 +1180,12 @@
     #gameScreen.over .card-frame{ width:min(21vw, 11.3dvh, 200px); }
     /* history detail: slightly smaller replay cards */
     .detail-frame{ width:min(34vw, 20.5dvh, 210px); }
+    /* history detail with its new info lines: the score and the
+       info block step down a notch so every line stays on screen
+       at SE2 height */
+    #detailScreen{ gap:.9dvh; }
+    .detail-score-num{ font-size:clamp(36px,11vw,48px); }
+    .detail-info{ font-size:11.5px; line-height:1.45; gap:1px; }
     /* sub screens (history / how-to / changelog): tighter spacing */
     .sub-screen{ gap:9px; }
     .sub-title{ font-size:clamp(19px,5.8vw,25px); }
@@ -1169,6 +1214,7 @@
   @media (max-height:640px){
     .streak-num{ font-size:clamp(38px,11.5vw,52px); }
     .score-num{ font-size:clamp(44px,13vw,58px); }
+    .detail-score-num{ font-size:clamp(34px,10.5vw,46px); }
     #gameScreen.over .score-num{ font-size:clamp(34px,10vw,42px); }
     .stock-cell{ width:27px; }
     /* short screens: the header bar packs a step tighter (smaller
@@ -1532,14 +1578,17 @@
   <div class="detail-result">
     <div class="detail-result-main">
       <div class="detail-final" id="detailResult">はずれ…</div>
-      <div class="streak-label" id="detailStreakLabel">連続記録</div>
-      <div class="streak-num" id="detailStreakNum">0<span class="unit">回</span></div>
+      <div class="score-label" id="detailScoreLabel">スコア</div>
+      <div class="score-num detail-score-num" id="detailScoreNum">0<span class="unit">pt</span></div>
+      <div class="streak-sub" id="detailStreakSub"><span id="detailStreakSubLabel">連続記録</span><span class="ss-num" id="detailStreakSubNum">0</span><span id="detailStreakSubUnit">回</span></div>
+      <div class="detail-best" id="detailBestBadge">自己ベスト更新！</div>
     </div>
     <div class="detail-oshi">
       <div class="detail-oshi-row" id="detailOshiRow"></div>
       <div class="d-oshi-label" id="detailOshiLabel">推し札</div>
     </div>
   </div>
+  <div class="detail-info" id="detailInfo"></div>
   <button class="back-btn" id="detailBackBtn">履歴に戻る</button>
 </section>
 
@@ -1796,9 +1845,9 @@
       close: "閉じる",
       captureLabel: "キャプチャ画像",
       captureAlt: "キャプチャした画像",
-      feedbackCorrect: function(l){ return "正解！ " + l + " でした"; },
-      feedbackWrong: function(l){ return "はずれ… " + l + " でした"; },
-      feedbackOshi: function(l, pts){ return "推しボーナス！ 正解 ＋" + pts + "pt（" + l + "）"; },
+      feedbackCorrect: function(l){ return "正解！\n" + l + " でした"; },
+      feedbackWrong: function(l){ return "はずれ…\n" + l + " でした"; },
+      feedbackOshi: function(l, pts){ return "推しボーナス！\n正解 ＋" + pts + "pt（" + l + "）"; },
       yakuBanner: function(name){ return "役目：" + name; },
       feedbackLap: "1周クリア！ お見事！",
       feedbackLapOshi: function(pts){ return "推しボーナス＆1周クリア！ ＋" + pts + "pt"; },
@@ -1806,6 +1855,20 @@
       histMeta: function(name, lap){ return "推し札：" + name + "／" + lap + "周目で終了"; },
       histAria: function(n){ return "連続記録" + n + "回の詳細を見る"; },
       detailPlayedSuffix: " のプレイ",
+      dNewBest: "自己ベスト更新！",
+      dRule: "ルール",
+      dModeClassic: "従来ルール",
+      dModeStock: "推しサポート",
+      dFaves: function(joined){ return "（推し：" + joined + "）"; },
+      dSupport: "推しサポート",
+      dSupportUsed: "使った",
+      dSupportUnused: "使っていない",
+      dLapLabel: "到達",
+      dGuess: "最後の予想",
+      dGuessHigh: "高い",
+      dGuessLow: "低い",
+      dYaku: "役目",
+      dAnniv: "記念日ボーナスあり",
       oshiAlt: "推し札 ",
       oshiSelectAria: function(name){ return name + "を推しに選ぶ"; },
       xProfileAria: function(name){ return name + "のXプロフィールを開く"; },
@@ -1953,9 +2016,9 @@
       close: "Close",
       captureLabel: "Captured image",
       captureAlt: "Captured image",
-      feedbackCorrect: function(l){ return "Correct! It was " + l; },
-      feedbackWrong: function(l){ return "Miss... It was " + l; },
-      feedbackOshi: function(l, pts){ return "Fave bonus! Correct +" + pts + "pt (" + l + ")"; },
+      feedbackCorrect: function(l){ return "Correct!\nIt was " + l; },
+      feedbackWrong: function(l){ return "Miss...\nIt was " + l; },
+      feedbackOshi: function(l, pts){ return "Fave bonus!\nCorrect +" + pts + "pt (" + l + ")"; },
       yakuBanner: function(name){ return "役目：" + name; },
       feedbackLap: "Lap cleared! Well done!",
       feedbackLapOshi: function(pts){ return "Fave bonus & lap cleared! +" + pts + "pt"; },
@@ -1963,6 +2026,20 @@
       histMeta: function(name, lap){ return "Fave: " + name + " / Ended on lap " + lap; },
       histAria: function(n){ return "View details of the " + n + "-in-a-row run"; },
       detailPlayedSuffix: "",
+      dNewBest: "New personal best!",
+      dRule: "Rules",
+      dModeClassic: "Classic rules",
+      dModeStock: "Fave Support",
+      dFaves: function(joined){ return " (Faves: " + joined + ")"; },
+      dSupport: "Fave Support",
+      dSupportUsed: "Used",
+      dSupportUnused: "Not used",
+      dLapLabel: "Reached",
+      dGuess: "Final guess",
+      dGuessHigh: "High",
+      dGuessLow: "Low",
+      dYaku: "Combo",
+      dAnniv: "Anniversary bonus earned",
       oshiAlt: "Fave card ",
       oshiSelectAria: function(name){ return "Choose " + name + " as your fave"; },
       xProfileAria: function(name){ return "Open " + name + "'s X profile"; },
@@ -2110,9 +2187,9 @@
       close: "닫기",
       captureLabel: "캡처 이미지",
       captureAlt: "캡처한 이미지",
-      feedbackCorrect: function(l){ return "정답! " + l + "이었습니다"; },
-      feedbackWrong: function(l){ return "아쉽네요… " + l + "이었습니다"; },
-      feedbackOshi: function(l, pts){ return "최애 보너스! 정답 +" + pts + "pt (" + l + ")"; },
+      feedbackCorrect: function(l){ return "정답!\n" + l + "이었습니다"; },
+      feedbackWrong: function(l){ return "아쉽네요…\n" + l + "이었습니다"; },
+      feedbackOshi: function(l, pts){ return "최애 보너스!\n정답 +" + pts + "pt (" + l + ")"; },
       yakuBanner: function(name){ return "役目：" + name; },
       feedbackLap: "한 바퀴 클리어! 대단해요!",
       feedbackLapOshi: function(pts){ return "최애 보너스 & 한 바퀴 클리어! +" + pts + "pt"; },
@@ -2120,6 +2197,20 @@
       histMeta: function(name, lap){ return "최애 패: " + name + " / " + lap + "바퀴째에 종료"; },
       histAria: function(n){ return "연속 기록 " + n + "회의 상세 보기"; },
       detailPlayedSuffix: "의 플레이",
+      dNewBest: "개인 최고 기록 경신!",
+      dRule: "룰",
+      dModeClassic: "기존 룰",
+      dModeStock: "최애 서포트",
+      dFaves: function(joined){ return " (최애: " + joined + ")"; },
+      dSupport: "최애 서포트",
+      dSupportUsed: "사용함",
+      dSupportUnused: "사용하지 않음",
+      dLapLabel: "도달",
+      dGuess: "마지막 예상",
+      dGuessHigh: "높다",
+      dGuessLow: "낮다",
+      dYaku: "역",
+      dAnniv: "기념일 보너스 있음",
       oshiAlt: "최애 패 ",
       oshiSelectAria: function(name){ return "최애로 선택: " + name; },
       xProfileAria: function(name){ return name + "의 X 프로필 열기"; },
@@ -2300,6 +2391,14 @@
      consecutive correct guesses, shown small under the score. */
   var streak = 0, streakCount = 0, best = 0, bestCount = 0, busy = false, gameOver = false;
   var history = [], showTime = true, lap = 1, usedSet = {}, histRecorded = false, nextRevealed = false, enteredName = "", newTitleName = null;
+  /* per-run facts gathered while a game is being played and
+     snapshotted into its history record at game over: the combos
+     pulled off, whether an anniversary bonus actually fired, and
+     the personal bests as they stood when the game started (so a
+     "new best" run can be told apart at the end). Records made
+     before these existed simply lack the fields, and the history
+     detail screen hides the lines for facts a record lacks. */
+  var runYakuNames = [], runAnnivBonus = false, bestAtStart = 0, bestCountAtStart = 0;
 
   /* ---------- localStorage persistence (history + show-time setting) ---------- */
   var LS_HISTORY = "buifuda-highlow-history-v1";
@@ -2317,7 +2416,19 @@
       for (var k = 0; k < history.length; k++){
         var r = history[k];
         var t = (r.time instanceof Date) ? r.time : new Date(r.time);
-        data.push({ streak: r.streak, oshi: r.oshis[0], oshis: r.oshis, from: r.from, to: r.to, lap: r.lap, time: t.getTime(), used: r.used || null });
+        var rec = { streak: r.streak, oshi: r.oshis[0], oshis: r.oshis, from: r.from, to: r.to, lap: r.lap, time: t.getTime(), used: r.used || null };
+        /* the run's circumstances ride along only when the record
+           carries them (records from before they existed stay in
+           their old, smaller shape) */
+        if (typeof r.count === "number") rec.count = r.count;
+        if (r.mode === "classic" || r.mode === "stock") rec.mode = r.mode;
+        if (typeof r.stockUsed === "boolean") rec.stockUsed = r.stockUsed;
+        if (r.tidx && r.plays) { rec.tidx = r.tidx; rec.plays = r.plays; }
+        if (r.yaku && r.yaku.length) rec.yaku = r.yaku;
+        if (r.anniv) rec.anniv = true;
+        if (r.newBest) rec.newBest = true;
+        if (r.guess === "high" || r.guess === "low") rec.guess = r.guess;
+        data.push(rec);
       }
       lsSet(LS_HISTORY, JSON.stringify(data));
     } catch(e){}
@@ -2351,7 +2462,34 @@
           used = {};
           for (var um2 = 1; um2 <= 12; um2++){ if (r.used[um2]) used[um2] = true; }
         }
-        out.push({ streak: +r.streak || 0, oshis: oshis, from: r.from, to: r.to, lap: +r.lap || 1, time: t, used: used });
+        var recOut = { streak: +r.streak || 0, oshis: oshis, from: r.from, to: r.to, lap: +r.lap || 1, time: t, used: used };
+        /* the run's circumstances, validated field by field;
+           anything missing or malformed is simply absent, and the
+           detail screen then hides that line */
+        if (typeof r.count === "number" && r.count >= 0) recOut.count = Math.floor(r.count);
+        if (r.mode === "classic" || r.mode === "stock") recOut.mode = r.mode;
+        if (typeof r.stockUsed === "boolean") recOut.stockUsed = r.stockUsed;
+        if (r.tidx && typeof r.tidx.length === "number" && r.plays && typeof r.plays.length === "number" && r.tidx.length >= oshis.length && r.plays.length >= oshis.length){
+          var tidxA = [], playsA = [], titlesOk = true;
+          for (var ti3 = 0; ti3 < oshis.length; ti3++){
+            var tv3 = +r.tidx[ti3], pv3 = +r.plays[ti3];
+            if (isNaN(pv3) || pv3 < 0){ titlesOk = false; break; }
+            /* clamped to the tier count as a literal: this loader
+               runs before TITLE_TIERS is initialised */
+            tidxA.push(isNaN(tv3) ? -1 : Math.max(-1, Math.min(9, Math.floor(tv3))));
+            playsA.push(Math.floor(pv3));
+          }
+          if (titlesOk){ recOut.tidx = tidxA; recOut.plays = playsA; }
+        }
+        if (r.yaku && typeof r.yaku.length === "number"){
+          var ykA = [];
+          for (var yi3 = 0; yi3 < r.yaku.length; yi3++){ if (typeof r.yaku[yi3] === "string" && r.yaku[yi3]) ykA.push(r.yaku[yi3]); }
+          if (ykA.length) recOut.yaku = ykA;
+        }
+        if (r.anniv === true) recOut.anniv = true;
+        if (r.newBest === true) recOut.newBest = true;
+        if (r.guess === "high" || r.guess === "low") recOut.guess = r.guess;
+        out.push(recOut);
       }
       return out;
     } catch(e){ return []; }
@@ -2747,6 +2885,9 @@
        one — can never get through. */
     if (!busy || gameOver || streak <= 0) return;
     if (!gameScreen.classList.contains("active")) return;
+    /* the celebration firing IS the anniversary bonus landing:
+       remember it for this run's history record */
+    runAnnivBonus = true;
     annivConfetti();
     showAnnivPop(pts);
     sfxAnniversary();
@@ -3111,10 +3252,53 @@
       nextFlip.classList.remove("no-anim");
     }
   }
-  function setFeedback(text, cls){
-    feedback.textContent = text;
-    feedback.className = "feedback " + cls;
+  /* result messages carry an explicit "\n": the verdict on line
+     one, the "○月でした" part whole on line two. Each line becomes
+     its own nowrap block, so the text can never wrap at an odd
+     place (「5月 で／した」) or spill onto a third line; if a line
+     is still too wide, the whole message steps down in size until
+     it fits (fitFeedbackLines / fitDetailResult). */
+  function fillLines(el, text){
+    el.innerHTML = "";
+    var lines = String(text).split("\n");
+    for (var li = 0; li < lines.length; li++){
+      var sp = document.createElement("span");
+      sp.className = "fb-line";
+      sp.textContent = lines[li];
+      el.appendChild(sp);
+    }
   }
+  function fitLines(el){
+    el.style.fontSize = "";
+    var lines = el.querySelectorAll(".fb-line");
+    if (!lines.length) return;
+    var avail = el.clientWidth;
+    if (!avail) return;
+    var base = parseFloat(window.getComputedStyle(el).fontSize) || 15;
+    var maxW = 0;
+    for (var fi = 0; fi < lines.length; fi++){
+      if (lines[fi].scrollWidth > maxW) maxW = lines[fi].scrollWidth;
+    }
+    if (maxW > avail){
+      el.style.fontSize = Math.max(9, Math.floor(base * avail / maxW * 2) / 2) + "px";
+    }
+  }
+  function setFeedback(text, cls){
+    feedback.className = "feedback " + cls;
+    fillLines(feedback, text);
+    fitLines(feedback);
+  }
+  function setDetailResult(text){
+    var el = $("detailResult");
+    fillLines(el, text);
+    fitLines(el);
+  }
+  function fitDetailResult(){ fitLines($("detailResult")); }
+  var resultFitTimer = null;
+  window.addEventListener("resize", function(){
+    if (resultFitTimer) clearTimeout(resultFitTimer);
+    resultFitTimer = setTimeout(function(){ fitLines(feedback); fitDetailResult(); }, 120);
+  });
   function renderStreak(pop){
     scoreNum.innerHTML = streak + '<span class="unit">' + t().scoreUnit + '</span>';
     streakSubNum.textContent = streakCount;
@@ -3207,6 +3391,8 @@
   function startGame(){
     streak = 0; streakCount = 0; gameOver = false; busy = false;
     lap = 1; histRecorded = false; usedSet = {};
+    runYakuNames = []; runAnnivBonus = false;
+    bestAtStart = best; bestCountAtStart = bestCount;
     stock = {}; stockSel = null;
     /* the stock exists only under the new rules; under the classic
        rules the strip stays hidden and no rescue can be armed */
@@ -3291,6 +3477,9 @@
          of the named combos, celebrate it with the yaku banner */
       var yaku = yakuNameFor(fromCard, revealed);
       if (yaku){
+        /* this run pulled the combo off: keep its name (once) for
+           the history record */
+        if (runYakuNames.indexOf(yaku) < 0) runYakuNames.push(yaku);
         /* first time ever pulling this combo: unlock it in the
            collection and flag the banner with a NEW badge */
         var yakuIsNew = markYakuSeen(fromCard, revealed);
@@ -3398,7 +3587,25 @@
             lap: lap, time: new Date(),
             /* snapshot of the strip state, so the result capture can
                redraw the twelve cards exactly as they stand now */
-            used: (function(){ var u = {}; for (var uk in usedSet){ if (usedSet[uk]) u[uk] = true; } return u; })()
+            used: (function(){ var u = {}; for (var uk in usedSet){ if (usedSet[uk]) u[uk] = true; } return u; })(),
+            /* the run's circumstances, for the history detail
+               screen: the plain correct-guess count beside the pt
+               total, the rules in force, whether a Fave Support
+               card was spent, each fave's title as it stands after
+               this game (index into the tier list + play count, so
+               the line renders in whatever language is current),
+               the combos pulled off, whether an anniversary bonus
+               fired, whether the run beat a personal best, and the
+               final guess that ended it */
+            count: streakCount,
+            mode: MODE,
+            stockUsed: (function(){ for (var sk in stock){ if (stock[sk] && stock[sk].used) return true; } return false; })(),
+            tidx: oshiList.map(function(m){ return titleIndexFor(oshiCounts[m] || 0); }),
+            plays: oshiList.map(function(m){ return oshiCounts[m] || 0; }),
+            yaku: runYakuNames.slice(),
+            anniv: runAnnivBonus,
+            newBest: (streak > bestAtStart || streakCount > bestCountAtStart),
+            guess: isHigh ? "high" : "low"
           };
           history.unshift(lastResult);
           saveHistory();
@@ -3716,8 +3923,65 @@
     $("detailNextImg").alt = monthName(rec.to);
     $("detailNextBadge").textContent = monthLabel(rec.to);
     $("detailNextName").textContent = monthName(rec.to);
-    $("detailResult").textContent = t().feedbackWrong(monthLabel(rec.to));
-    $("detailStreakNum").innerHTML = rec.streak + '<span class="unit">' + t().streakUnit + '</span>';
+    setDetailResult(t().feedbackWrong(monthLabel(rec.to)));
+    /* score and streak count as two separate figures, like the
+       game screen: the pt total big, the count small beneath it.
+       Old records never stored a count, so their sub-line hides
+       and the pt number stands alone. */
+    $("detailScoreNum").innerHTML = rec.streak + '<span class="unit">' + t().scoreUnit + '</span>';
+    var dSub = $("detailStreakSub");
+    if (typeof rec.count === "number"){
+      dSub.style.display = "";
+      $("detailStreakSubNum").textContent = rec.count;
+    } else {
+      dSub.style.display = "none";
+    }
+    var dBest = $("detailBestBadge");
+    dBest.textContent = t().dNewBest;
+    dBest.classList.toggle("show", rec.newBest === true);
+    /* the run's circumstances: one compact line per fact, in the
+       order the facts describe the run — and a line is built only
+       when the record actually carries that fact, so older
+       records show just the lines their data supports */
+    var dInfo = $("detailInfo");
+    dInfo.innerHTML = "";
+    function diLine(label, value, gold){
+      var row = document.createElement("div");
+      row.className = "di-line" + (gold ? " gold" : "");
+      if (label){
+        var lb = document.createElement("span");
+        lb.className = "di-label";
+        lb.textContent = label;
+        row.appendChild(lb);
+      }
+      var vl = document.createElement("span");
+      vl.className = "di-value";
+      vl.textContent = value;
+      row.appendChild(vl);
+      dInfo.appendChild(row);
+    }
+    diLine(t().dLapLabel, t().lap(rec.lap));
+    if (rec.mode){
+      diLine(t().dRule, (rec.mode === "stock" ? t().dModeStock : t().dModeClassic) + t().dFaves(oshiNamesJoined(rec.oshis)));
+    }
+    if (rec.mode === "stock" && typeof rec.stockUsed === "boolean"){
+      diLine(t().dSupport, rec.stockUsed ? t().dSupportUsed : t().dSupportUnused);
+    }
+    if (rec.tidx && rec.plays){
+      for (var tix = 0; tix < rec.oshis.length; tix++){
+        var tixV = rec.tidx[tix];
+        if (tixV >= 0 && t().titles[tixV]) diLine(null, t().titleStatus(rec.oshis[tix], t().titles[tixV], rec.plays[tix]));
+      }
+    }
+    if (rec.yaku && rec.yaku.length){
+      diLine(t().dYaku, rec.yaku.join(LANG === "en" ? ", " : "・"));
+    }
+    if (rec.anniv === true){
+      diLine(null, t().dAnniv, true);
+    }
+    if (rec.guess){
+      diLine(t().dGuess, rec.guess === "high" ? t().dGuessHigh : t().dGuessLow);
+    }
     for (var di = 0; di < 3; di++){
       var dcel = detailOshiCells[di];
       var om8 = rec.oshis[di];
@@ -3732,6 +3996,10 @@
     dd.textContent = showTime ? fmtTime(rec.time) + t().detailPlayedSuffix : "";
     dd.style.display = showTime ? "" : "none";
     showScreen(detailScreen);
+    /* the detail screen was hidden while the result was set, so
+       its two lines could not be measured then — fit them now
+       that the screen (and its centre column) has a real width */
+    fitDetailResult();
   }
 
   /* ================= SCREEN CAPTURE =================
@@ -4172,7 +4440,7 @@
       ctx.fillStyle = "#ff9d97";
       ctx.font = "700 54px " + SERIF;
       spaced("4px");
-      ctx.fillText(S.feedbackWrong(monthLabel(rec.to)), W / 2, resLay.feedbackY);
+      ctx.fillText(S.feedbackWrong(monthLabel(rec.to)).replace(/\n/g, " "), W / 2, resLay.feedbackY);
       spaced("0px");
       ctx.fillStyle = "#d9a94a";
       ctx.font = "36px " + SERIF;
@@ -4501,7 +4769,9 @@
     $("scoreLabel").textContent = S.scoreLabel;
     $("streakSubLabel").textContent = S.streakLabel;
     $("streakSubUnit").textContent = S.streakUnit;
-    $("detailStreakLabel").textContent = S.streakLabel;
+    $("detailScoreLabel").textContent = S.scoreLabel;
+    $("detailStreakSubLabel").textContent = S.streakLabel;
+    $("detailStreakSubUnit").textContent = S.streakUnit;
     tapHint.textContent = S.tapHint;
     $("gameCaptureLabel").textContent = S.capture;
     $("histCaptureLabel").textContent = S.captureShort;
