@@ -242,21 +242,46 @@
   /* ---------- game screen ---------- */
   #gameScreen{ position:relative; overflow:hidden; gap:.7dvh; }
   #gameScreen > *:not(#gameSakuraCanvas){ position:relative; z-index:1; }
+  /* header bar: it is a flex item of the fixed-height game
+     screen, and flex items shrink by default — once the two-line
+     best block (回 / pt) made the screen's column taller than
+     the viewport, the bar was squeezed down to its old 30px
+     min-height and the name, lap badge and both best lines
+     spilled out of the gold frame, the badge (taller than one
+     text line) crowding the line below it. The bar now never
+     shrinks (flex:0 0 auto), sizes itself to its content with
+     real padding above and below, and the best block is a
+     two-line column with a small gap between the lines; the
+     badge is a non-shrinking flex item with clear air around
+     it, and the best text runs a step smaller so the whole
+     row — name, badge, both lines, and the fixed sound button
+     the right padding reserves room for — fits inside the
+     frame at 375px wide. */
   .top-row{
     width:100%; display:flex; align-items:center; justify-content:space-between;
-    padding-right:56px; min-height:30px;
+    flex:0 0 auto; gap:10px;
+    padding-right:56px;
     background:rgba(13,16,34,.58); border:1px solid rgba(185,140,52,.35);
-    border-radius:10px; padding-top:6px; padding-bottom:6px; padding-left:12px;
+    border-radius:10px; padding-top:8px; padding-bottom:8px; padding-left:12px;
     box-shadow:0 3px 10px rgba(10,8,30,.3);
   }
-  .player-name{ font-size:15px; letter-spacing:.06em; color:var(--ink); }
+  .player-name{
+    font-size:15px; letter-spacing:.06em; color:var(--ink);
+    flex:0 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
   .player-name .pname{ color:var(--gold); font-weight:700; }
-  .best-label{ font-size:12.5px; color:var(--ink-dim); letter-spacing:.08em; }
-  .best-label b{ color:var(--ink); font-size:14px; }
+  .best-label{
+    flex:0 0 auto;
+    display:flex; flex-direction:column; gap:3px;
+    font-size:11px; color:var(--ink-dim); letter-spacing:.05em;
+  }
+  .best-label b{ color:var(--ink); font-size:12px; }
+  .best-line{ display:flex; align-items:center; justify-content:flex-end; gap:2px; line-height:1.5; white-space:nowrap; }
   .lap-badge{
-    display:inline-block; margin-right:8px; padding:2px 9px; vertical-align:1px;
+    flex:0 0 auto;
+    display:inline-block; margin-right:10px; padding:2px 9px;
     background:linear-gradient(180deg,#e9c877,#b98c34); color:#241a05;
-    border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.08em;
+    border-radius:999px; font-size:11.5px; font-weight:700; letter-spacing:.08em; line-height:1.4;
   }
 
   .cards-row{
@@ -1104,6 +1129,14 @@
     /* game screen: one gentle step between the base layout and
        the 640px squeeze below */
     #gameScreen{ gap:.6dvh; }
+    /* header bar at this height (iPhone SE2's 667pt lives here):
+       a touch tighter than base so the taller two-line bar
+       leaves the cards, stock strip and buttons their room */
+    .top-row{ padding-top:7px; padding-bottom:7px; }
+    .best-label{ font-size:10.5px; gap:2px; }
+    .best-label b{ font-size:11.5px; }
+    .best-line{ line-height:1.45; }
+    .lap-badge{ font-size:11px; margin-right:9px; }
     #gameScreen .card-frame{ width:min(32.5vw, 15.8dvh, 200px); }
     #gameScreen.over .card-frame{ width:min(21vw, 11.3dvh, 200px); }
     /* history detail: slightly smaller replay cards */
@@ -1138,6 +1171,14 @@
     .score-num{ font-size:clamp(44px,13vw,58px); }
     #gameScreen.over .score-num{ font-size:clamp(34px,10vw,42px); }
     .stock-cell{ width:27px; }
+    /* short screens: the header bar packs a step tighter (smaller
+       best text, less padding) but still sizes to its content —
+       the two best lines and the lap badge stay inside the frame */
+    .top-row{ padding-top:6px; padding-bottom:6px; }
+    .best-label{ font-size:10.5px; gap:2px; }
+    .best-label b{ font-size:11.5px; }
+    .best-line{ line-height:1.45; }
+    .lap-badge{ font-size:11px; margin-right:8px; }
     #gameScreen .card-frame{ width:min(31vw, 15.2dvh, 200px); }
     #gameScreen.over .card-frame{ width:min(20.5vw, 11dvh, 200px); }
     #gameScreen.over .streak-num{ font-size:clamp(29px,8.6vw,36px); }
@@ -1311,9 +1352,12 @@
 <!-- ================= GAME ================= -->
 <section class="screen" id="gameScreen">
   <canvas id="gameSakuraCanvas" aria-hidden="true"></canvas>
-  <div class="top-row">
+  <div class="top-row" id="topRow">
     <div class="player-name"><span class="pname" id="playerName">ゲスト</span><span id="playerSuffix"> さん</span></div>
-    <div class="best-label"><span class="lap-badge" id="lapBadge">1周目</span><span id="bestText">自己ベスト</span> <b id="bestNum">0</b><span id="bestUnit"> 回</span></div>
+    <div class="best-label">
+      <div class="best-line"><span class="lap-badge" id="lapBadge">1周目</span><span id="bestText1">自己ベスト：</span><b id="bestCountNum">0</b><span id="bestCountUnit">回</span></div>
+      <div class="best-line"><span id="bestText2">自己ベスト：</span><b id="bestNum">0</b><span id="bestPtUnit">pt</span></div>
+    </div>
   </div>
 
   <div class="cards-row">
@@ -1682,6 +1726,9 @@
       playerSuffix: " さん",
       bestText: "自己ベスト",
       bestUnit: " 回",
+      bestLabel: "自己ベスト：",
+      bestCountUnit: "回",
+      bestPtUnit: "pt",
       lap: function(n){ return n + "周目"; },
       currentCard: "今の札",
       nextCard: "次の札",
@@ -1836,6 +1883,9 @@
       playerSuffix: "",
       bestText: "Best",
       bestUnit: "",
+      bestLabel: "Best: ",
+      bestCountUnit: " streak",
+      bestPtUnit: " pt",
       lap: function(n){ return "Lap " + n; },
       currentCard: "Current Card",
       nextCard: "Next Card",
@@ -1990,6 +2040,9 @@
       playerSuffix: " 님",
       bestText: "개인 최고 기록",
       bestUnit: " 회",
+      bestLabel: "최고 기록: ",
+      bestCountUnit: "회",
+      bestPtUnit: "pt",
       lap: function(n){ return n + "바퀴째"; },
       currentCard: "현재 패",
       nextCard: "다음 패",
@@ -2112,7 +2165,7 @@
   var nextFlip = $("nextFlip"), nextImg = $("nextImg"), nextBadge = $("nextBadge"), nextName = $("nextName");
   var feedback = $("feedback"), scoreNum = $("scoreNum"), streakSubNum = $("streakSubNum"), tapHint = $("tapHint");
   var highBtn = $("highBtn"), lowBtn = $("lowBtn");
-  var playerNameEl = $("playerName"), bestNumEl = $("bestNum");
+  var playerNameEl = $("playerName"), bestNumEl = $("bestNum"), bestCountNumEl = $("bestCountNum");
   var currentFrame = $("currentFrame"), currentSparkles = $("currentSparkles"), nextSparkles = $("nextSparkles");
   var lapBadge = $("lapBadge"), stripLap = $("stripLap");
   var oshiTitleNote = $("oshiTitleNote");
@@ -2245,7 +2298,7 @@
      is what the best, the history and the result capture have
      always tracked. streakCount is separate: the plain number of
      consecutive correct guesses, shown small under the score. */
-  var streak = 0, streakCount = 0, best = 0, busy = false, gameOver = false;
+  var streak = 0, streakCount = 0, best = 0, bestCount = 0, busy = false, gameOver = false;
   var history = [], showTime = true, lap = 1, usedSet = {}, histRecorded = false, nextRevealed = false, enteredName = "", newTitleName = null;
 
   /* ---------- localStorage persistence (history + show-time setting) ---------- */
@@ -2255,6 +2308,7 @@
   var LS_COUNTS = "buifuda-highlow-oshi-counts-v1";
   var LS_YAKU = "buifuda-highlow-yaku-v1";
   var LS_MODE = "buifuda-highlow-mode-v1";
+  var LS_BEST = "buifuda-highlow-best-v1";
   function lsGet(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } }
   function lsSet(k, v){ try { window.localStorage.setItem(k, v); } catch(e){} }
   function saveHistory(){
@@ -2303,6 +2357,30 @@
     } catch(e){ return []; }
   }
   history = loadHistory();
+  /* ---------- personal bests (the game header's two lines) ----------
+     best is the best score in pt, bestCount the best run of
+     consecutive correct guesses. The pt best is seeded from the
+     saved play history — every stored record's streak is a pt
+     total, the number the header used to label 回 — so it carries
+     over as-is. The count best has no past data to inherit (old
+     records never stored a guess count), so it starts at 0 and
+     takes the max from games played from now on. Both live in
+     their own localStorage entry, updated at game end, and also
+     track the live run so the header follows a record being set. */
+  function saveBests(){
+    lsSet(LS_BEST, JSON.stringify({ pt: best, count: bestCount }));
+  }
+  (function seedBests(){
+    var saved = null;
+    try { saved = JSON.parse(lsGet(LS_BEST) || "null"); } catch(e){}
+    if (saved){
+      best = +saved.pt || 0;
+      bestCount = +saved.count || 0;
+    }
+    for (var bk = 0; bk < history.length; bk++){
+      if (history[bk].streak > best) best = history[bk].streak;
+    }
+  })();
   showTime = (lsGet(LS_SHOWTIME) !== "0");
   var savedLang = lsGet(LS_LANG);
   if (savedLang === "ja" || savedLang === "en" || savedLang === "ko") LANG = savedLang;
@@ -3046,6 +3124,7 @@
       scoreNum.classList.add("pop");
     }
     if (streak > best){ best = streak; bestNumEl.textContent = best; }
+    if (streakCount > bestCount){ bestCount = streakCount; bestCountNumEl.textContent = bestCount; }
   }
   function setGuessEnabled(on){
     highBtn.disabled = !on; lowBtn.disabled = !on;
@@ -3323,6 +3402,13 @@
           };
           history.unshift(lastResult);
           saveHistory();
+          /* both header bests take this finished run into account
+             and are persisted (they already tracked the run live) */
+          if (streak > best) best = streak;
+          if (streakCount > bestCount) bestCount = streakCount;
+          bestNumEl.textContent = best;
+          bestCountNumEl.textContent = bestCount;
+          saveBests();
           renderOshiTitles();
           /* the title lines under the score: one line per
              fave, each prefixed with that fave's month — a "title
@@ -4402,8 +4488,10 @@
     renderStock();
     playerNameEl.textContent = currentPlayerName();
     $("playerSuffix").textContent = S.playerSuffix;
-    $("bestText").textContent = S.bestText;
-    $("bestUnit").textContent = S.bestUnit;
+    $("bestText1").textContent = S.bestLabel;
+    $("bestText2").textContent = S.bestLabel;
+    $("bestCountUnit").textContent = S.bestCountUnit;
+    $("bestPtUnit").textContent = S.bestPtUnit;
     $("currentSlotLabel").textContent = S.currentCard;
     $("nextSlotLabel").textContent = S.nextCard;
     $("detailCurrentSlotLabel").textContent = S.currentCard;
@@ -4546,6 +4634,8 @@
     renderHistory();
   }
   applyLang();
+  bestNumEl.textContent = best;
+  bestCountNumEl.textContent = bestCount;
 
   /* ================= EVENTS ================= */
   $("startBtn").addEventListener("click", function(){
