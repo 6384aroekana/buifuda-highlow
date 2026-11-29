@@ -447,8 +447,15 @@
     pointer-events:none; z-index:7;
   }
   .anniv-pop{
-    font-size:clamp(27px,8.5vw,42px); font-weight:800; letter-spacing:.04em;
+    /* the size tracks the viewport width so the whole one-line pop
+       (Japanese, English and Korean wordings alike, even at the
+       keyframes' 1.13x peak) always fits inside the screen: at
+       375px wide it runs at ~23px and the longest wording stays
+       ~35px clear of each edge. It used to be 8.5vw/42px, which
+       pushed the ends of the text off a 375px screen. */
+    font-size:clamp(18px,6.2vw,36px); font-weight:800; letter-spacing:.02em;
     white-space:nowrap; text-align:center; pointer-events:none;
+    max-width:94vw;
     background:linear-gradient(180deg,#fff3b0 0%,#ffd94d 45%,#e8ae2e 78%,#c07f10 100%);
     -webkit-background-clip:text; background-clip:text;
     -webkit-text-fill-color:transparent; color:#ffd94d;
@@ -2576,15 +2583,52 @@
     };
     annivRaf = requestAnimationFrame(step);
   }
+  var annivPopTimer = null;
   function showAnnivPop(pts){
     annivPop.textContent = t().annivBonus(pts);
     annivPop.classList.remove("show");
     void annivPop.offsetWidth;
     annivPop.classList.add("show");
+    /* the .show class must not outlive the animation. It used to
+       stay on the element (with its text) after the pop faded:
+       the game screen is display:none while hidden, and showing
+       it again restarts CSS animations on its children — so the
+       old pop replayed at the start of the NEXT game, at streak
+       0 with no guess made yet. Drop the class and the text as
+       soon as the pop has finished. */
+    if (annivPopTimer) clearTimeout(annivPopTimer);
+    annivPopTimer = setTimeout(hideAnnivCelebration, 2500);
+  }
+  /* fully reset the celebration layer: pop class + text removed,
+     confetti burst cancelled and its canvas cleared. Called when
+     a game starts and when leaving the game screen, so none of
+     the three effects can fire (or replay) on a screen
+     transition or a state reset. */
+  function hideAnnivCelebration(){
+    if (annivPopTimer){ clearTimeout(annivPopTimer); annivPopTimer = null; }
+    if (annivPop){
+      annivPop.classList.remove("show");
+      annivPop.textContent = "";
+    }
+    if (annivRaf){ cancelAnimationFrame(annivRaf); annivRaf = null; }
+    annivParts = [];
+    if (annivCanvas && annivCanvas.getContext && aW && aH){
+      var cx = annivCanvas.getContext("2d");
+      cx.setTransform(aDpr, 0, 0, aDpr, 0, 0);
+      cx.clearRect(0, 0, aW, aH);
+    }
   }
   /* confetti + gold pop + fanfare, together; the fanfare replaces
      the branch's usual correct sound at the call site */
   function celebrateAnniversary(pts){
+    /* hard guard: the celebration may fire ONLY while a guess is
+       being resolved (busy) in a live game whose streak has just
+       been incremented by the bonus itself. At game start, on
+       screen transitions and during any state reset busy is
+       false and the streak is 0, so a stray call — or a replayed
+       one — can never get through. */
+    if (!busy || gameOver || streak <= 0) return;
+    if (!gameScreen.classList.contains("active")) return;
     annivConfetti();
     showAnnivPop(pts);
     sfxAnniversary();
@@ -3060,6 +3104,10 @@
     gameCaptureBtn.classList.remove("show");
     gameShareBtn.classList.remove("show");
     hideYakuBanner();
+    /* a fresh game starts with the anniversary celebration fully
+       reset: no leftover pop, confetti or pending timer may leak
+       into it from the previous game */
+    hideAnnivCelebration();
     gameScreen.classList.remove("over");
     tapHint.classList.remove("show");
     deck = buildDeck(0);
@@ -4564,6 +4612,9 @@
   gameScreen.addEventListener("click", function(){
     if (!gameOver) return;
     gameOver = false;
+    /* leaving the game screen: clear the celebration layer so
+       nothing from this game can replay on the next one */
+    hideAnnivCelebration();
     gameScreen.classList.remove("active", "over");
     tapHint.classList.remove("show");
     titleScreen.classList.add("active");
