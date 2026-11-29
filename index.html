@@ -1005,9 +1005,12 @@
   .capture-btn:disabled{ opacity:.35; cursor:default; transform:none; box-shadow:none; }
   #gameCaptureBtn{ display:none; margin:12px auto 0; }
   #gameCaptureBtn.show{ display:inline-flex; }
+  /* the X share controls are real anchor links (see the SHARE
+     TO X note in the script): an <a> keeps its link look here —
+     no underline, button-sized tap target */
   .x-btn{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    padding:11px 20px;
+    padding:11px 20px; min-height:44px; text-decoration:none;
     font-size:15px; font-weight:700; letter-spacing:.1em;
     color:#fff; background:#0b0b10;
     border:1px solid rgba(255,255,255,.45); border-radius:10px;
@@ -1015,7 +1018,9 @@
   }
   .x-btn svg{ width:16px; height:16px; flex:0 0 auto; fill:currentColor; }
   .x-btn:active{ transform:translateY(1px); }
-  .x-btn:disabled{ opacity:.35; cursor:default; transform:none; box-shadow:none; }
+  /* an anchor has no :disabled; the history share link wears
+     this class (and loses its href) while there is no record */
+  .x-btn.disabled-link{ opacity:.35; pointer-events:none; box-shadow:none; }
   #gameShareBtn{ display:none; margin:12px auto 0; }
   #gameShareBtn.show{ display:inline-flex; }
   #histCaptureBtn{ width:min(320px,86vw); }
@@ -1108,6 +1113,31 @@
   .detail-oshi-cell .oshi-x-badge svg{ width:9px; height:9px; }
   .detail-oshi .d-oshi-label{ font-size:11px; color:#ffd94d; letter-spacing:.14em; font-weight:700; text-shadow:0 1px 4px rgba(10,8,30,.95), 0 0 9px rgba(10,8,30,.7); }
   #detailScreen .back-btn{ margin-top:auto; }
+  /* detail screen footer: the capture button sits beside the
+     back button in ONE row (not stacked), so adding capture does
+     not grow the column — on short screens (595–667px) both
+     buttons stay on screen together. The row itself carries the
+     margin-top:auto that used to sit on the back button alone,
+     pinning the row to the bottom of the screen. */
+  .detail-btn-row{
+    display:flex; gap:8px; width:min(430px,94vw); flex:0 0 auto;
+    margin-top:auto;
+  }
+  .detail-btn-row .capture-btn,
+  .detail-btn-row .back-btn{
+    flex:1 1 0; width:auto; min-width:0;
+    height:46px; min-height:46px; padding:0 6px; margin-top:0;
+    font-size:13.5px; letter-spacing:.04em; border-radius:9px; white-space:nowrap;
+  }
+  .detail-btn-row .capture-btn{ gap:6px; box-shadow:0 2px 8px rgba(0,0,0,.35); }
+  .detail-btn-row .capture-btn svg{ width:16px; height:16px; }
+  .detail-btn-row .back-btn{ letter-spacing:.1em; }
+  /* very narrow screens: the English capture wording
+     ("Save Result Image") steps down so it stays on one line */
+  @media (max-width:360px){
+    .detail-btn-row .capture-btn,
+    .detail-btn-row .back-btn{ font-size:12px; letter-spacing:.02em; }
+  }
   /* detail score: the same pt / count split as the game screen,
      one step smaller — the pt total is the headline number and the
      consecutive-correct count rides under it. The count sub-line
@@ -1178,6 +1208,17 @@
     .lap-badge{ font-size:11px; margin-right:9px; }
     #gameScreen .card-frame{ width:min(32.5vw, 15.8dvh, 200px); }
     #gameScreen.over .card-frame{ width:min(21vw, 11.3dvh, 200px); }
+    /* game screen: the strips, the feedback line and the guess
+       buttons give back a step of height too, so at SE2 height
+       the High/Low buttons — sub-labels included — sit fully
+       above the bottom edge with room to spare (the card-only
+       squeeze above still left the support-mode column a few
+       px taller than the screen) */
+    #gameScreen .used-strip{ padding:5px 8px 4px; }
+    #gameScreen .stock-strip{ padding:4px 10px; }
+    #gameScreen .stock-cell{ width:min(8.8vw, 33px); }
+    #gameScreen .feedback{ min-height:2.15em; }
+    #gameScreen .guess-btn{ padding:9px 6px; }
     /* history detail: slightly smaller replay cards */
     .detail-frame{ width:min(34vw, 20.5dvh, 210px); }
     /* history detail with its new info lines: the score and the
@@ -1186,6 +1227,10 @@
     #detailScreen{ gap:.9dvh; }
     .detail-score-num{ font-size:clamp(36px,11vw,48px); }
     .detail-info{ font-size:11.5px; line-height:1.45; gap:1px; }
+    /* the detail footer row (capture + back) steps down a notch
+       too, so both buttons stay fully on screen at SE2 height */
+    .detail-btn-row .capture-btn,
+    .detail-btn-row .back-btn{ height:44px; min-height:44px; }
     /* sub screens (history / how-to / changelog): tighter spacing */
     .sub-screen{ gap:9px; }
     .sub-title{ font-size:clamp(19px,5.8vw,25px); }
@@ -1227,9 +1272,40 @@
     .lap-badge{ font-size:11px; margin-right:8px; }
     #gameScreen .card-frame{ width:min(31vw, 15.2dvh, 200px); }
     #gameScreen.over .card-frame{ width:min(20.5vw, 11dvh, 200px); }
+    /* between the 700px step and the ~595px step below: the
+       feedback line, score number and guess buttons step down
+       with the cards */
+    #gameScreen .feedback{ min-height:2em; }
+    #gameScreen .score-num{ font-size:clamp(42px,12.5vw,54px); }
+    #gameScreen .guess-btn{ padding:8px 6px; }
     #gameScreen.over .streak-num{ font-size:clamp(29px,8.6vw,36px); }
+    /* history detail at ~595–640px: the replay cards and gaps
+       step down once more so the info lines and the whole
+       capture / back button row stay on screen */
+    #detailScreen{ gap:.7dvh; }
+    .detail-frame{ width:min(32vw, 19dvh, 210px); }
     #titleScreen{ gap:.7dvh; padding-top:calc(33dvh + env(safe-area-inset-top)); }
     .howto{ font-size:11.5px; line-height:1.6; padding:8px 13px; }
+  }
+  /* game screen at in-app-browser height (~595px visible): one
+     more step down across the whole column — smaller cards,
+     tighter gaps, a shorter score block and slimmer guess
+     buttons — so the High/Low buttons, sub-labels included,
+     clear the browser's bottom bar and stay fully tappable.
+     This block sits AFTER the 640px block above on purpose: its
+     selectors match that block's, so only by coming later do
+     these values win at ≤600px (an earlier build had them in
+     the 600px block further up the file, where the 640px block
+     silently overrode them). The 560px block below still comes
+     after this one, so the tightest screens keep their even
+     smaller cards. */
+  @media (max-height:600px){
+    #gameScreen{ gap:.45dvh; }
+    #gameScreen .card-frame{ width:min(29.5vw, 14dvh, 200px); }
+    #gameScreen .feedback{ min-height:1.9em; }
+    #gameScreen .score-num{ font-size:clamp(38px,11.5vw,46px); }
+    #gameScreen .stock-cell{ width:min(8vw, 29px); }
+    #gameScreen .guess-btn{ padding:7px 6px; }
   }
   /* very short viewports (browser chrome eating into the page,
      split view): squeeze the game screen one step further so the
@@ -1475,10 +1551,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
       <span id="gameCaptureLabel">画面キャプチャ</span>
     </button>
-    <button class="x-btn" id="gameShareBtn">
+    <a class="x-btn" id="gameShareBtn" href="https://x.com/intent/post" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"></path></svg>
       <span id="gameShareLabel">Xでシェア</span>
-    </button>
+    </a>
   </div>
 
   <div class="guess-row">
@@ -1502,10 +1578,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
       <span id="histCaptureLabel">画面キャプチャ</span>
     </button>
-    <button class="x-btn" id="histShareBtn">
+    <a class="x-btn" id="histShareBtn" href="https://x.com/intent/post" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"></path></svg>
       <span id="histShareLabel">Xでシェア</span>
-    </button>
+    </a>
     <button class="clear-btn" id="histClearBtn">履歴クリア</button>
   </div>
   <div class="clear-confirm" id="clearConfirm" role="alertdialog" aria-label="履歴クリアの確認">
@@ -1589,7 +1665,13 @@
     </div>
   </div>
   <div class="detail-info" id="detailInfo"></div>
-  <button class="back-btn" id="detailBackBtn">履歴に戻る</button>
+  <div class="detail-btn-row">
+    <button class="capture-btn" id="detailCaptureBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+      <span id="detailCaptureLabel">画面キャプチャ</span>
+    </button>
+    <button class="back-btn" id="detailBackBtn">履歴に戻る</button>
+  </div>
 </section>
 
 <!-- ================= CAPTURE RESULT ================= -->
@@ -1793,8 +1875,13 @@
       captureShort: "画面キャプチャ",
       shareX: "Xでシェア",
       shareTitle: "ぶいふだ🎴High & Low",
-      shareText: function(streak, lap, oshiName){
-        return "ぶいふだ🎴High & Lowで" + streak + "回連続正解！（" + lap + "周目／推し札：" + oshiName + "）\n" +
+      shareText: function(count, pt, lap, oshiName){
+        /* count = correct guesses, pt = score total; old records
+           carry no count, so those share the pt figure alone */
+        var head = (typeof count === "number")
+          ? "ぶいふだ🎴High & Lowで" + count + "回連続正解！（" + pt + "pt／" + lap + "周目／推し札：" + oshiName + "）"
+          : "ぶいふだ🎴High & Lowで" + pt + "pt！（" + lap + "周目／推し札：" + oshiName + "）";
+        return head + "\n" +
           "https://6384aroekana.github.io/buifuda-highlow/\n#ぶいふだ #ぶいふだハイロー";
       },
       yakuIdeaBtn: "役目のアイディアを送る",
@@ -1964,8 +2051,11 @@
       captureShort: "Capture",
       shareX: "Share on X",
       shareTitle: "Buifuda 🎴 High & Low",
-      shareText: function(streak, lap, oshiName){
-        return "I got " + streak + " in a row in Buifuda 🎴 High & Low! (Lap " + lap + " / Fave card: " + oshiName + ")\n" +
+      shareText: function(count, pt, lap, oshiName){
+        var head = (typeof count === "number")
+          ? "I got " + count + " in a row in Buifuda 🎴 High & Low! (" + pt + "pt / Lap " + lap + " / Fave card: " + oshiName + ")"
+          : "I got " + pt + "pt in Buifuda 🎴 High & Low! (Lap " + lap + " / Fave card: " + oshiName + ")";
+        return head + "\n" +
           "https://6384aroekana.github.io/buifuda-highlow/\n#ぶいふだ #ぶいふだハイロー";
       },
       yakuIdeaBtn: "Send a Combo Idea",
@@ -2135,8 +2225,11 @@
       captureShort: "화면 캡처",
       shareX: "X에 공유",
       shareTitle: "부이후다🎴High & Low",
-      shareText: function(streak, lap, oshiName){
-        return "부이후다🎴High & Low에서 " + streak + "회 연속 정답! (" + lap + "바퀴째 / 최애 패: " + oshiName + ")\n" +
+      shareText: function(count, pt, lap, oshiName){
+        var head = (typeof count === "number")
+          ? "부이후다🎴High & Low에서 " + count + "회 연속 정답! (" + pt + "pt / " + lap + "바퀴째 / 최애 패: " + oshiName + ")"
+          : "부이후다🎴High & Low에서 " + pt + "pt! (" + lap + "바퀴째 / 최애 패: " + oshiName + ")";
+        return head + "\n" +
           "https://6384aroekana.github.io/buifuda-highlow/\n#ぶいふだ #ぶいふだハイロー";
       },
       yakuIdeaBtn: "역 아이디어 보내기",
@@ -3649,6 +3742,8 @@
         overCamBtn.classList.add("show");
         gameCaptureBtn.classList.add("show");
         gameShareBtn.classList.add("show");
+        /* the share link's href carries this result's post text */
+        refreshShareLinks();
         busy = false;
       }
     }, 580);
@@ -3861,7 +3956,7 @@
     histClearBtn.style.display = "";
     histClearBtn.disabled = !history.length;
     histCaptureBtn.disabled = !history.length;
-    histShareBtn.disabled = !history.length;
+    refreshShareLinks();
     histList.innerHTML = "";
     if (!history.length){
       var empty = document.createElement("div");
@@ -3910,9 +4005,11 @@
       histList.appendChild(b);
     });
   }
+  var detailRec = null;
   function openDetail(idx){
     var rec = history[idx];
     if (!rec) return;
+    detailRec = rec;
     initAudio();
     sfxClick();
     $("detailCurrentImg").src = MONTHS[rec.from].img;
@@ -3978,9 +4075,6 @@
     }
     if (rec.anniv === true){
       diLine(null, t().dAnniv, true);
-    }
-    if (rec.guess){
-      diLine(t().dGuess, rec.guess === "high" ? t().dGuessHigh : t().dGuessLow);
     }
     for (var di = 0; di < 3; di++){
       var dcel = detailOshiCells[di];
@@ -4591,6 +4685,16 @@
       showCapture(cv, "buifuda-result.png");
     }).catch(function(){});
   }
+  /* history detail capture: the same result image (same
+     buildResultCanvas, same 1080x1350 design and items, same
+     overlay display / save flow as the game-over capture),
+     composed from the record the detail screen is showing */
+  function captureDetail(){
+    if (!detailRec) return;
+    buildResultCanvas(detailRec).then(function(cv){
+      showCapture(cv, "buifuda-result.png");
+    }).catch(function(){});
+  }
 
   /* history card: player name + up to 10 most recent runs */
   function captureHistory(){
@@ -4712,54 +4816,58 @@
     sfxClick();
     captureHistory();
   });
+  $("detailCaptureBtn").addEventListener("click", function(){
+    if (!detailRec) return;
+    initAudio();
+    sfxClick();
+    captureDetail();
+  });
 
   /* ================= SHARE TO X =================
-     Where the Web Share API can hand over files (iPhone Safari etc.),
-     the result image and the post text go through the share sheet so
-     the player can pick X there. Everywhere else, fall back to the X
-     post intent with the text (which carries the game URL) only. */
+     The share controls are plain anchor links to the X post
+     intent (href + target="_blank" rel="noopener"), NOT
+     script-driven window opening: in iPhone in-app browsers a
+     window.open call from a click handler can be popup-blocked
+     and silently do nothing at all — the player reported the
+     button doing exactly that — while a real user-tapped link
+     always opens. The link opens in a new tab, so the game
+     screen stays exactly as it was underneath. The href is
+     refreshed with the result's post text whenever a result is
+     recorded (game over), whenever the history list renders,
+     and on language switches. The post text carries both the
+     correct-guess count and the pt total (see shareText). */
   var gameShareBtn = $("gameShareBtn"), histShareBtn = $("histShareBtn");
-  function openXIntent(text){
-    window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text), "_blank", "noopener");
+  function xIntentHref(rec){
+    /* rec.streak is the pt total (legacy field name); rec.count
+       is the correct-guess count, absent on pre-split records */
+    var text = t().shareText(rec.count, rec.streak, rec.lap, oshiNamesJoined(rec.oshis));
+    return "https://x.com/intent/post?text=" + encodeURIComponent(text);
   }
-  function shareResultToX(rec){
-    if (!rec) return;
-    var text = t().shareText(rec.streak, rec.lap, oshiNamesJoined(rec.oshis));
-    if (!navigator.share || !navigator.canShare){ openXIntent(text); return; }
-    buildResultCanvas(rec).then(function(cv){
-      if (!cv.toBlob){ openXIntent(text); return; }
-      cv.toBlob(function(blob){
-        var file = null;
-        if (blob){
-          try { file = new File([blob], "buifuda-result.png", { type: "image/png" }); } catch(e){ file = null; }
-        }
-        function shareOrIntent(payload){
-          navigator.share(payload).catch(function(err){
-            if (err && err.name === "AbortError") return; /* player closed the sheet */
-            openXIntent(text);
-          });
-        }
-        if (file && navigator.canShare({ files: [file] })){
-          shareOrIntent({ files: [file], text: text, title: t().shareTitle });
-        } else if (navigator.canShare({ text: text })){
-          shareOrIntent({ text: text, title: t().shareTitle });
-        } else {
-          openXIntent(text);
-        }
-      }, "image/png");
-    }).catch(function(){ openXIntent(text); });
+  function refreshShareLinks(){
+    if (lastResult) gameShareBtn.href = xIntentHref(lastResult);
+    if (history.length){
+      histShareBtn.href = xIntentHref(history[0]);
+      histShareBtn.classList.remove("disabled-link");
+      histShareBtn.removeAttribute("aria-disabled");
+    } else {
+      /* an anchor has no disabled state: no href + the
+         disabled look + pointer-events off (see .x-btn CSS) */
+      histShareBtn.removeAttribute("href");
+      histShareBtn.classList.add("disabled-link");
+      histShareBtn.setAttribute("aria-disabled", "true");
+    }
   }
+  refreshShareLinks();
   gameShareBtn.addEventListener("click", function(e){
-    /* keep the game-over tap-to-title handler from firing */
+    /* keep the game-over tap-to-title handler from firing; the
+       link itself navigates (new tab) on its own */
     e.stopPropagation();
     initAudio();
     sfxClick();
-    shareResultToX(lastResult);
   });
   histShareBtn.addEventListener("click", function(){
     if (!history.length) return;
     sfxClick();
-    shareResultToX(history[0]);
   });
   $("captureCloseBtn").addEventListener("click", function(){
     sfxClick();
@@ -4828,8 +4936,13 @@
     tapHint.textContent = S.tapHint;
     $("gameCaptureLabel").textContent = S.capture;
     $("histCaptureLabel").textContent = S.captureShort;
+    /* the detail capture button uses the game-over capture
+       button's wording (S.capture), in all three languages */
+    $("detailCaptureLabel").textContent = S.capture;
     $("gameShareLabel").textContent = S.shareX;
     $("histShareLabel").textContent = S.shareX;
+    /* the share links' post text follows the language too */
+    refreshShareLinks();
     $("highMain").textContent = S.highMain;
     $("highSub").textContent = S.highSub;
     $("lowMain").textContent = S.lowMain;
@@ -4884,9 +4997,14 @@
         yul.appendChild(li);
       });
       ysec.appendChild(yul);
-      var ybtn = document.createElement("button");
-      ybtn.type = "button";
+      /* a real anchor link, like the result share links: a
+         script-driven window.open can be popup-blocked in
+         in-app browsers, a tapped link always opens (new tab) */
+      var ybtn = document.createElement("a");
       ybtn.className = "x-btn yaku-idea-btn";
+      ybtn.href = "https://x.com/intent/post?text=" + encodeURIComponent(t().yakuIdeaText);
+      ybtn.target = "_blank";
+      ybtn.rel = "noopener";
       ybtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>';
       var yspan = document.createElement("span");
       yspan.textContent = S.yakuIdeaBtn;
@@ -4894,7 +5012,6 @@
       ybtn.addEventListener("click", function(){
         initAudio();
         sfxClick();
-        openXIntent(t().yakuIdeaText);
       });
       ysec.appendChild(ybtn);
       $("howtoBody").appendChild(ysec);
