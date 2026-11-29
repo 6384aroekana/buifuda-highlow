@@ -278,8 +278,8 @@
   .best-label b{ color:var(--ink); font-size:12px; }
   .best-line{ display:flex; align-items:center; justify-content:flex-end; gap:2px; line-height:1.5; white-space:nowrap; }
   .lap-badge{
-    flex:0 0 auto;
-    display:inline-block; margin-right:10px; padding:2px 9px;
+    flex:0 0 auto; align-self:center;
+    display:inline-block; margin-right:0; padding:2px 9px;
     background:linear-gradient(180deg,#e9c877,#b98c34); color:#241a05;
     border-radius:999px; font-size:11.5px; font-weight:700; letter-spacing:.08em; line-height:1.4;
   }
@@ -350,7 +350,8 @@
 
   .feedback{
     width:100%;
-    min-height:2.6em; line-height:1.3;
+    min-height:2.6em; line-height:1.45;
+    padding-bottom:8px; margin-bottom:2px;
     font-size:clamp(15px,4.4vw,19px); font-weight:700; letter-spacing:.14em;
     text-align:center;
     text-shadow:0 1px 5px rgba(10,8,30,.95), 0 0 12px rgba(10,8,30,.65);
@@ -379,7 +380,8 @@
      now — a step larger than the old streak number — and the
      consecutive-correct count rides underneath it as one small
      sub-line, so the two figures read as separate things */
-  .score-label{ font-size:clamp(12px,3.4vw,14px); letter-spacing:.42em; color:var(--gold); text-indent:.42em; text-shadow:0 1px 5px rgba(10,8,30,.95), 0 0 10px rgba(10,8,30,.6); }
+  .score-label{ font-size:clamp(12px,3.4vw,14px); letter-spacing:.42em; color:var(--gold); text-indent:.42em; line-height:1.5; padding-top:6px; margin-top:4px; text-shadow:0 1px 5px rgba(10,8,30,.95), 0 0 10px rgba(10,8,30,.6); }
+  #detailScreen .score-label{ margin-top:8px; padding-top:6px; }
   .score-num{
     font-size:clamp(52px,15vw,72px); font-weight:700; color:var(--ink); line-height:1.05;
     font-variant-numeric:tabular-nums;
@@ -1036,7 +1038,13 @@
     border-radius:10px; border:1px solid var(--gold-soft);
     box-shadow:0 10px 30px rgba(0,0,0,.6); background:#0d1120;
   }
-  .capture-note{ margin:0; font-size:13.5px; color:var(--ink); letter-spacing:.06em; text-align:center; line-height:1.7; }
+  .capture-note{ margin:0; font-size:13.5px; color:var(--ink); letter-spacing:.06em; text-align:center; line-height:1.7; max-width:96vw; }
+  .capture-note .cap-note-main{ display:block; }
+  .capture-note .cap-note-sub{ display:block; white-space:nowrap; font-size:clamp(9.5px,2.7vw,11.5px); letter-spacing:0; line-height:1.5; }
+  .capture-x-hint{ margin:0; font-size:12px; color:#ffe9a8; letter-spacing:.04em; text-align:center; line-height:1.6; max-width:92vw; }
+  .capture-x-hint:empty{ display:none; }
+  .cap-xpost{ color:#fff; background:#0b0b10; border:1px solid rgba(255,255,255,.45); display:inline-flex; align-items:center; gap:7px; }
+  .cap-xpost svg{ width:15px; height:15px; fill:currentColor; flex:0 0 auto; }
   .capture-actions{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
   .capture-actions button, .capture-actions a{
     padding:11px 20px; border-radius:10px; min-height:44px;
@@ -1076,7 +1084,7 @@
   .detail-cards{ display:flex; align-items:flex-start; justify-content:center; gap:4.5vw; width:100%; }
   .detail-frame{ position:relative; width:min(37vw, 22.7dvh, 210px); aspect-ratio:218/355; border-radius:8px; }
   .detail-frame img.card-img{ width:100%; height:100%; object-fit:cover; display:block; border-radius:8px; border:2px solid #0a0a0a; box-shadow:0 8px 22px rgba(0,0,0,.55); background:#fff; }
-  .detail-final{ font-size:clamp(15px,4.4vw,19px); font-weight:700; letter-spacing:.14em; color:#ff9d97; text-align:center; line-height:1.3; min-height:2.6em; text-shadow:0 1px 5px rgba(10,8,30,.95), 0 0 12px rgba(10,8,30,.65); }
+  .detail-final{ font-size:clamp(15px,4.4vw,19px); font-weight:700; letter-spacing:.14em; color:#ff9d97; text-align:center; line-height:1.45; min-height:2.6em; padding-bottom:8px; margin-bottom:2px; text-shadow:0 1px 5px rgba(10,8,30,.95), 0 0 12px rgba(10,8,30,.65); }
   /* result block: three-column grid like the game-over .over-info —
      an empty spacer on the left the same width as the oshi-card
      column on the right, so the result text sits at the true centre
@@ -1205,7 +1213,7 @@
     .best-label{ font-size:10.5px; gap:2px; }
     .best-label b{ font-size:11.5px; }
     .best-line{ line-height:1.45; }
-    .lap-badge{ font-size:11px; margin-right:9px; }
+    .lap-badge{ font-size:11px; margin-right:0; }
     #gameScreen .card-frame{ width:min(32.5vw, 15.8dvh, 200px); }
     #gameScreen.over .card-frame{ width:min(21vw, 11.3dvh, 200px); }
     /* game screen: the strips, the feedback line and the guess
@@ -1269,7 +1277,7 @@
     .best-label{ font-size:10.5px; gap:2px; }
     .best-label b{ font-size:11.5px; }
     .best-line{ line-height:1.45; }
-    .lap-badge{ font-size:11px; margin-right:8px; }
+    .lap-badge{ font-size:11px; margin-right:0; }
     #gameScreen .card-frame{ width:min(31vw, 15.2dvh, 200px); }
     #gameScreen.over .card-frame{ width:min(20.5vw, 11dvh, 200px); }
     /* between the 700px step and the ~595px step below: the
@@ -1307,6 +1315,32 @@
     #gameScreen .stock-cell{ width:min(8vw, 29px); }
     #gameScreen .guess-btn{ padding:7px 6px; }
   }
+  /* game over on short screens (~600px): the result block plus
+     the capture / share buttons overflowed and the buttons were
+     clipped below the fold. In the over state only, pack the
+     whole column tighter at these heights so both buttons stay
+     fully on screen and tappable. */
+  @media (max-height:640px){
+    #gameScreen.over{ gap:.35dvh; }
+    #gameScreen.over .feedback{ min-height:1.9em; padding-bottom:4px; margin-bottom:0; }
+    #gameScreen.over .score-label{ padding-top:2px; margin-top:0; }
+    #gameScreen.over .used-strip{ padding:4px 8px 3px; }
+    #gameScreen.over .stock-strip{ padding:3px 10px; }
+    #gameScreen.over .tap-hint{ margin-top:2px; font-size:12px; }
+    #gameScreen.over #gameCaptureBtn,
+    #gameScreen.over #gameShareBtn{ margin-top:5px; padding:7px 13px; min-height:40px; font-size:13.5px; }
+    #gameScreen.over .over-info{ --over-mini-w:min(4.6vw,17px); }
+  }
+  @media (max-height:600px){
+    #gameScreen.over{ gap:.25dvh; }
+    #gameScreen.over .card-frame{ width:min(18vw, 9.8dvh, 200px); }
+    #gameScreen.over .score-num{ font-size:clamp(30px,9vw,36px); }
+    #gameScreen.over .feedback{ font-size:13px; min-height:1.85em; }
+    #gameScreen.over .oshi-title-note{ font-size:clamp(9.5px,2.7vw,10.5px); margin-top:2px; }
+    #gameScreen.over #gameCaptureBtn,
+    #gameScreen.over #gameShareBtn{ margin-top:4px; padding:6px 12px; min-height:38px; }
+  }
+
   /* very short viewports (browser chrome eating into the page,
      split view): squeeze the game screen one step further so the
      High/Low buttons stay fully on screen */
@@ -1476,8 +1510,9 @@
   <canvas id="gameSakuraCanvas" aria-hidden="true"></canvas>
   <div class="top-row" id="topRow">
     <div class="player-name"><span class="pname" id="playerName">ゲスト</span><span id="playerSuffix"> さん</span></div>
+    <span class="lap-badge" id="lapBadge">1周目</span>
     <div class="best-label">
-      <div class="best-line"><span class="lap-badge" id="lapBadge">1周目</span><span id="bestText1">自己ベスト：</span><b id="bestCountNum">0</b><span id="bestCountUnit">回</span></div>
+      <div class="best-line"><span id="bestText1">自己ベスト：</span><b id="bestCountNum">0</b><span id="bestCountUnit">回</span></div>
       <div class="best-line"><span id="bestText2">自己ベスト：</span><b id="bestNum">0</b><span id="bestPtUnit">pt</span></div>
     </div>
   </div>
@@ -1537,9 +1572,7 @@
     <div class="score-num" id="scoreNum">0<span class="unit">pt</span></div>
     <div class="streak-sub"><span id="streakSubLabel">連続記録</span><span class="ss-num" id="streakSubNum">0</span><span id="streakSubUnit">回</span></div>
     <div class="over-info">
-      <button class="over-cam" id="overCamBtn" aria-label="画面キャプチャ">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-      </button>
+      <div></div>
       <div class="oshi-title-note" id="oshiTitleNote"></div>
       <div class="over-oshi" id="overOshi">
         <div class="over-oshi-row" id="overOshiRow"></div>
@@ -1578,10 +1611,6 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
       <span id="histCaptureLabel">画面キャプチャ</span>
     </button>
-    <a class="x-btn" id="histShareBtn" href="https://x.com/intent/post" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"></path></svg>
-      <span id="histShareLabel">Xでシェア</span>
-    </a>
     <button class="clear-btn" id="histClearBtn">履歴クリア</button>
   </div>
   <div class="clear-confirm" id="clearConfirm" role="alertdialog" aria-label="履歴クリアの確認">
@@ -1606,15 +1635,13 @@
 <section class="screen sub-screen" id="howtoScreen">
   <h2 class="sub-title" id="howtoTitle">遊び<span class="accent">方</span></h2>
   <div class="howto-body" id="howtoBody">
-    <p>場の札（今の札）より、次にめくる札の月が<b>大きい（ハイ）</b>か<b>小さい（ロー）</b>かを当てるゲームです。強さは月番号順で、<b>1月が一番小さく、12月が一番大きい</b>よ。</p>
-    <p>当て続けた回数が<b>連続記録</b>になります。外れたら記録はそこで終わりです。</p>
-    <p>ゲーム画面の<b>札一覧</b>では、一度出た札がグレーになり、今の札が金色に光ります。12枚全部出ると<b>1周クリア</b>で、特別なファンファーレが鳴って次の周が始まります。</p>
-    <p>タイトル画面で<b>モード</b>を選べます。<b>従来ルール</b>は推し1人・推しサポートなし、<b>新ルール</b>は推し1〜3人で、ピンチの時に出せる<b>推しサポート</b>の救済があります。選んだモードはこの端末に保存されます。</p>
-    <p>スタートしたら最初に<b>推しの札</b>を選んでね（新ルールは1〜3枚、従来ルールは1枚）。推しの札が関係する予想を当てると<b>推しボーナス（月ごとに＋1〜＋5pt）</b>＆特別な音が鳴ります。推しの札が出てきた時はキラキラ光るよ。</p>
-    <p><b>推しボーナス表</b>（推しが関係する正解で、1回だけ一番大きい値が入ります）<br>1月・12月：<b>＋1pt</b>／2月・11月：<b>＋2pt</b>／3月・4月・9月・10月：<b>＋3pt</b>／5月・8月：<b>＋4pt</b>／6月・7月：<b>＋5pt</b><br>端の月は当てやすい分ボーナスが低く、真ん中の月は難しい分高くなっています。</p>
-    <p>新ルールでは、選んだ推し（1〜3枚）がゲーム画面の<b>推しサポート</b>に別枠の救済札として取っておけます（推しの札自体は、通常のプレイでも出てきます）。いざという時は、推しサポートの札をタップして選んでから「高い／低い」を押すと、<b>次の札がその札に確定</b>して出ます。ただし予想が外れれば通常通り失敗です。使った推しサポートは、そのゲーム中はもう使えません（周をまたいでも、使っていない推しサポートは残ります）。</p>
-    <p>新ルールでは、場の札が推しで、推しサポートで<b>その推しと同じ札</b>を出すと、高い・低いの<b>どちらを選んでも正解</b>になって<b>＋7pt</b>！ 無条件で当たるのはこの時だけ。ピンチの切り札として使ってね。</p>
-    <p>Vさんの<b>誕生日</b>と<b>デビュー記念日</b>はスペシャルデー。その日は、そのVさんが関わるボーナスがアップします（その人の推しボーナスに<b>＋2pt</b>上乗せ、推し救済<b>＋7pt→＋10pt</b>）。タイトル画面に金の帯が出て、推し選択画面ではその人の札の右上に<b>プレゼント印</b>が出て金色に光ります。プレゼント印は当日にだけ、その人の札に出ます。</p>
+    <p>次の札の月が今の札より<b>大きい（ハイ）</b>か<b>小さい（ロー）</b>かを当てるゲーム。<b>1月が最小、12月が最大</b>。</p>
+    <p>当て続けた回数が<b>連続記録</b>。外れたら終了。</p>
+    <p><b>札一覧</b>では出た札がグレー、今の札が金色。12枚全部出ると<b>1周クリア</b>で次の周へ。</p>
+    <p>モードは2種。<b>従来ルール</b>：推し1人・サポートなし。<b>新ルール</b>：推し1〜3人・<b>推しサポート</b>あり。</p>
+    <p>推しが関係する正解で<b>推しボーナス</b>。表：1・12月 <b>＋1pt</b>／2・11月 <b>＋2pt</b>／3・4・9・10月 <b>＋3pt</b>／5・8月 <b>＋4pt</b>／6・7月 <b>＋5pt</b>（一番大きい値だけ1回）。新ルールは人数補正：1人 <b>×2</b>／2人 <b>×1.5</b>／3人 <b>そのまま</b>（四捨五入、救済＋7ptは対象外）。</p>
+    <p><b>推しサポート</b>（新ルール）：札をタップして選んでから高い／低いを押すと、次の札がその札に確定。使った札はそのゲーム中使えない。場の推しと<b>同じ札</b>を出すとどちらでも正解で<b>＋7pt</b>。</p>
+    <p>誕生日・デビュー記念日はボーナスアップ（推しボーナス<b>＋2pt</b>、救済<b>＋7→＋10pt</b>）。</p>
   </div>
   <button class="changelog-btn" id="changelogBtn">変更履歴</button>
   <button class="back-btn" id="howtoBackBtn">タイトルに戻る</button>
@@ -1677,9 +1704,10 @@
 <!-- ================= CAPTURE RESULT ================= -->
 <div class="capture-overlay" id="captureOverlay" role="dialog" aria-label="キャプチャ画像">
   <img id="captureImg" alt="キャプチャした画像" />
-  <p class="capture-note" id="captureNote">画像を長押しすると保存できます<br>（パソコンでは「ダウンロード」からも保存できます）</p>
+  <p class="capture-note" id="captureNote"><span class="cap-note-main">画像を長押しすると保存できます</span><span class="cap-note-sub">（パソコンでは「ダウンロード」からも保存できます）</span></p>
+  <p class="capture-x-hint" id="captureXHint"></p>
   <div class="capture-actions">
-    <button class="cap-share" id="captureShareBtn" style="display:none">共有する</button>
+    <button class="cap-xpost" id="captureXBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"></path></svg><span id="captureXLabel">X投稿</span></button>
     <a class="cap-dl" id="captureDl" download="buifuda-capture.png">ダウンロード</a>
     <button class="cap-close" id="captureCloseBtn">閉じる</button>
   </div>
@@ -1911,23 +1939,23 @@
       backTitle: "タイトルに戻る",
       howtoTitle: '遊び<span class="accent">方</span>',
       howtoParas: [
-        "<p>場の札（今の札）より、次にめくる札の月が<b>大きい（ハイ）</b>か<b>小さい（ロー）</b>かを当てるゲームです。強さは月番号順で、<b>1月が一番小さく、12月が一番大きい</b>よ。</p>",
-        "<p>当て続けた回数が<b>連続記録</b>になります。外れたら記録はそこで終わりです。</p>",
-        "<p>ゲーム画面の<b>札一覧</b>では、一度出た札がグレーになり、今の札が金色に光ります。12枚全部出ると<b>1周クリア</b>で、特別なファンファーレが鳴って次の周が始まります。</p>",
-        "<p>タイトル画面で<b>モード</b>を選べます。<b>従来ルール</b>は推し1人・推しサポートなし、<b>新ルール</b>は推し1〜3人で、ピンチの時に出せる<b>推しサポート</b>の救済があります。選んだモードはこの端末に保存されます。</p>",
-        "<p>スタートしたら最初に<b>推しの札</b>を選んでね（新ルールは1〜3枚、従来ルールは1枚）。推しの札が関係する予想を当てると<b>推しボーナス（月ごとに＋1〜＋5pt）</b>＆特別な音が鳴ります。推しの札が出てきた時はキラキラ光るよ。</p>",
-        "<p><b>推しボーナス表</b>（推しが関係する正解で、1回だけ一番大きい値が入ります）<br>1月・12月：<b>＋1pt</b>／2月・11月：<b>＋2pt</b>／3月・4月・9月・10月：<b>＋3pt</b>／5月・8月：<b>＋4pt</b>／6月・7月：<b>＋5pt</b><br>端の月は当てやすい分ボーナスが低く、真ん中の月は難しい分高くなっています。</p>",
-        "<p>新ルールでは、<b>推しの人数が少ないほどボーナスアップ：1人＝2倍／2人＝1.5倍／3人＝そのまま</b>。記念日の＋2ptを含めた合計に倍率をかけ、四捨五入します（同カード救済の＋7ptは対象外です）。</p>",
-        "<p>新ルールでは、選んだ推し（1〜3枚）がゲーム画面の<b>推しサポート</b>に別枠の救済札として取っておけます（推しの札自体は、通常のプレイでも出てきます）。いざという時は、推しサポートの札をタップして選んでから「高い／低い」を押すと、<b>次の札がその札に確定</b>して出ます。ただし予想が外れれば通常通り失敗です。使った推しサポートは、そのゲーム中はもう使えません（周をまたいでも、使っていない推しサポートは残ります）。</p>",
-        "<p>新ルールでは、場の札が推しで、推しサポートで<b>その推しと同じ札</b>を出すと、高い・低いの<b>どちらを選んでも正解</b>になって<b>＋7pt</b>！ 無条件で当たるのはこの時だけ。ピンチの切り札として使ってね。</p>",
-        "<p>Vさんの<b>誕生日</b>と<b>デビュー記念日</b>はスペシャルデー。その日は、そのVさんが関わるボーナスがアップします（その人の推しボーナスに<b>＋2pt</b>上乗せ、推し救済<b>＋7pt→＋10pt</b>）。タイトル画面に金の帯が出て、推し選択画面ではその人の札の右上に<b>プレゼント印</b>が出て金色に光ります。プレゼント印は当日にだけ、その人の札に出ます。</p>"
+        "<p>次の札の月が今の札より<b>大きい（ハイ）</b>か<b>小さい（ロー）</b>かを当てるゲーム。<b>1月が最小、12月が最大</b>。</p>",
+        "<p>当て続けた回数が<b>連続記録</b>。外れたら終了。</p>",
+        "<p><b>札一覧</b>では出た札がグレー、今の札が金色。12枚全部出ると<b>1周クリア</b>で次の周へ。</p>",
+        "<p>モードは2種。<b>従来ルール</b>：推し1人・サポートなし。<b>新ルール</b>：推し1〜3人・<b>推しサポート</b>あり。</p>",
+        "<p>推しが関係する正解で<b>推しボーナス</b>。表：1・12月 <b>＋1pt</b>／2・11月 <b>＋2pt</b>／3・4・9・10月 <b>＋3pt</b>／5・8月 <b>＋4pt</b>／6・7月 <b>＋5pt</b>（一番大きい値だけ1回）。新ルールは人数補正：1人 <b>×2</b>／2人 <b>×1.5</b>／3人 <b>そのまま</b>（四捨五入、救済＋7ptは対象外）。</p>",
+        "<p><b>推しサポート</b>（新ルール）：札をタップして選んでから高い／低いを押すと、次の札がその札に確定。使った札はそのゲーム中使えない。場の推しと<b>同じ札</b>を出すとどちらでも正解で<b>＋7pt</b>。</p>",
+        "<p>誕生日・デビュー記念日はボーナスアップ（推しボーナス<b>＋2pt</b>、救済<b>＋7→＋10pt</b>）。</p>"
       ],
       detailTitle: '最後の<span class="accent">一枚</span>',
       detailOshi: "推し札",
       backHistory: "履歴に戻る",
       backHowto: "遊び方に戻る",
-      captureNote: "画像を長押しすると保存できます<br>（パソコンでは「ダウンロード」からも保存できます）",
+      captureNote: "<span class=\"cap-note-main\">画像を長押しすると保存できます</span><span class=\"cap-note-sub\">（パソコンでは「ダウンロード」からも保存できます）</span>",
       share: "共有する",
+      captureXPost: "X投稿",
+      captureXHintShare: "「X投稿」で画像も一緒に投稿できます",
+      captureXHintFallback: "画像は保存してから、Xの投稿に添付してね",
       download: "ダウンロード",
       close: "閉じる",
       captureLabel: "キャプチャ画像",
@@ -2085,23 +2113,23 @@
       backTitle: "Back to Title",
       howtoTitle: 'How to <span class="accent">Play</span>',
       howtoParas: [
-        "<p>Guess whether the next card's month will be <b>higher (High)</b> or <b>lower (Low)</b> than the card on the table (the current card). Cards are ranked by month: <b>January is the lowest and December is the highest</b>.</p>",
-        "<p>Your <b>streak</b> is how many you get right in a row. One miss and the run ends there.</p>",
-        "<p>In the <b>card list</b> on the game screen, cards that have already appeared turn gray and the current card glows gold. When all 12 cards have appeared, you <b>clear the lap</b>: a special fanfare plays and the next lap begins.</p>",
-        "<p>You can pick a <b>mode</b> on the title screen. <b>Classic rules</b>: 1 fave card and no Fave Support. <b>New rules</b>: 1–3 fave cards, plus the <b>Fave Support</b> rescue for tight spots. The mode you pick is remembered on this device.</p>",
-        "<p>When you start, first pick your <b>fave card(s)</b> — 1–3 with the new rules, 1 with the classic rules. Guessing right on a turn involving a fave card earns a <b>fave bonus (+1 to +5pt, by month)</b> and a special sound. Fave cards sparkle when they appear.</p>",
-        "<p><b>Fave Bonus Table</b> (on a correct guess involving a fave card; when several faves are involved, only the largest value applies, once)<br>Jan & Dec: <b>+1pt</b> / Feb & Nov: <b>+2pt</b> / Mar, Apr, Sep & Oct: <b>+3pt</b> / May & Aug: <b>+4pt</b> / Jun & Jul: <b>+5pt</b><br>Edge months are easier to guess, so their bonus is lower; middle months are harder, so their bonus is higher.</p>",
-        "<p>With the new rules, <b>fewer faves mean a bigger bonus: 1 fave = ×2 / 2 faves = ×1.5 / 3 faves = as-is</b>. The multiplier applies to the total including any anniversary +2pt, rounded to the nearest point (the +7pt same-card rescue is not multiplied).</p>",
-        "<p>With the new rules, your fave cards (1–3) also wait in the <b>Fave Support</b> on the game screen as separate rescue copies (the fave cards themselves still come up in normal play too). When you need one, tap a Fave Support card to select it, then press High or Low — <b>the next card is guaranteed to be that card</b>. The guess itself is still judged as usual, so a miss still ends the run. A Fave Support card you use is gone for the rest of that game (unused Fave Support carries over between laps).</p>",
-        "<p>With the new rules, if the card on the table is a fave and you play the Fave Support copy of that <b>same fave card</b>, you are <b>correct either way</b> — High or Low — for <b>+7pt</b>! That is the only guaranteed win. Save it as your trump card for a tight spot.</p>",
-        "<p>Each VTuber's <b>birthday</b> and <b>debut anniversary</b> is a special day. On that day, bonuses involving her go up (her fave bonus gets <b>+2pt</b> on top, fave rescue <b>+7pt → +10pt</b>). A gold banner appears on the title screen, and on the fave-select screen a <b>gift mark</b> appears at the top-right corner of her card and glows gold. The gift mark shows only on the day itself, and only on her card.</p>"
+        "<p>Guess if the next card's month is <b>higher (High)</b> or <b>lower (Low)</b> than the current card. <b>Jan is lowest, Dec is highest</b>.</p>",
+        "<p>Your <b>streak</b> counts correct guesses in a row. One miss ends the run.</p>",
+        "<p>In the <b>card list</b>, played cards turn gray and the current card glows gold. All 12 out = <b>lap clear</b>, next lap starts.</p>",
+        "<p>Two modes. <b>Classic</b>: 1 fave, no support. <b>New</b>: 1–3 faves, with <b>Fave Support</b>.</p>",
+        "<p>Correct guesses with a fave earn a <b>fave bonus</b>. Table: Jan & Dec <b>+1pt</b> / Feb & Nov <b>+2pt</b> / Mar, Apr, Sep & Oct <b>+3pt</b> / May & Aug <b>+4pt</b> / Jun & Jul <b>+5pt</b> (largest only, once). New-rules multiplier: 1 fave <b>×2</b> / 2 faves <b>×1.5</b> / 3 faves <b>×1</b> (rounded; +7pt rescue excluded).</p>",
+        "<p><b>Fave Support</b> (new rules): tap a support card, then High/Low — the next card is that card. Used cards are gone for that game. Playing the <b>same card</b> as the fave on the table wins either way for <b>+7pt</b>.</p>",
+        "<p>Birthdays & debut anniversaries boost bonuses (fave bonus <b>+2pt</b>, rescue <b>+7→+10pt</b>).</p>"
       ],
       detailTitle: 'The Final <span class="accent">Card</span>',
       detailOshi: "Fave Card",
       backHistory: "Back to History",
       backHowto: "Back to How to Play",
-      captureNote: "Long-press the image to save it<br>(On a computer, you can also use Download)",
+      captureNote: "<span class=\"cap-note-main\">Long-press the image to save it</span><span class=\"cap-note-sub\">(On a computer, you can also use Download)</span>",
       share: "Share",
+      captureXPost: "Post to X",
+      captureXHintShare: "Post to X will include the image",
+      captureXHintFallback: "Save the image first, then attach it to your X post",
       download: "Download",
       close: "Close",
       captureLabel: "Captured image",
@@ -2259,23 +2287,23 @@
       backTitle: "타이틀로 돌아가기",
       howtoTitle: '게임<span class="accent"> 방법</span>',
       howtoParas: [
-        "<p>바닥의 패(현재 패)보다 다음에 뒤집을 패의 달이 <b>큰지(하이)</b> <b>작은지(로우)</b>를 맞히는 게임입니다. 강함은 달 번호 순으로, <b>1월이 가장 작고 12월이 가장 큽니다</b>.</p>",
-        "<p>연속으로 맞힌 횟수가 <b>연속 기록</b>이 됩니다. 틀리면 기록은 거기서 끝납니다.</p>",
-        "<p>게임 화면의 <b>패 목록</b>에서는 한 번 나온 패가 회색이 되고, 현재 패가 금색으로 빛납니다. 12장이 모두 나오면 <b>한 바퀴 클리어</b>로, 특별한 팡파레가 울리고 다음 바퀴가 시작됩니다.</p>",
-        "<p>타이틀 화면에서 <b>모드</b>를 고를 수 있습니다. <b>기존 룰</b>은 최애 1명·최애 서포트 없음, <b>새 룰</b>은 최애 1~3명에 위기 때 꺼내 쓸 수 있는 <b>최애 서포트</b> 구제가 있습니다. 고른 모드는 이 기기에 저장됩니다.</p>",
-        "<p>시작하면 먼저 <b>최애 패</b>를 골라 주세요(새 룰은 1~3장, 기존 룰은 1장). 최애 패가 관련된 예상을 맞히면 <b>월별 최애 보너스(+1~+5pt)</b>와 특별한 소리가 납니다. 최애 패가 나오면 반짝반짝 빛납니다.</p>",
-        "<p><b>최애 보너스 표</b> (최애가 관련된 정답에서, 가장 큰 값만 1회 적용됩니다)<br>1월·12월: <b>+1pt</b> / 2월·11월: <b>+2pt</b> / 3월·4월·9월·10월: <b>+3pt</b> / 5월·8월: <b>+4pt</b> / 6월·7월: <b>+5pt</b><br>가장자리 달은 맞히기 쉬운 만큼 보너스가 낮고, 가운데 달은 어려운 만큼 보너스가 높습니다.</p>",
-        "<p>새 룰에서는 <b>최애 수가 적을수록 보너스 업: 1명 = 2배 / 2명 = 1.5배 / 3명 = 그대로</b>입니다. 기념일 +2pt를 포함한 합계에 배율을 적용하고 반올림합니다(같은 패 구제의 +7pt는 대상이 아닙니다).</p>",
-        "<p>새 룰에서는 고른 최애(1~3장)가 게임 화면의 <b>최애 서포트</b>에 별도 프레임의 구제 패로 보관됩니다(최애 패 자체는 평소 플레이에서도 나옵니다). 필요할 때는 최애 서포트 패를 탭해서 고른 뒤 '높다/낮다'를 누르면 <b>다음 패가 그 패로 확정</b>되어 나옵니다. 단, 예상이 틀리면 평소대로 실패입니다. 쓴 최애 서포트는 그 게임에서는 다시 쓸 수 없습니다(쓰지 않은 최애 서포트는 바퀴가 바뀌어도 남습니다).</p>",
-        "<p>새 룰에서는 바닥의 패가 최애이고, 최애 서포트에서 <b>그 최애와 같은 패</b>를 내면, 높다·낮다 <b>어느 쪽을 골라도 정답</b>이 되어 <b>+7pt</b>! 무조건 맞는 것은 이때뿐입니다. 위기 상황의 비장의 카드로 써 보세요.</p>",
-        "<p>각 V의 <b>생일</b>과 <b>데뷔 기념일</b>은 스페셜 데이입니다. 그날은 그 V가 관련된 보너스가 올라갑니다(그 사람의 최애 보너스에 <b>+2pt</b> 추가, 최애 구제 <b>+7pt→+10pt</b>). 타이틀 화면에 금색 띠가 나타나고, 최애 선택 화면에서는 그 사람의 패 오른쪽 위에 <b>선물 표시</b>가 나타나 금색으로 빛납니다. 선물 표시는 당일에만, 그 사람의 패에만 나타납니다.</p>"
+        "<p>다음 패의 달이 현재 패보다 <b>큰지(하이)</b> <b>작은지(로우)</b>를 맞히는 게임. <b>1월이 가장 작고 12월이 가장 큽니다</b>.</p>",
+        "<p>연속으로 맞힌 횟수가 <b>연속 기록</b>. 틀리면 종료.</p>",
+        "<p><b>패 목록</b>에서는 나온 패가 회색, 현재 패가 금색. 12장 모두 나오면 <b>한 바퀴 클리어</b>, 다음 바퀴로.</p>",
+        "<p>모드는 2종. <b>기존 룰</b>: 최애 1명·서포트 없음. <b>새 룰</b>: 최애 1~3명·<b>최애 서포트</b> 있음.</p>",
+        "<p>최애가 관련된 정답에서 <b>최애 보너스</b>. 표: 1·12월 <b>+1pt</b> / 2·11월 <b>+2pt</b> / 3·4·9·10월 <b>+3pt</b> / 5·8월 <b>+4pt</b> / 6·7월 <b>+5pt</b> (가장 큰 값만 1회). 새 룰 인원 보정: 1명 <b>×2</b> / 2명 <b>×1.5</b> / 3명 <b>그대로</b> (반올림, 구제 +7pt는 제외).</p>",
+        "<p><b>최애 서포트</b>(새 룰): 패를 탭해 고른 뒤 높다/낮다를 누르면 다음 패가 그 패로 확정. 쓴 패는 그 게임에서 사용 불가. 바닥의 최애와 <b>같은 패</b>를 내면 어느 쪽이든 정답 <b>+7pt</b>.</p>",
+        "<p>생일·데뷔 기념일은 보너스 업 (최애 보너스 <b>+2pt</b>, 구제 <b>+7→+10pt</b>).</p>"
       ],
       detailTitle: '마지막<span class="accent"> 한 장</span>',
       detailOshi: "최애 패",
       backHistory: "기록으로 돌아가기",
       backHowto: "게임 방법으로 돌아가기",
-      captureNote: "이미지를 길게 누르면 저장할 수 있습니다<br>(컴퓨터에서는 '다운로드'로도 저장할 수 있습니다)",
+      captureNote: "<span class=\"cap-note-main\">이미지를 길게 누르면 저장할 수 있습니다</span><span class=\"cap-note-sub\">(컴퓨터에서는 '다운로드'로도 저장할 수 있습니다)</span>",
       share: "공유하기",
+      captureXPost: "X에 게시",
+      captureXHintShare: "「X에 게시」로 이미지도 함께 게시할 수 있어요",
+      captureXHintFallback: "이미지를 저장한 뒤 X 게시물에 첨부해 주세요",
       download: "다운로드",
       close: "닫기",
       captureLabel: "캡처 이미지",
@@ -2372,7 +2400,7 @@
     specialBannerEl.textContent = parts.join(" ／ ");
     specialBannerEl.classList.add("show");
   }
-  var overOshi = $("overOshi"), overCamBtn = $("overCamBtn");
+  var overOshi = $("overOshi");
   var overOshiRow = $("overOshiRow"), detailOshiRow = $("detailOshiRow"), stockRow = $("stockRow");
   /* game-over screen: the run's three fave cards in a small row */
   var overOshiImgs = [];
@@ -2383,23 +2411,17 @@
     overOshiRow.appendChild(oim);
     overOshiImgs.push(oim);
   }
-  /* history detail: three mini fave cards, each with its own small
-     X badge linking to that VTuber's profile */
+  /* history detail: three mini fave cards (plain thumbnails —
+     no X badge on this screen) */
   var detailOshiCells = [];
   for (var doi = 0; doi < 3; doi++){
     var dcell = document.createElement("div");
     dcell.className = "detail-oshi-cell";
     var dim2 = document.createElement("img");
     dim2.alt = "";
-    var dxb = document.createElement("a");
-    dxb.className = "oshi-x-badge";
-    dxb.target = "_blank";
-    dxb.rel = "noopener noreferrer";
-    dxb.innerHTML = '<svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>';
     dcell.appendChild(dim2);
-    dcell.appendChild(dxb);
     detailOshiRow.appendChild(dcell);
-    detailOshiCells.push({ cell: dcell, img: dim2, x: dxb });
+    detailOshiCells.push({ cell: dcell, img: dim2 });
   }
 
   function currentPlayerName(){ return enteredName ? enteredName : t().guest; }
@@ -3499,7 +3521,6 @@
     oshiTitleNote.textContent = "";
     oshiTitleNote.className = "oshi-title-note";
     overOshi.classList.remove("show");
-    overCamBtn.classList.remove("show");
     gameCaptureBtn.classList.remove("show");
     gameShareBtn.classList.remove("show");
     hideYakuBanner();
@@ -3739,7 +3760,6 @@
           overOshiImgs[oi5].alt = t().oshiAlt + monthName(om6);
         }
         overOshi.classList.add("show");
-        overCamBtn.classList.add("show");
         gameCaptureBtn.classList.add("show");
         gameShareBtn.classList.add("show");
         /* the share link's href carries this result's post text */
@@ -4083,8 +4103,6 @@
       dcel.cell.style.display = "";
       dcel.img.src = MONTHS[om8].img;
       dcel.img.alt = t().oshiAlt + monthName(om8);
-      dcel.x.href = xProfileUrl(om8);
-      dcel.x.setAttribute("aria-label", t().xProfileAria(monthName(om8)));
     }
     var dd = $("detailDate");
     dd.textContent = showTime ? fmtTime(rec.time) + t().detailPlayedSuffix : "";
@@ -4103,8 +4121,8 @@
      where the result is shown full-screen for long-press saving. */
   var gameCaptureBtn = $("gameCaptureBtn"), histCaptureBtn = $("histCaptureBtn");
   var captureOverlay = $("captureOverlay"), captureImg = $("captureImg");
-  var captureDl = $("captureDl"), captureShareBtn = $("captureShareBtn");
-  var lastResult = null, captureBlobUrl = null, captureFile = null;
+  var captureDl = $("captureDl"), captureXBtn = $("captureXBtn"), captureXHint = $("captureXHint");
+  var lastResult = null, captureBlobUrl = null, captureFile = null, captureShareRec = null;
   var SERIF = '"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif KR",serif';
 
   function loadImg(src){
@@ -4180,7 +4198,7 @@
       }
       var canShare = !!(captureFile && navigator.share && navigator.canShare &&
         navigator.canShare({ files: [captureFile] }));
-      captureShareBtn.style.display = canShare ? "" : "none";
+      captureXHint.textContent = canShare ? t().captureXHintShare : t().captureXHintFallback;
       captureOverlay.classList.add("show");
     }
     if (cv.toBlob){
@@ -4265,17 +4283,17 @@
          two-line "はずれ…" message, the score label, the big pt
          number and the smaller streak-count line beneath it — the
          same split the game-over screen itself shows */
-      var resLay = { feedbackY: 948, feedbackGap: 58, feedbackSize: 54, scoreLabelY: 1060,
+      var resLay = { feedbackY: 934, feedbackGap: 58, feedbackSize: 54, scoreLabelY: 1066,
                      numSize: 140, numY: 1140, unitSize: 48, unitY: 1170,
                      subY: 1224, subSize: 38, subNumSize: 46, oshiY: 1094 };
       if (titleCount === 2){
-        resLay = { feedbackY: 944, feedbackGap: 56, feedbackSize: 52, scoreLabelY: 1050,
+        resLay = { feedbackY: 930, feedbackGap: 56, feedbackSize: 52, scoreLabelY: 1056,
                    numSize: 128, numY: 1124, unitSize: 44, unitY: 1152,
                    subY: 1202, subSize: 36, subNumSize: 44, oshiY: 1078 };
       } else if (titleCount >= 3){
-        resLay = { feedbackY: 938, feedbackGap: 54, feedbackSize: 50, scoreLabelY: 1040,
+        resLay = { feedbackY: 924, feedbackGap: 54, feedbackSize: 50, scoreLabelY: 1046,
                    numSize: 118, numY: 1110, unitSize: 40, unitY: 1136,
-                   subY: 1182, subSize: 34, subNumSize: 42, oshiY: 1064 };
+                   subY: 1182, subSize: 34, subNumSize: 42, oshiY: 1052 };
       }
       var W = 1080, H = 1350;
       var cv = document.createElement("canvas");
@@ -4636,7 +4654,7 @@
 
       /* ---- the run's three fave cards in a row at the right,
          beside the record lines ---- */
-      var ow = 56, oh = Math.round(ow * 355 / 218), ogap = 8;
+      var ow = 66, oh = Math.round(ow * 355 / 218), ogap = 8;
       var orowW = ow * rec.oshis.length + ogap * (rec.oshis.length - 1);
       var ox = W - 40 - orowW, oy = resLay.oshiY;
       for (var oi7 = 0; oi7 < rec.oshis.length; oi7++){
@@ -4681,6 +4699,7 @@
   }
   function captureGameOver(){
     if (!lastResult) return;
+    captureShareRec = lastResult;
     buildResultCanvas(lastResult).then(function(cv){
       showCapture(cv, "buifuda-result.png");
     }).catch(function(){});
@@ -4691,6 +4710,7 @@
      composed from the record the detail screen is showing */
   function captureDetail(){
     if (!detailRec) return;
+    captureShareRec = detailRec;
     buildResultCanvas(detailRec).then(function(cv){
       showCapture(cv, "buifuda-result.png");
     }).catch(function(){});
@@ -4699,6 +4719,7 @@
   /* history card: player name + up to 10 most recent runs */
   function captureHistory(){
     if (!history.length) return;
+    captureShareRec = history[0];
     var rows = Math.min(history.length, 10);
     var rowH = 128, gap = 14, listTop = 236;
     var extra = history.length > rows ? 56 : 0;
@@ -4804,13 +4825,6 @@
     sfxClick();
     captureGameOver();
   });
-  /* the camera button beside the result text does the same capture */
-  overCamBtn.addEventListener("click", function(e){
-    e.stopPropagation();
-    initAudio();
-    sfxClick();
-    captureGameOver();
-  });
   histCaptureBtn.addEventListener("click", function(){
     if (!history.length) return;
     sfxClick();
@@ -4836,26 +4850,19 @@
      recorded (game over), whenever the history list renders,
      and on language switches. The post text carries both the
      correct-guess count and the pt total (see shareText). */
-  var gameShareBtn = $("gameShareBtn"), histShareBtn = $("histShareBtn");
+  var gameShareBtn = $("gameShareBtn");
   function xIntentHref(rec){
     /* rec.streak is the pt total (legacy field name); rec.count
        is the correct-guess count, absent on pre-split records */
     var text = t().shareText(rec.count, rec.streak, rec.lap, oshiNamesJoined(rec.oshis));
     return "https://x.com/intent/post?text=" + encodeURIComponent(text);
   }
+  function shareTextForRec(rec){
+    if (!rec) return t().shareTitle;
+    return t().shareText(rec.count, rec.streak, rec.lap, oshiNamesJoined(rec.oshis));
+  }
   function refreshShareLinks(){
     if (lastResult) gameShareBtn.href = xIntentHref(lastResult);
-    if (history.length){
-      histShareBtn.href = xIntentHref(history[0]);
-      histShareBtn.classList.remove("disabled-link");
-      histShareBtn.removeAttribute("aria-disabled");
-    } else {
-      /* an anchor has no disabled state: no href + the
-         disabled look + pointer-events off (see .x-btn CSS) */
-      histShareBtn.removeAttribute("href");
-      histShareBtn.classList.add("disabled-link");
-      histShareBtn.setAttribute("aria-disabled", "true");
-    }
   }
   refreshShareLinks();
   gameShareBtn.addEventListener("click", function(e){
@@ -4865,10 +4872,6 @@
     initAudio();
     sfxClick();
   });
-  histShareBtn.addEventListener("click", function(){
-    if (!history.length) return;
-    sfxClick();
-  });
   $("captureCloseBtn").addEventListener("click", function(){
     sfxClick();
     captureOverlay.classList.remove("show");
@@ -4876,10 +4879,28 @@
   captureOverlay.addEventListener("click", function(e){
     if (e.target === captureOverlay) captureOverlay.classList.remove("show");
   });
-  captureShareBtn.addEventListener("click", function(){
-    if (captureFile && navigator.share){
-      navigator.share({ files: [captureFile] }).catch(function(){});
+  /* X投稿: when the device can share files (Web Share API,
+     e.g. iPhone), hand the capture image file + post text to the
+     share sheet so picking the X app opens a post with the image
+     attached. Otherwise fall back to the x.com intent link (text
+     only) via a real anchor tap, which always opens; the overlay
+     hint then tells the player to save the image and attach it. */
+  captureXBtn.addEventListener("click", function(){
+    sfxClick();
+    var text = shareTextForRec(captureShareRec);
+    var canShareFiles = !!(captureFile && navigator.share && navigator.canShare &&
+      navigator.canShare({ files: [captureFile] }));
+    if (canShareFiles){
+      navigator.share({ files: [captureFile], text: text }).catch(function(){});
+      return;
     }
+    var a = document.createElement("a");
+    a.href = "https://x.com/intent/post?text=" + encodeURIComponent(text);
+    a.target = "_blank";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   });
 
 
@@ -4940,7 +4961,6 @@
        button's wording (S.capture), in all three languages */
     $("detailCaptureLabel").textContent = S.capture;
     $("gameShareLabel").textContent = S.shareX;
-    $("histShareLabel").textContent = S.shareX;
     /* the share links' post text follows the language too */
     refreshShareLinks();
     $("highMain").textContent = S.highMain;
@@ -5049,7 +5069,7 @@
     $("captureNote").innerHTML = S.captureNote;
     captureImg.alt = S.captureAlt;
     captureOverlay.setAttribute("aria-label", S.captureLabel);
-    captureShareBtn.textContent = S.share;
+    $("captureXLabel").textContent = S.captureXPost;
     captureDl.textContent = S.download;
     $("captureCloseBtn").textContent = S.close;
     for (var m = 1; m <= 12; m++){
