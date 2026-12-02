@@ -175,11 +175,24 @@
   }
   .howto b{ color:var(--ink); }
   .howto p{ margin:0; }
-  .title-btns{ display:flex; gap:10px; width:min(320px,86vw); }
+  /* the title screen's bottom button row: 履歴 / シリーズトップ /
+     遊び方, three equal buttons. The row runs a touch wider than
+     the 320px name box and start button so the longest label
+     (シリーズトップ) fits on one line at phone widths; the
+     sub-btn font steps down with the viewport width for the
+     same reason. */
+  .title-btns{ display:flex; gap:8px; width:min(352px,94vw); }
   .sub-btn{
-    flex:1; padding:10px 6px; font-size:14.5px; letter-spacing:.14em; font-weight:700;
+    flex:1; padding:10px 4px; font-size:clamp(11.5px,3.6vw,13px); letter-spacing:.05em; font-weight:700;
+    white-space:nowrap;
     color:var(--gold); background:rgba(15,20,40,.65);
     border:1px solid var(--gold-soft); border-radius:10px;
+  }
+  /* the series-top entry is a real link wearing the sub-btn
+     look: same box, same gold-on-dark styling as its neighbours */
+  a.sub-btn{
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none;
   }
   .sub-btn:active{ transform:translateY(1px); }
   .version{ margin:0; font-size:11.5px; color:#e6dfc9; letter-spacing:.18em; text-shadow:0 1px 4px rgba(10,8,30,.95), 0 0 10px rgba(10,8,30,.7); }
@@ -1466,7 +1479,7 @@
     #titleScreen .name-box label{ padding:2px 9px; font-size:12.5px; }
     #titleScreen .name-box input{ min-height:40px; padding:9px 12px; }
     #titleScreen .start-btn{ padding:9px 12px; font-size:18px; }
-    #titleScreen .sub-btn{ padding:8px 6px; font-size:14px; }
+    #titleScreen .sub-btn{ padding:8px 4px; font-size:12.5px; }
     #titleScreen .version{ font-size:11px; }
   }
   @media (max-height:640px){
@@ -1492,7 +1505,7 @@
     #titleScreen .name-box label{ padding:2px 9px; font-size:12.5px; }
     #titleScreen .name-box input{ min-height:38px; padding:8px 12px; }
     #titleScreen .start-btn{ padding:8px 12px; font-size:17.5px; }
-    #titleScreen .sub-btn{ padding:7px 6px; font-size:14px; }
+    #titleScreen .sub-btn{ padding:7px 4px; font-size:12.5px; }
   }
   /* very short panes (split view, landscape phones): one step more */
   @media (max-height:540px){
@@ -1509,7 +1522,7 @@
     }
     #titleScreen .name-box input{ min-height:36px; padding:7px 12px; }
     #titleScreen .start-btn{ padding:7px 12px; font-size:17px; }
-    #titleScreen .sub-btn{ padding:6px 6px; }
+    #titleScreen .sub-btn{ padding:6px 4px; }
   }
 </style>
 </head>
@@ -1565,6 +1578,7 @@
   <button class="start-btn" id="startBtn">はじめる</button>
   <div class="title-btns">
     <button class="sub-btn" id="historyBtn">プレイ履歴</button>
+    <a class="sub-btn" id="seriesTopLink" href="https://6384aroekana.github.io/buifuda/">シリーズトップ</a>
     <button class="sub-btn" id="howtoBtn">遊び方</button>
   </div>
 </section>
@@ -1909,6 +1923,7 @@
       start: "はじめる",
       historyBtn: "プレイ履歴",
       howtoBtn: "遊び方",
+      seriesTop: "シリーズトップ",
       changelogBtn: "変更履歴",
       changelogTitle: '変更<span class="accent">履歴</span>',
       changelogItems: [
@@ -2086,6 +2101,7 @@
       start: "Start",
       historyBtn: "History",
       howtoBtn: "How to Play",
+      seriesTop: "Series Top",
       changelogBtn: "Changelog",
       changelogTitle: 'Change<span class="accent">log</span>',
       changelogItems: [
@@ -2261,6 +2277,7 @@
       start: "시작하기",
       historyBtn: "플레이 기록",
       howtoBtn: "게임 방법",
+      seriesTop: "시리즈 탑",
       changelogBtn: "변경 이력",
       changelogTitle: '변경<span class="accent"> 이력</span>',
       changelogItems: [
@@ -5094,6 +5111,7 @@
     $("startBtn").textContent = S.start;
     $("historyBtn").textContent = S.historyBtn;
     $("howtoBtn").textContent = S.howtoBtn;
+    $("seriesTopLink").textContent = S.seriesTop;
     $("oshiTitle").innerHTML = S.oshiTitle;
     $("stockTitle").textContent = S.stockTitle;
     $("stockNote").textContent = S.stockNote;
